@@ -22,12 +22,13 @@ R_PRICE = "Nanovest price feed (PRICE_PROVIDER=nanovest) or licensed exchange da
 R_EST = "Licensed estimates: LSEG I/B/E/S, FactSet Estimates, S&P Capital IQ, Zacks"
 R_CAL = "Licensed earnings calendar: Wall Street Horizon, Nasdaq, Benzinga"
 R_OWN = "SEC 13F filings parsed directly (free, licensed-safe) or FactSet Ownership"
-R_INS = "SEC Form 4 filings parsed directly (free, licensed-safe)"
+R_INS = "Latest SEC Form 4 holdings of each insider, added up (free, licensed-safe)"
 R_NEWS = "Licensed news API: Dow Jones, Reuters, Benzinga"
 R_RATE = "Licensed analyst ratings: LSEG, FactSet, Benzinga, Zacks"
 R_PROF = "Company 10-K text (SEC, free) or a licensed reference-data vendor"
 R_DIV = "Licensed corporate-actions feed (e.g. Nasdaq, exchange data vendors); SEC 8-K/10-Q as cross-check"
 R_SHORT = "FINRA / exchange short-interest files (licensed)"
+R_CUSIP = "CUSIP Global Services license, or a manual ticker-to-CUSIP list (config/cusip_overrides.yaml)"
 
 
 @dataclass
@@ -175,13 +176,27 @@ CATALOG: list[FieldSpec] = [
               _val(lambda b: b.dividends.dividends if b.dividends is not None and b.dividends.summary.pays else None, "No dividend")),
     FieldSpec("Dividends", "Next ex-dividend date", "yfinance", D, "Ticker.calendar['Ex-Dividend Date']", R_DIV, _val(lambda b: b.dividends.next_ex_date if b.dividends else None, "Not announced")),
     FieldSpec("Dividends", "Payout ratio", "Calculated from SEC", S, "dividends paid / net income (TTM)", "-", _val(lambda b: b.dividends.payout_ratio if b.dividends else None, "No dividend")),
-    # ----- ownership & sentiment
-    FieldSpec("Ownership", "Insiders % / institutions %", "yfinance", D, "Ticker.major_holders", R_OWN, _val(lambda b: b.ownership.breakdown if b.ownership else None)),
-    FieldSpec("Ownership", "Top institutional holders", "yfinance", D, "Ticker.institutional_holders", R_OWN, _val(lambda b: b.ownership.top_institutions if b.ownership else None)),
-    FieldSpec("Ownership", "Insider transactions", "yfinance", D, "Ticker.insider_transactions", R_INS, _val(lambda b: b.ownership.insiders if b.ownership else None)),
-    FieldSpec("Ownership", "Wall Street analysts' ratings", "Finnhub, yfinance", D, "/stock/recommendation; Ticker.recommendations", R_RATE, _val(lambda b: b.ownership.recommendations if b.ownership else None)),
-    FieldSpec("Ownership", "Upgrades / downgrades", "yfinance", D, "Ticker.upgrades_downgrades", R_RATE, _val(lambda b: b.ownership.upgrades if b.ownership else None)),
-    FieldSpec("Ownership", "Short interest", "yfinance", D, "Ticker.info shortPercentOfFloat, shortRatio", R_SHORT, _val(lambda b: b.ownership.short.get("pct_float") if b.ownership else None)),
+    # ----- analysts and sentiment (Tab 8)
+    FieldSpec("Analysts and sentiment", "Wall Street analysts' ratings", "Finnhub, yfinance", D, "/stock/recommendation; Ticker.recommendations", R_RATE, _val(lambda b: b.ownership.recommendations if b.ownership else None)),
+    FieldSpec("Analysts and sentiment", "Upgrades / downgrades", "yfinance", D, "Ticker.upgrades_downgrades", R_RATE, _val(lambda b: b.ownership.upgrades if b.ownership else None)),
+    FieldSpec("Analysts and sentiment", "Short interest", "yfinance", D, "Ticker.info shortPercentOfFloat, shortRatio", R_SHORT, _val(lambda b: b.ownership.short.get("pct_float") if b.ownership else None)),
+    # ----- holders (Tab 9, SEC filings; Phase 11)
+    FieldSpec("Holders", "Institutional holders, % held, quarter changes and flow", "SEC Form 13F data sets", C,
+              "data/13f/13f.duckdb (scripts/update_13f.py)", "-", _val(lambda b: _hold(b)["institutions"]["top_holders"], "No 13F data")),
+    FieldSpec("Holders", "Ticker to CUSIP check", "OpenFIGI", D, "api.openfigi.com/v3/mapping", R_CUSIP,
+              _val(lambda b: _hold(b)["institutions"]["cusips"], "Not found")),
+    FieldSpec("Holders", "Holding value (shares x quarter-end price)", "Calculated (yfinance price)", D, "13F shares x close on the quarter end", R_PRICE,
+              _val(lambda b: _hold(b)["institutions"]["price"], "No price")),
+    FieldSpec("Holders", "Insider transactions (Form 4)", "SEC EDGAR", C, "Form 4 / 4/A XML, last 24 months", "-",
+              _val(lambda b: _hold(b)["insiders"]["transactions"], "No Form 4 filings")),
+    FieldSpec("Holders", "Insider summary, 10b5-1 share, cluster buying", "Calculated from SEC", S, "core/insiders.py", "-",
+              _val(lambda b: _hold(b)["insiders"]["summaries"], "No Form 4 filings")),
+    FieldSpec("Holders", "Owners of 5% or more (13D / 13G)", "SEC EDGAR", C, "SCHEDULE 13D/13G XML (since 2025)", "-",
+              _val(lambda b: _hold(b)["big_owners"]["owners"], "None found")),
+    FieldSpec("Holders", "Insiders' % of shares", "yfinance", D, "Ticker.major_holders insidersPercentHeld", R_INS,
+              _val(lambda b: _hold(b)["insider_pct"])),
+    FieldSpec("Holders", "Fallback / cross-check top holders", "yfinance", D, "Ticker.institutional_holders", R_OWN,
+              _val(lambda b: b.ownership.top_institutions if b.ownership else None)),
     # ----- news & filings
     FieldSpec("News", "Company news", "Finnhub (yfinance fallback)", D, "/company-news; Ticker.news", R_NEWS, _val(lambda b: b.news.items if b.news else None)),
     FieldSpec("News", "SEC filings feed", "SEC EDGAR", C, "submissions filings", "-", _val(lambda b: b.news.filings if b.news else None)),
@@ -189,6 +204,11 @@ CATALOG: list[FieldSpec] = [
     FieldSpec("Scorecard", "Pillar scores, strengths and risks", "Calculated (mixed inputs)", D, "core/scorecard.py, config/scoring.yaml",
               "In safe mode only licensed-safe inputs are used", _val(lambda b: b.analysis.snapshot if b.analysis else None)),
 ]
+
+
+def _hold(b) -> dict:
+    from core.holders import load_holders     # disk-cached; the Holders tab data
+    return load_holders(b.resolved.symbol)
 
 
 def coverage_rows(bundle, safe_mode: bool = False) -> list[dict]:

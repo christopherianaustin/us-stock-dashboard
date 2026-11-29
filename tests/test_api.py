@@ -70,6 +70,8 @@ def _calls(t: str, safe: bool):
         "earnings": lambda: api.earnings(t, safe),
         "dividends": lambda: api.dividends(t, safe),
         "ownership": lambda: api.ownership(t, safe),
+        "sentiment": lambda: api.sentiment(t, safe),
+        "holders": lambda: api.holders(t, safe, 50),
         "news": lambda: api.news(t, safe, 30),
         "profile": lambda: api.profile(t, safe),
         "coverage": lambda: api.coverage(t, safe),

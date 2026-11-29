@@ -15,9 +15,11 @@ const FinancialsTab = lazy(() => import('./tabs/FinancialsTab').then((m) => ({ d
 const StatementPage = lazy(() => import('./tabs/FinancialsTab').then((m) => ({ default: m.StatementPage })))
 const TechnicalsTab = lazy(() => import('./tabs/TechnicalsTab').then((m) => ({ default: m.TechnicalsTab })))
 const AboutTab = lazy(() => import('./tabs/AboutTab').then((m) => ({ default: m.AboutTab })))
+const HoldersTab = lazy(() => import('./tabs/HoldersTab').then((m) => ({ default: m.HoldersTab })))
+const HoldersPage = lazy(() => import('./tabs/HoldersTab').then((m) => ({ default: m.HoldersPage })))
 const DebugMenu = lazy(() => import('./components/DebugMenu').then((m) => ({ default: m.DebugMenu })))
 
-const TABS = ['analysis', 'fundamentals', 'news', 'financials', 'technicals', 'about'] as const satisfies readonly TKey[]
+const TABS = ['analysis', 'fundamentals', 'news', 'financials', 'technicals', 'holders', 'about'] as const satisfies readonly TKey[]
 type Tab = (typeof TABS)[number]
 
 const wideScreen = () => window.matchMedia('(min-width: 520px)').matches
@@ -56,6 +58,7 @@ function Page({ statusBar }: { statusBar: boolean }) {
   })
   const [toast, setToast] = useState<string | null>(null)
   const [statement, setStatement] = useState<'quarterly' | 'annual' | null>(null)
+  const [holdersPage, setHoldersPage] = useState<'holders' | 'insiders' | null>(null)
   const [debug, setDebug] = useState(false)
   const taps = useRef<number[]>([])
   const sentinel = useRef<HTMLDivElement>(null)
@@ -85,9 +88,9 @@ function Page({ statusBar }: { statusBar: boolean }) {
     if (!firstReady) return
     const run = () => {
       for (const m of [import('./tabs/FundamentalsTab'), import('./tabs/NewsTab'), import('./tabs/FinancialsTab'),
-        import('./tabs/TechnicalsTab'), import('./tabs/AboutTab')]) m.catch(() => {})
+        import('./tabs/TechnicalsTab'), import('./tabs/HoldersTab'), import('./tabs/AboutTab')]) m.catch(() => {})
       prefetch(s.ticker, [
-      ep.ratios(s.ticker), ep.valuation(s.ticker), ep.ownership(s.ticker), ep.profile(s.ticker), ep.news(s.ticker),
+      ep.ratios(s.ticker), ep.valuation(s.ticker), ep.sentiment(s.ticker), ep.holders(s.ticker), ep.profile(s.ticker), ep.news(s.ticker),
       ep.dividends(s.ticker), ep.earnings(s.ticker), ep.financials(s.ticker, 'quarterly', 'income'),
       ep.financials(s.ticker, 'quarterly', 'cashflow'), ep.financials(s.ticker, 'quarterly', 'balance'),
       ], s.mode, s.safe)
@@ -187,6 +190,7 @@ function Page({ statusBar }: { statusBar: boolean }) {
               {tab === 'news' && <NewsTab />}
               {tab === 'financials' && <FinancialsTab rate={rate} onFullStatement={setStatement} />}
               {tab === 'technicals' && <TechnicalsTab rate={rate} />}
+              {tab === 'holders' && <HoldersTab rate={rate} onSeeAll={setHoldersPage} />}
               {tab === 'about' && <AboutTab rate={rate} onToast={setToast} />}
             </Suspense>
           </main>
@@ -205,6 +209,7 @@ function Page({ statusBar }: { statusBar: boolean }) {
       )}
       <Suspense fallback={null}>
         {statement && <StatementPage period={statement} rate={rate} onClose={() => setStatement(null)} />}
+        {holdersPage && <HoldersPage kind={holdersPage} rate={rate} onClose={() => setHoldersPage(null)} />}
         {debug && <DebugMenu onClose={() => setDebug(false)} src={sum.src} />}
       </Suspense>
       <Toast text={toast} />

@@ -94,7 +94,7 @@ def test_length_limits():
     assert check_lengths(make(bullish=[pt("a")] * 5))                                   # max 4 per list
     assert check_lengths(make(bearish=[pt("x", title="Expensive")]))                    # title 2-6 words
     assert check_lengths(make(bearish=[pt("x", title="one two three four five six seven")]))
-    assert check_lengths(make(" ".join(["w"] * 26)))                                    # detail max 25 words
+    assert check_lengths(make(" ".join(["w"] * 31)))                                    # detail: asked 25, rejected over 30
     assert check_lengths(make("One sentence. Then another."))                           # detail is one sentence
     assert check_lengths(make(data_gaps=["a", "b", "c", "d"]))                          # data_gaps max 3
     assert check_lengths(make(bullish=[], bearish=[])) == []                            # empty lists are allowed
@@ -402,3 +402,41 @@ def test_license_tags_are_not_sent_to_the_model():
     assert "license_tag" in json.dumps(ti.payload)                            # still tracked in our code
     msg = user_message("valuation", "en", "USD", ti.payload)
     assert "license_tag" not in msg and "DEMO_ONLY" not in msg
+
+
+# =========================================================================== speed: fewer pointless retries
+def test_detail_limit_has_a_small_tolerance():
+    assert check_lengths(make(" ".join(["w"] * 28))) == []          # asked 25, accepted up to 30
+    assert check_lengths(make(" ".join(["w"] * 31)))
+
+
+@pytest.mark.parametrize("text", ["Big institutions hold 64.5% of shares.", "Insiders now hold 0.42% of shares.",
+                                  "Short sellers need about 3.4 days to buy the shares back.",
+                                  "The dividend could hold up in a weaker year."])
+def test_ordinary_descriptions_with_hold_or_buy_back_are_allowed(text):
+    assert check_banned(make(text), "ownership_sentiment") == []
+
+
+def test_real_advice_is_still_blocked():
+    for text in ("You should hold the stock.", "It is a good time to buy.", "Hold on to your shares."):
+        assert check_banned(make(text), "valuation"), text
+
+
+def test_retry_after_a_failed_check_uses_more_effort(tmp_store, monkeypatch):
+    efforts = []
+
+    class Fake(AIClient):
+        def summarize(self, user):
+            efforts.append(self.cfg.ai_effort)
+            bad = make("The stock is undervalued.")
+            return client_mod.CallResult(bad if len(efforts) == 1 else GOOD, client_mod.Usage(10, 10, 0, 0),
+                                         "claude-opus-5-5", False, None)
+
+    monkeypatch.setattr(service, "AIClient", Fake)
+    out = service.get_summary("AAPL", "valuation", "en", "USD", tab_input(), cfg=cfg(ai_effort="low"))
+    assert out["source"] == "ai" and out["attempts"] == 2 and efforts == ["low", "medium"]
+
+
+def test_short_selling_explained_is_not_a_prediction():
+    assert check_banned(make("Only 0.9% of shares are sold short (bets the price will fall)."), "ownership_sentiment") == []
+    assert check_banned(make("The price will fall."), "ownership_sentiment")

@@ -60,3 +60,13 @@ allowed_phrases:
 analyst_exception_tabs:
   - ownership_sentiment
   - earnings
+
+# Patterns (regular expressions) for ordinary descriptions that contain a banned word. Removed before the check.
+allowed_patterns:
+  - '\b(institutions?|funds?|insiders?|investors?|leaders?|executives?|owners?|holders?)\s+(\w+\s+)?hold\b'   # "institutions hold 64.5%"
+  - '\bhold\s+up\b'                          # "how well the dividend could hold up"
+  - '\bbuy(ing)?\s+(\w+\s+){0,2}back\b'      # short sellers "buy the shares back"; company buybacks
+  - '\bbet(s|ting)?\s+(that\s+)?(the\s+)?(price|stock|shares?)\s+will\s+fall\b'   # what short sellers do, not a prediction
+  - '\b(open[- ]market|insider)\s+(buy|sell)\b'   # Holders tab: "the most recent open-market buy"
+  - '\b(beli|jual)\s+(bersih|di\s+pasar)\b'      # "beli bersih" (net buying), "jual di pasar" (sold on the market)
+  - '\btransaksi\s+(beli|jual)\b'                # "transaksi beli" (a purchase)

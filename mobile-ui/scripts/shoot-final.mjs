@@ -2,19 +2,29 @@
 // Every tab in English and Indonesian, plus the loading, error, empty, offline and tap states.
 // Needs `npm run preview` (127.0.0.1:4173) and the API (127.0.0.1:8000).
 // Usage: node scripts/shoot-final.mjs [TICKER=AAPL]
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 
 const T = process.argv[2] ?? 'AAPL'
 const OUT = '../design/final'
 mkdirSync(OUT, { recursive: true })
 const BASE = 'http://127.0.0.1:4173/?statusbar=1'
-const TABS = ['analysis', 'fundamentals', 'news', 'financials', 'technicals', 'about']
+const TABS = ['analysis', 'fundamentals', 'news', 'financials', 'technicals', 'holders', 'about']
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const shots = []
 
 async function newPage() {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })
+  // AI Insight: answer from the saved step-10b samples (public/mock), so screenshots never spend API money.
+  // Sections without a saved sample get "AI off", and their card is hidden.
+  await ctx.route('**/ai-summary**', (r) => {
+    const u = new URL(r.request().url())
+    const t = u.pathname.split('/')[2], tab = u.searchParams.get('tab'), lang = u.searchParams.get('lang')
+    const f = `public/mock/${t}/ai_${tab}_${lang}.json`
+    const body = existsSync(f) ? readFileSync(f, 'utf8')
+      : JSON.stringify({ ticker: t, generated_at: '', production_safe_mode: false, data: { enabled: false } })
+    return r.fulfill({ status: 200, contentType: 'application/json', body })
+  })
   const page = await ctx.newPage()
   return { ctx, page }
 }
@@ -81,6 +91,22 @@ for (const lang of ['en', 'id']) {
   await ctx.close()
 }
 
+// 2b. Holders: the two "See all" pages
+{
+  const { ctx, page } = await newPage()
+  await page.goto(`${BASE}&t=${T}&tab=holders`)
+  await page.locator('h1').waitFor({ timeout: 120000 })
+  await settle(page)
+  await page.getByRole('button', { name: /^See all \d+/ }).click()
+  await settle(page)
+  await screen(page, `23-${T}-holders-see-all`)
+  await page.getByRole('dialog').getByLabel('Back').click()
+  await page.getByRole('button', { name: 'See all transactions' }).click()
+  await settle(page)
+  await screen(page, `24-${T}-insider-trades-see-all`)
+  await ctx.close()
+}
+
 // 3. Loading state (API answers slowly)
 {
   const { ctx, page } = await newPage()
@@ -110,7 +136,7 @@ for (const lang of ['en', 'id']) {
 {
   // one section fails, the rest of the page still works
   const { ctx, page } = await newPage()
-  await page.route('**/ownership**', (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{"detail":"Upstream timeout"}' }))
+  await page.route('**/sentiment**', (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{"detail":"Upstream timeout"}' }))
   await page.goto(`${BASE}&t=${T}&mode=live`)
   await page.locator('h1').waitFor({ timeout: 120000 })
   await settle(page)

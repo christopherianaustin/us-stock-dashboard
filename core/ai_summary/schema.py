@@ -13,7 +13,8 @@ LIMITS = {
     "points": 4,            # per list
     "title_words_min": 2,
     "title_words_max": 6,
-    "detail_words": 25,
+    "detail_words": 25,      # what the prompt asks for
+    "detail_words_hard": 30, # what the check rejects: a 26-28 word sentence is not worth a second AI call (speed)
     "data_gaps": 3,
 }
 

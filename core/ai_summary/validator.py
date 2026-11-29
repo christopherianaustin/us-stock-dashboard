@@ -71,6 +71,7 @@ def check_banned(s: TabSummary, tab: str) -> list[str]:
     exempt_tab = tab in cfg.get("analyst_exception_tabs", [])
     analyst_res = [_phrase_re(w) for w in cfg.get("analyst_words", [])]
     allowed_res = [_phrase_re(w) for w in cfg.get("allowed_phrases", [])]
+    allowed_res += [re.compile(x, re.IGNORECASE) for x in cfg.get("allowed_patterns", [])]
     failures = []
     for name, text in texts_of(s):
         for sent in sentences(text):
@@ -174,7 +175,7 @@ def check_lengths(s: TabSummary) -> list[str]:
             n = words(p.title)
             if not L["title_words_min"] <= n <= L["title_words_max"]:
                 f.append(f"{kind}[{i}].title has {n} words ({L['title_words_min']} to {L['title_words_max']})")
-            if words(p.detail) > L["detail_words"]:
+            if words(p.detail) > L["detail_words_hard"]:
                 f.append(f"{kind}[{i}].detail has {words(p.detail)} words (max {L['detail_words']})")
             if len(sentences(p.detail)) > 1:
                 f.append(f"{kind}[{i}].detail has {len(sentences(p.detail))} sentences (must be one)")

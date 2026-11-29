@@ -1,0 +1,7 @@
+# Manual fixes for the ticker -> CUSIP mapping used with SEC Form 13F data (Phase 11b).
+# Normally the CUSIP is found automatically (OpenFIGI check + issuer name). Add a line here only when that
+# picks the wrong security or finds none. A ticker can have several CUSIPs (e.g. an old one after a merger).
+#
+# TICKER: [CUSIP, ...]
+# Example:
+# BRK-B: ["084670702"]

@@ -21,7 +21,7 @@ log = get_logger("ai_card")
 # Streamlit tab key -> AI tab (core/ai_summary/input_builder.TABS). The Coverage tab has no AI card.
 AI_TAB = {"summary": "summary", "price": "price_technicals", "earnings": "earnings", "financials": "financials",
           "valuation": "valuation", "health": "profitability_health", "dividends": "dividends",
-          "ownership": "ownership_sentiment", "news": "news_filings", "profile": "company_profile"}
+          "ownership": "ownership_sentiment", "holders": "holders", "news": "news_filings", "profile": "company_profile"}
 
 TXT = {
     "en": {"label": "AI Insight", "auto": "Automatic summary", "writing": "Writing the AI Insight…",

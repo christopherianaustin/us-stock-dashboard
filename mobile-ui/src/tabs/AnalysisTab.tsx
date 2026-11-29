@@ -1,5 +1,5 @@
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart } from 'recharts'
-import { ep, useData, useSettings, type V } from '../lib/data'
+import { ep, usePrefetchAI, useData, useSettings, type V } from '../lib/data'
 import { byUnit, num, shortName } from '../lib/format'
 import { glossary, useL, useT } from '../lib/i18n'
 import * as P from '../lib/plain'
@@ -11,6 +11,7 @@ type Pillar = { pillar: string; label: string; score: number | null; level: stri
 const LEVEL_TONE: Record<string, P.Tone> = { strong: 'good', neutral: 'neutral', weak: 'watch' }
 
 export function AnalysisTab({ rate, priceUsd }: { rate: number; priceUsd: number | null }) {
+  usePrefetchAI(['summary'])   // AI Insight starts with the data, not after it
   const t = useT()
   const L = useL()
   const s = useSettings()

@@ -1,4 +1,5 @@
-"""Tab 8: Ownership & Sentiment. Analyst ratings are third-party opinions and always labeled as such."""
+"""Tab 8: Analysts and Sentiment (SPEC 17.2). Analyst ratings are third-party opinions and always labeled as such.
+Holders and insider trades moved to the Holders tab (app/components/holders_tab.py, SEC filings)."""
 from __future__ import annotations
 
 from typing import Optional
@@ -16,66 +17,6 @@ from core.sentiment import RATING_COLS, RATING_LABELS
 def _demo(src: str, note: str) -> DataPoint:
     s = Source.FINNHUB if src == Source.FINNHUB.value else Source.YFINANCE
     return DataPoint(value=1, source=s, license_tag=LicenseTag.DEMO_ONLY, note=note)
-
-
-def _holders(o: OwnershipData) -> None:
-    c1, c2 = st.columns([1, 1.6])
-    with c1:
-        st.markdown("##### Who owns the shares", help=tooltip("holders", ui.lang()))
-        b = o.breakdown
-        if b:
-            st.plotly_chart(charts.donut(list(b), list(b.values())), key=f"{o.symbol}_holders_donut",
-                            config={"displayModeBar": False})
-            st.caption(f"Insiders {b['Insiders']:.1%} · institutions {b['Institutions']:.1%}"
-                       + (f" ({o.institutions_count:,} institutions)" if o.institutions_count else ""))
-        else:
-            st.caption("N/A (no ownership breakdown available)")
-    with c2:
-        st.markdown("##### Top 10 institutional holders", help=tooltip("holders", ui.lang()))
-        t = o.top_institutions
-        if t.empty:
-            st.caption("N/A (no institutional holder data)")
-        else:
-            show = t.copy()
-            if "% of shares" in show:
-                show["% of shares"] = show["% of shares"].map(lambda v: f"{v:.2%}")
-            if "change in shares" in show:
-                show["change in shares"] = show["change in shares"].map(lambda v: f"{v:+.2%}")
-            if "value" in show:
-                show["value"] = show["value"].map(ui.fmt_big_money)
-            if "shares" in show:
-                show["shares"] = show["shares"].map(lambda v: f"{v / 1e6:,.1f}M")
-            if "date reported" in show:
-                show["date reported"] = pd.to_datetime(show["date reported"]).dt.date
-            st.dataframe(show, hide_index=True, width="stretch")
-            st.download_button("Download CSV", t.to_csv(index=False).encode("utf-8"),
-                               file_name=f"{o.symbol}_institutions.csv", mime="text/csv", key=f"dl_inst_{o.symbol}")
-    ui.badge(_demo("yfinance", "Holder data from 13F filings, collected by Yahoo Finance"))
-
-
-def _insiders(o: OwnershipData) -> None:
-    st.markdown("##### Insider buying and selling (by month)", help=tooltip("insiders", ui.lang()))
-    m = o.insider_monthly
-    if m.empty:
-        st.caption("No insider purchases or sales reported recently.")
-    else:
-        x = [f"{d:%b %Y}" for d in m.index]
-        st.plotly_chart(charts.signed_bars(x, list(m["net"]), "Net insider buying ($)", kind="money"),
-                        key=f"{o.symbol}_insider_net", config={"displayModeBar": False})
-        st.caption(f"Green = insiders bought more than they sold; red = sold more. Last 24 months: bought "
-                   f"{ui.fmt_big_money(m['bought'].sum())}, sold {ui.fmt_big_money(-m['sold'].sum())}.")
-    t = o.insiders
-    if not t.empty:
-        with st.expander(f"Insider transactions ({len(t)})"):
-            show = t.copy()
-            show["date"] = show["date"].dt.date
-            show["type"] = show["type"].map({"buy": "🟢 purchase", "sell": "🔴 sale", "other": "⚪ other"})
-            show["value"] = show["value"].map(lambda v: ui.fmt_big_money(v) if pd.notna(v) and v else "—")
-            st.dataframe(show, hide_index=True, width="stretch")
-            st.caption("'Other' = stock awards, gifts or option exercises (not counted as buying or selling).")
-            st.download_button("Download CSV", t.to_csv(index=False).encode("utf-8"),
-                               file_name=f"{o.symbol}_insiders.csv", mime="text/csv", key=f"dl_ins_{o.symbol}")
-    ui.badge(_demo("yfinance", "Insider transactions (SEC Form 4) collected by Yahoo Finance"))
 
 
 def _analysts(o: OwnershipData) -> None:
@@ -134,13 +75,10 @@ def render_ownership_tab(o: Optional[OwnershipData]) -> None:
         st.info("Ownership data is not available right now.")
         return
     if ui.safe_mode():
-        st.info(f"{ui.SAFE_MODE_TEXT}. Holders, insider trades, analyst ratings and short interest come from demo "
-                "sources here. (Insider trades are also available licensed-safe from SEC Form 4, see News & Filings.)")
+        st.info(f"{ui.SAFE_MODE_TEXT}. Analyst ratings and short interest come from demo sources here. "
+                "(Holders and insider trades come from SEC filings: see the Holders tab.)")
         return
-    _holders(o)
-    st.divider()
-    _insiders(o)
-    st.divider()
+    st.caption("Who owns the stock and insider trades are in the **Holders** tab (official SEC filings).")
     _analysts(o)
     st.divider()
     _short(o)

@@ -15,7 +15,8 @@ from dataclasses import dataclass, field
 from typing import Any, Optional
 
 TABS: tuple[str, ...] = ("summary", "price_technicals", "earnings", "financials", "valuation",
-                         "profitability_health", "dividends", "ownership_sentiment", "news_filings", "company_profile")
+                         "profitability_health", "dividends", "ownership_sentiment", "holders", "news_filings",
+                         "company_profile")
 
 # API sections each tab needs (names used by the API collector; see api/main.py ai_summary)
 TAB_SECTIONS: dict[str, tuple[str, ...]] = {
@@ -26,7 +27,8 @@ TAB_SECTIONS: dict[str, tuple[str, ...]] = {
     "valuation": ("summary", "ratios", "valuation"),
     "profitability_health": ("summary", "ratios", "profile"),
     "dividends": ("summary", "dividends", "ratios"),
-    "ownership_sentiment": ("summary", "ownership", "valuation"),
+    "ownership_sentiment": ("summary", "sentiment", "valuation"),
+    "holders": ("summary", "holders"),
     "news_filings": ("summary", "news"),
     "company_profile": ("summary", "profile"),
 }
@@ -41,6 +43,7 @@ TAB_PILLARS: dict[str, Optional[tuple[str, ...]]] = {
     "profitability_health": ("profitability", "financial_health"),
     "dividends": ("dividend",),
     "ownership_sentiment": None,
+    "holders": None,
     "news_filings": None,
     "company_profile": None,
 }
@@ -521,7 +524,7 @@ def _tab_dividends(b: Builder, s: dict, out: dict) -> None:
 
 
 def _tab_ownership(b: Builder, s: dict, out: dict) -> None:
-    o, val = s.get("ownership") or {}, s.get("valuation") or {}
+    o, val = s.get("sentiment") or s.get("ownership") or {}, s.get("valuation") or {}
     c = o.get("analyst_consensus") or {}
     cv = c.get("value")
     if cv:
@@ -546,29 +549,84 @@ def _tab_ownership(b: Builder, s: dict, out: dict) -> None:
         b.track(ch.get("license_tag"))
         out["recent_rating_changes_by_analysts"] = [{k: r.get(k) for k in ("date", "firm", "action", "from", "to")}
                                                     for r in ch["items"][:6]]
-    hb = o.get("holder_breakdown") or {}
-    if hb.get("value"):
-        b.track(hb.get("license_tag"))
-        out["who_owns_the_shares_pct"] = {k: _pct_points(v) for k, v in hb["value"].items()}
-    ti = o.get("top_institutions") or {}
-    if ti.get("available") and ti.get("items"):
-        out["top_institutions"] = [{"holder": r.get("holder"), "pct_of_shares": _pct_points(r.get("% of shares"))}
-                                   for r in ti["items"][:5]]
-    im = o.get("insider_monthly_net") or {}
-    if im.get("available") and im.get("items"):
-        b.track(im.get("license_tag"))
-        rows = im["items"][-6:]
-        out["insider_net_buying_by_month"] = {
-            "unit": b.conv(max((abs(r.get("net") or 0) for r in rows), default=0) or 1, "USD")[1],
-            "note": "Positive = insiders bought more than they sold; negative = sold more.",
-            "months": [{"month": str(r.get("month"))[:7], "net": b.cmp(r.get("net") or 0, "USD")} for r in rows]}
-    else:
-        b.missing.append({"key": "insider_trades", "label": "Insider trades", "reason": im.get("na_reason") or "No insider trades"})
     sh = o.get("short_interest") or {}
     if sh.get("value"):
         b.track(sh.get("license_tag"))
         out["short_interest"] = {"pct_of_float_sold_short": _pct_points(sh["value"].get("pct_float")),
                                  "days_to_cover": round_sig(sh["value"].get("days_to_cover")), "as_of": sh["value"].get("as_of")}
+
+
+def _tab_holders(b: Builder, s: dict, out: dict) -> None:
+    h = s.get("holders") or {}
+    sn = h.get("snapshot") or {}
+    b.add("institutions_pct", "Share of all shares held by 13F institutions", _pct_val(sn.get("institutions_pct")), "%")
+    b.add("insiders_pct", "Share of all shares held by insiders", _pct_val(sn.get("insiders_pct")), "%")
+    b.add("holders_13f", "Number of 13F institutions holding the stock", sn.get("holders_13f"), "count")
+    b.add("holders_13f_change", "Change in the number of 13F holders vs the previous quarter", sn.get("holders_13f_change"), "count")
+    b.add("concentration_top10", "Share of all shares held by the 10 biggest institutions",
+          _pct_val(h.get("concentration_top10_pct")), "%")
+    fr = h.get("data_freshness") or {}
+    if fr.get("latest_13f_quarter"):
+        out["data_dates"] = {"latest_13f_quarter_end": fr["latest_13f_quarter"],
+                             "latest_13f_quarter_complete": fr.get("latest_13f_quarter_complete"),
+                             "latest_insider_filing": fr.get("latest_form4_filing"),
+                             "note": "13F holdings are reported up to 45 days after each quarter ends."}
+    flow = h.get("institutional_flow") or {}
+    if _block_missing(b, "institutional_flow", "Institutional buying and selling by quarter", flow):
+        out["institutional_flow_by_quarter"] = {
+            "note": "Net shares bought (+) or sold (-) by 13F institutions that filed in both quarters; counts of "
+                    "institutions that opened (new), added to, reduced or closed (sold out) a position.",
+            "quarters": [{"quarter_end": q.get("period"), "holders": q.get("holders"),
+                          "net_shares_million": round_sig((q.get("net_shares") or 0) / 1e6),
+                          "new": q.get("New"), "added": q.get("Added"), "reduced": q.get("Reduced"),
+                          "sold_out": q.get("Sold out"), "complete": q.get("complete")}
+                         for q in flow["items"][-4:]]}
+    for key, label in (("biggest_buyers", "Biggest institutional buyers last quarter"),
+                       ("biggest_sellers", "Biggest institutional sellers last quarter")):
+        bl = h.get(key) or {}
+        if bl.get("available") and bl.get("items"):
+            b.track(bl.get("license_tag"))
+            out[key] = [{"name": r.get("display_name") or r.get("name"), "change_shares_million": round_sig((r.get("change_shares") or 0) / 1e6),
+                         "status": r.get("status")} for r in bl["items"][:3]]
+    th = h.get("top_holders") or {}
+    if th.get("available") and th.get("items"):
+        out["top_holders"] = [{"name": r.get("display_name") or r.get("name"), "pct_of_shares": round_sig(r.get("pct_outstanding")),
+                               "status_vs_last_quarter": r.get("status")} for r in th["items"][:5]]
+    def money(v):
+        return dict(zip(("value", "unit"), b.conv(v, "USD"))) if v is not None else None
+
+    sm = h.get("insider_summary") or {}
+    if sm.get("value"):
+        b.track(sm.get("license_tag"))
+        out["insider_open_market_trades"] = {
+            "note": "Only open-market buys and sales; grants, option exercises and tax withholding are left out.",
+            **{f"last_{k[:-1]}_months": {
+                "buy_value": money(v.get("buy_value")), "sale_value": money(v.get("sale_value")),
+                "net_value": money(v.get("net_value")), "insiders_buying": v.get("buyers"),
+                "insiders_selling": v.get("sellers"),
+                "pct_of_sale_value_pre_planned_10b5_1": round_sig(v.get("planned_sale_pct"))}
+               for k, v in sm["value"].items()}}
+    else:
+        b.missing.append({"key": "insider_trades", "label": "Insider trades", "reason": sm.get("na_reason") or "Not available"})
+    lb = (h.get("insider_last_buy") or {}).get("value")
+    if lb:
+        out["most_recent_insider_open_market_buy"] = {"date": lb.get("date"), "insider": lb.get("insider"),
+                                                      "role": lb.get("role"), "value": money(lb.get("value"))}
+    cl = h.get("insider_clusters") or {}
+    if cl.get("available") and cl.get("items"):
+        out["cluster_buying"] = [{"from": c.get("start"), "to": c.get("end"), "insiders": len(c.get("insiders") or [])}
+                                 for c in cl["items"][-2:]]
+    bo = h.get("big_owners") or {}
+    if bo.get("available") and bo.get("items"):
+        out["owners_over_5_pct"] = [{"name": o.get("owner"), "pct": o.get("pct"), "type": o.get("type"),
+                                     "share_class": o.get("share_class")} for o in bo["items"][:4]]
+
+
+def _pct_val(v: Optional[dict]) -> Optional[dict]:
+    """Percent values that are already in % points (0-100)."""
+    if not v or v.get("value") is None:
+        return v
+    return {**v, "value": round_sig(v["value"])}
 
 
 FORM_TEXT = {"10-K": "Annual report", "10-Q": "Quarterly report", "8-K": "Company news (current report)",
@@ -610,7 +668,8 @@ def _tab_profile(b: Builder, s: dict, out: dict) -> None:
 
 BUILDERS = {"summary": _tab_summary, "valuation": _tab_valuation, "price_technicals": _tab_price,
             "earnings": _tab_earnings, "financials": _tab_financials, "profitability_health": _tab_prof_health,
-            "dividends": _tab_dividends, "ownership_sentiment": _tab_ownership, "news_filings": _tab_news,
+            "dividends": _tab_dividends, "ownership_sentiment": _tab_ownership, "holders": _tab_holders,
+            "news_filings": _tab_news,
             "company_profile": _tab_profile}
 
 

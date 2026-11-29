@@ -16,3 +16,5 @@ PyYAML==6.0.3
 pytest==9.2.0
 # AI summaries (Phase 10). anthropic 2.x installs httpx2 itself.
 anthropic==2.14.0
+# SEC 13F holders (Phase 11b). duckdb 2.0.1's DLL was blocked by Windows Application Control; 1.5.1 loads.
+duckdb==1.5.1

@@ -19,9 +19,12 @@ With `PRODUCTION_SAFE_MODE=true` every DEMO_ONLY item is hidden and shows "Requi
 1. **Connect the Nanovest price feed** (`core/providers/nanovest_price.py`, then `PRICE_PROVIDER=nanovest`).
    Every price-based ratio, technical indicator, risk metric and the valuation history turn into CALCULATED_SAFE
    automatically, because they are calculated from SEC data plus the price.
-2. **Parse SEC 13F and Form 4 filings directly** (free, licensed-safe) for institutional holders and insider trades.
+2. **Done in Phase 11:** institutional holders (SEC 13F data sets), insider trades (SEC Form 4) and 5% owners
+   (13D/13G) now come straight from the SEC. Left to replace: the ticker-to-CUSIP check through **OpenFIGI**
+   (tagged DEMO_ONLY until its terms are checked for production; a manual list in `config/cusip_overrides.yaml`
+   works without it) and insiders' % of shares (Yahoo).
 3. **License one estimates vendor** (EPS / revenue estimates, revisions, earnings calendar, analyst ratings and price
-   targets): this replaces the whole Earnings tab's demo data and parts of Valuation and Ownership.
+   targets): this replaces the whole Earnings tab's demo data and parts of Valuation and Analysts and Sentiment.
 4. **License a news feed and a corporate-actions feed** (dividends, splits, ex-dates).
 5. **Risk-free rate**: switch `^IRX` to the US Treasury's daily rates (public domain).
 
@@ -132,16 +135,26 @@ With `PRODUCTION_SAFE_MODE=true` every DEMO_ONLY item is hidden and shows "Requi
 | Next ex-dividend date | yfinance | 🟠 DEMO_ONLY | `Ticker.calendar['Ex-Dividend Date']` | Licensed corporate-actions feed (e.g. Nasdaq, exchange data vendors); SEC 8-K/10-Q as cross-check |
 | Payout ratio | Calculated from SEC | 🔵 CALCULATED_SAFE | `dividends paid / net income (TTM)` | already licensed-safe |
 
-### Ownership
+### Analysts and sentiment
 
 | Field | Source | License | Where it comes from | Production replacement |
 |---|---|---|---|---|
-| Insiders % / institutions % | yfinance | 🟠 DEMO_ONLY | `Ticker.major_holders` | SEC 13F filings parsed directly (free, licensed-safe) or FactSet Ownership |
-| Top institutional holders | yfinance | 🟠 DEMO_ONLY | `Ticker.institutional_holders` | SEC 13F filings parsed directly (free, licensed-safe) or FactSet Ownership |
-| Insider transactions | yfinance | 🟠 DEMO_ONLY | `Ticker.insider_transactions` | SEC Form 4 filings parsed directly (free, licensed-safe) |
 | Wall Street analysts' ratings | Finnhub, yfinance | 🟠 DEMO_ONLY | `/stock/recommendation; Ticker.recommendations` | Licensed analyst ratings: LSEG, FactSet, Benzinga, Zacks |
 | Upgrades / downgrades | yfinance | 🟠 DEMO_ONLY | `Ticker.upgrades_downgrades` | Licensed analyst ratings: LSEG, FactSet, Benzinga, Zacks |
 | Short interest | yfinance | 🟠 DEMO_ONLY | `Ticker.info shortPercentOfFloat, shortRatio` | FINRA / exchange short-interest files (licensed) |
+
+### Holders
+
+| Field | Source | License | Where it comes from | Production replacement |
+|---|---|---|---|---|
+| Institutional holders, % held, quarter changes and flow | SEC Form 13F data sets | 🟢 COMMERCIAL_OK | `data/13f/13f.duckdb (scripts/update_13f.py)` | already licensed-safe |
+| Ticker to CUSIP check | OpenFIGI | 🟠 DEMO_ONLY | `api.openfigi.com/v3/mapping` | CUSIP Global Services license, or a manual ticker-to-CUSIP list (config/cusip_overrides.yaml) |
+| Holding value (shares x quarter-end price) | Calculated (yfinance price) | 🟠 DEMO_ONLY | `13F shares x close on the quarter end` | Nanovest price feed (PRICE_PROVIDER=nanovest) or licensed exchange data (e.g. Nasdaq / NYSE via a data vendor) |
+| Insider transactions (Form 4) | SEC EDGAR | 🟢 COMMERCIAL_OK | `Form 4 / 4/A XML, last 24 months` | already licensed-safe |
+| Insider summary, 10b5-1 share, cluster buying | Calculated from SEC | 🔵 CALCULATED_SAFE | `core/insiders.py` | already licensed-safe |
+| Owners of 5% or more (13D / 13G) | SEC EDGAR | 🟢 COMMERCIAL_OK | `SCHEDULE 13D/13G XML (since 2025)` | already licensed-safe |
+| Insiders' % of shares | yfinance | 🟠 DEMO_ONLY | `Ticker.major_holders insidersPercentHeld` | Latest SEC Form 4 holdings of each insider, added up (free, licensed-safe) |
+| Fallback / cross-check top holders | yfinance | 🟠 DEMO_ONLY | `Ticker.institutional_holders` | SEC 13F filings parsed directly (free, licensed-safe) or FactSet Ownership |
 
 ### News
 
@@ -157,4 +170,4 @@ With `PRODUCTION_SAFE_MODE=true` every DEMO_ONLY item is hidden and shows "Requi
 | Pillar scores, strengths and risks | Calculated (mixed inputs) | 🟠 DEMO_ONLY | `core/scorecard.py, config/scoring.yaml` | In safe mode only licensed-safe inputs are used |
 
 ---
-73 fields: 21 COMMERCIAL_OK, 10 CALCULATED_SAFE, 42 DEMO_ONLY.
+78 fields: 24 COMMERCIAL_OK, 11 CALCULATED_SAFE, 43 DEMO_ONLY.

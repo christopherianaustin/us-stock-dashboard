@@ -4,7 +4,7 @@
 - The system prompt is the same on every call, so it is marked for prompt caching.
 - Refusals: the server-side fallback is on (beta server-side-fallback-2026-07-01, fallbacks="default"); if the final
   answer is still a refusal, AIRefused is raised and the caller shows the rule-based fallback.
-- Model and effort come from settings (AI_MODEL, AI_EFFORT), so cheaper or faster options can be tested later.
+- Model, effort and thinking come from settings (AI_MODEL, AI_EFFORT, AI_THINKING), so cheaper or faster options can be tested later.
 """
 from __future__ import annotations
 
@@ -96,6 +96,19 @@ def tab_focus() -> dict:
         return yaml.safe_load(f)
 
 
+def thinking_off(model: str, cfg: Settings) -> Optional[dict]:
+    """AI_THINKING=off: answer without thinking first (much faster, some quality risk). Each model spells it
+    differently; Opus 5.5 can't switch thinking off (effort is its only control), so nothing is sent there.
+    Both settings need effort "high" or lower."""
+    if cfg.ai_thinking != "off" or cfg.ai_effort in ("xhigh", "max"):
+        return None
+    if model.startswith("claude-sonnet-5-5"):
+        return {"type": "between_tools"}
+    if model.startswith(("claude-haiku-5-5", "claude-opus-5-")) and not model.startswith("claude-opus-5-5"):
+        return {"type": "disabled"}
+    return None
+
+
 def without_license_tags(x):
     """License tags stay in our code (cards, coverage report, safe mode) but are not sent to the model: it was
     skipping demo-tagged facts and listing "demo data" in data_gaps, which means nothing to app users."""
@@ -146,6 +159,8 @@ class AIClient:
             output_format=TabSummary,
             output_config={"effort": self.cfg.ai_effort},
         )
+        if (thinking := thinking_off(model, self.cfg)) is not None:
+            kwargs["thinking"] = thinking
         if model in FALLBACK_MODELS:
             kwargs.update(betas=[FALLBACK_BETA], fallbacks="default")
         try:

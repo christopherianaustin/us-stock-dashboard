@@ -35,9 +35,12 @@ With `PRODUCTION_SAFE_MODE=true` every DEMO_ONLY item is hidden and shows "Requi
 1. **Connect the Nanovest price feed** (`core/providers/nanovest_price.py`, then `PRICE_PROVIDER=nanovest`).
    Every price-based ratio, technical indicator, risk metric and the valuation history turn into CALCULATED_SAFE
    automatically, because they are calculated from SEC data plus the price.
-2. **Parse SEC 13F and Form 4 filings directly** (free, licensed-safe) for institutional holders and insider trades.
+2. **Done in Phase 11:** institutional holders (SEC 13F data sets), insider trades (SEC Form 4) and 5% owners
+   (13D/13G) now come straight from the SEC. Left to replace: the ticker-to-CUSIP check through **OpenFIGI**
+   (tagged DEMO_ONLY until its terms are checked for production; a manual list in `config/cusip_overrides.yaml`
+   works without it) and insiders' % of shares (Yahoo).
 3. **License one estimates vendor** (EPS / revenue estimates, revisions, earnings calendar, analyst ratings and price
-   targets): this replaces the whole Earnings tab's demo data and parts of Valuation and Ownership.
+   targets): this replaces the whole Earnings tab's demo data and parts of Valuation and Analysts and Sentiment.
 4. **License a news feed and a corporate-actions feed** (dividends, splits, ex-dates).
 5. **Risk-free rate**: switch `^IRX` to the US Treasury's daily rates (public domain).
 

@@ -423,6 +423,100 @@ def ownership(ticker: str = TickerPath, safe_mode: Optional[bool] = SafeQuery):
     })
 
 
+@app.get("/stocks/{ticker}/sentiment", response_model=Envelope, tags=["stocks"],
+         summary="Analysts and Sentiment tab: Wall Street analysts' ratings, rating changes, short interest")
+def sentiment(ticker: str = TickerPath, safe_mode: Optional[bool] = SafeQuery):
+    """The old /ownership route still works (the mobile prototype used it); holders and insiders moved to /holders."""
+    d = ownership(ticker, safe_mode)
+    keep = ("wall_street_analysts_ratings", "analyst_consensus", "rating_changes", "short_interest")
+    return d.model_copy(update={"data": {k: v for k, v in d.data.items() if k in keep}})
+
+
+@app.get("/stocks/{ticker}/holders", response_model=Envelope, tags=["stocks"],
+         summary="Holders tab: institutions (SEC 13F), insiders (SEC Form 4), 5% owners (13D/13G)")
+def holders(ticker: str = TickerPath, safe_mode: Optional[bool] = SafeQuery,
+            transactions: int = Query(300, ge=0, le=2000, description="How many insider transactions to return")):
+    """Facts only. 13F is filed up to 45 days after each quarter, by funds managing over $100 million (long
+    positions only). Insider totals count open-market buys (code P) and sales (code S) only."""
+    from core.holders import SEC_13DG, SEC_13F, SEC_F4, YF, breakdown, load_holders, snapshot
+
+    b, safe = get_bundle(ticker), is_safe(safe_mode)
+    h = load_holders(b.resolved.symbol)
+    C, CALC = LicenseTag.COMMERCIAL_OK.value, LicenseTag.CALCULATED_SAFE.value
+    err = h.get("errors") or {}
+    inst = h.get("institutions") or {}
+    ins = h.get("insiders") or {}
+    q_as_of = inst.get("latest_period")
+    f4_as_of = ins.get("latest_filing")
+
+    def na(v: dict, reason: Optional[str]) -> dict:
+        if v.get("value") in (None, [], {}) and reason:
+            v["na_reason"] = reason
+        return v
+
+    def blk(items, source, tag, as_of, reason):
+        out = block(items, source, tag, safe, as_of=as_of)
+        if not out["available"] and reason and out.get("na_reason") != SAFE_TEXT:
+            out["na_reason"] = reason
+        return out
+
+    snap = snapshot(h)
+    pct_tag = DEMO if inst.get("shares_outstanding_source") == "yfinance" else CALC   # % needs shares outstanding
+    ie, fe = err.get("institutions"), err.get("insiders")
+    bd = breakdown(h, include_insiders=not safe)
+    data = {
+        "snapshot": {
+            "institutions_pct": na(raw(snap["institutions_pct"], SEC_13F, pct_tag, safe, as_of=q_as_of), ie),
+            "insiders_pct": raw(snap["insider_pct"], YF, DEMO, safe, note="Insiders' share of all shares (Yahoo Finance)"),
+            "holders_13f": na(raw(snap["holders"], SEC_13F, C, safe, as_of=q_as_of), ie),
+            "holders_13f_change": na(raw(snap["holders_change"], SEC_13F, C, safe, as_of=q_as_of), ie),
+            "insider_net_value_6m": na(raw(snap["insider_net_6m"], SEC_F4, C, safe, as_of=f4_as_of,
+                                           note="Open-market buys minus sales, last 6 months, US dollars"), fe),
+        },
+        "data_freshness": {
+            "latest_13f_quarter": q_as_of, "latest_13f_quarter_complete": inst.get("latest_complete"),
+            "13f_filings_through": inst.get("data_through"), "latest_form4_filing": f4_as_of,
+            "note": "13F data is reported up to 45 days after each quarter ends, so it can be out of date. "
+                    "It only shows long positions of funds managing over $100 million."},
+        "ownership_breakdown": na(raw(bd if not (safe and pct_tag == DEMO) else None,
+                                      SEC_13F if safe else "SEC 13F + yfinance (insiders)",
+                                      CALC if safe else DEMO, False, as_of=q_as_of,
+                                      note=None if not safe else "Insiders' share needs a licensed source: shown as part of 'Insiders and other'"), ie),
+        "top_holders": blk(inst.get("top_holders"), SEC_13F, C, q_as_of, ie),
+        "biggest_buyers": blk(inst.get("buyers"), SEC_13F, C, q_as_of, ie),
+        "biggest_sellers": blk(inst.get("sellers"), SEC_13F, C, q_as_of, ie),
+        "institutional_flow": blk((inst.get("quarters") or [])[1:], SEC_13F, C, q_as_of, ie),
+        "concentration_top10_pct": na(raw(inst.get("concentration_top10_pct"), SEC_13F, pct_tag, safe, as_of=q_as_of), ie),
+        "options_13f": na(raw(inst.get("options") or None, SEC_13F, C, safe, as_of=q_as_of,
+                              note="Put and call option positions, left out of the share totals"), ie),
+        "institutions_info": {"cusips": inst.get("cusips"), "cusip_method": inst.get("cusip_method"),
+                              "cusip_license_tag": DEMO if "OpenFIGI" in str(inst.get("cusip_method")) else C,
+                              "price_at_quarter_end": inst.get("price"), "shares_outstanding": inst.get("shares_outstanding"),
+                              "notes": inst.get("notes") or []},
+        "insider_summary": na(raw(ins.get("summaries"), SEC_F4, C, safe, as_of=f4_as_of,
+                                  note="Open-market buys (P) and sales (S) only; values in US dollars"), fe),
+        "insider_last_buy": raw(ins.get("last_buy"), SEC_F4, C, safe, as_of=f4_as_of),
+        "insider_clusters": blk(ins.get("clusters"), SEC_F4, C, f4_as_of, fe),
+        "insider_monthly": blk(ins.get("months"), SEC_F4, C, f4_as_of, fe),
+        "insider_transactions": blk((ins.get("transactions") or [])[:transactions], SEC_F4, C, f4_as_of,
+                                    fe or ("No Form 4 filings in the last 24 months" if ins else None)),
+        "insider_transactions_total": len(ins.get("transactions") or []),
+        "big_owners": blk((h.get("big_owners") or {}).get("owners"), SEC_13DG, C, h.get("as_of"),
+                          err.get("big_owners") or "No 5% owner found in the structured filings since 2025"),
+        "big_owners_notes": (h.get("big_owners") or {}).get("notes") or [],
+        "prices_weekly": block(h.get("prices_weekly"), YF, DEMO, safe),
+        "fallback_top_institutions": block(h.get("yf_top_institutions") if ie else None, YF, DEMO, safe),
+        "cross_check_yfinance": block(h.get("cross_check"), "SEC 13F vs yfinance", DEMO, safe),
+        "info": {
+            "13f": "13F data is reported up to 45 days after each quarter ends, so it can be out of date. It only "
+                   "shows long positions of funds managing over $100 million.",
+            "insiders": "Insiders sell shares for many reasons, such as taxes, diversification or pre-planned 10b5-1 "
+                        "plans. Open-market buys are less common.",
+            "broker": "US markets do not publish broker buy and sell summaries. This tab uses official SEC filings instead."},
+    }
+    return envelope(b, safe, data)
+
+
 @app.get("/stocks/{ticker}/news", response_model=Envelope, tags=["stocks"], summary="Company news and SEC filings")
 def news(ticker: str = TickerPath, safe_mode: Optional[bool] = SafeQuery,
          days: int = Query(30, ge=1, le=30, description="News from the last N days")):
@@ -451,7 +545,7 @@ def profile(ticker: str = TickerPath, safe_mode: Optional[bool] = SafeQuery):
 
 
 AI_TAB = Literal["summary", "price_technicals", "earnings", "financials", "valuation", "profitability_health",
-                 "dividends", "ownership_sentiment", "news_filings", "company_profile"]
+                 "dividends", "ownership_sentiment", "holders", "news_filings", "company_profile"]
 
 
 def ai_tab_input(ticker: str, tab: str, lang: str, currency: str, safe: bool):
@@ -468,6 +562,8 @@ def ai_tab_input(ticker: str, tab: str, lang: str, currency: str, safe: bool):
         "earnings": lambda: earnings(ticker, safe),
         "dividends": lambda: dividends(ticker, safe),
         "ownership": lambda: ownership(ticker, safe),
+        "sentiment": lambda: sentiment(ticker, safe),
+        "holders": lambda: holders(ticker, safe, 40),
         "news": lambda: news(ticker, safe, 30),
         "profile": lambda: profile(ticker, safe),
         "fin_q_income": lambda: financials(ticker, safe, "quarterly", "income", 8),

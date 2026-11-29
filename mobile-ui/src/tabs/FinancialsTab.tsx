@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Bar, BarChart, Cell, Line, LineChart, ReferenceLine, XAxis, YAxis } from 'recharts'
-import { ep, useData, useSettings } from '../lib/data'
+import { ep, usePrefetchAI, useData, useSettings } from '../lib/data'
 import { dateShort, num, pct, rp, rpS, rpShort } from '../lib/format'
 import { latest, table, type FinData } from '../lib/fin'
 import { useL, useT } from '../lib/i18n'
@@ -11,6 +11,7 @@ type Period = 'quarterly' | 'annual'
 const shortRp = (rate: number) => (v: number) => rpShort(v * rate, 0).replace('Rp ', '')
 
 export function FinancialsTab({ rate, onFullStatement }: { rate: number; onFullStatement: (p: Period) => void }) {
+  usePrefetchAI(['financials'])   // AI Insight starts with the data, not after it
   const t = useT()
   const L = useL()
   const [period, setPeriod] = useState<Period>('quarterly')

@@ -4,6 +4,7 @@
 .venv/
 .cache/
 logs/
+data/13f/
 __pycache__/
 *.pyc
 .pytest_cache/

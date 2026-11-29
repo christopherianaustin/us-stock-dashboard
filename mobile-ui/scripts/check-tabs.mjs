@@ -4,7 +4,7 @@
 import { chromium } from 'playwright'
 
 const [outDir = '../design/compare', ticker = 'AAPL', mode = 'auto', extra = ''] = process.argv.slice(2)
-const TABS = ['Analysis', 'Fundamentals', 'News', 'Financials', 'Technicals', 'About']
+const TABS = ['Analysis', 'Fundamentals', 'News', 'Financials', 'Technicals', 'Holders', 'About']
 const url = `http://127.0.0.1:4173/?statusbar=1&t=${ticker}&mode=${mode}${extra ? '&' + extra : ''}`
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true })

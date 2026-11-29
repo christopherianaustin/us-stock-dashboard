@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CandlestickSeries, ColorType, CrosshairMode, LineSeries, LineStyle, createChart, type ISeriesApi, type SeriesType } from 'lightweight-charts'
 import { Bar, BarChart, Cell, Line, LineChart, ReferenceArea, ReferenceLine, XAxis, YAxis } from 'recharts'
-import { ep, useData, useSettings } from '../lib/data'
+import { ep, usePrefetchAI, useData, useSettings } from '../lib/data'
 import { dateShort, num, pct, pctSigned, rp, rpShort } from '../lib/format'
 import { useL, useT } from '../lib/i18n'
 import * as P from '../lib/plain'
@@ -14,6 +14,7 @@ const RANGES = { '1M': 21, '3M': 63, '6M': 126, '1Y': 252, '3Y': 756, '5Y': 1260
 type Range = keyof typeof RANGES
 
 export function TechnicalsTab({ rate }: { rate: number }) {
+  usePrefetchAI(['price_technicals'])   // AI Insight starts with the data, not after it
   const t = useT()
   const L = useL()
   const { lang } = useSettings()

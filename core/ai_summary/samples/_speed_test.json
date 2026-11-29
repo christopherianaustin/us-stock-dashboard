@@ -1,0 +1,3568 @@
+[
+ {
+  "config": "Haiku 5.5, thinking off",
+  "ticker": "PLUG",
+  "tab": "financials",
+  "seconds": 6.7,
+  "cost": 0.000954,
+  "output_tokens": 817,
+  "passed": false,
+  "failures": [
+   "bullish[0].detail has 27 words (max 25)",
+   "bearish has 5 points (max 4)",
+   "bearish[3].detail has 29 words (max 25)"
+  ],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Revenue growing again",
+     "detail": "Latest quarter revenue was $201 million, up 13.3% from the same quarter last year, and 3-year revenue growth averaged 0.401% a year (CAGR, compound annual growth rate).",
+     "metric_keys": [
+      "revenue_yoy",
+      "revenue_cagr_3y"
+     ]
+    },
+    {
+     "title": "Profit turned positive",
+     "detail": "Net income was $0.0998 billion ($99.8 million) in Q3 FY26, the first positive quarter shown, after losses in every earlier quarter.",
+     "metric_keys": [
+      "net_income"
+     ]
+    },
+    {
+     "title": "Cash burn narrowing",
+     "detail": "Free cash flow (cash left after spending on equipment) was -$79.7 million in Q3 FY26, less negative than -$153 million in Q4 FY25.",
+     "metric_keys": [
+      "fcf"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Still losing money overall",
+     "detail": "Operating margin was -37.5% in Q3 FY26, meaning core operations still lose money, and the positive net result is not yet a stable trend.",
+     "metric_keys": [
+      "operating_margin",
+      "net_margin"
+     ]
+    },
+    {
+     "title": "Gross margin still negative",
+     "detail": "Gross margin (profit left after direct costs) was -2.67% in Q3 FY26, so each sale still costs slightly more to make than it brings in.",
+     "metric_keys": [
+      "gross_margin"
+     ]
+    },
+    {
+     "title": "Cash flow still negative",
+     "detail": "Operating cash flow was -$76.4 million in Q3 FY26, so the business still uses cash rather than generating it, despite the one-time profit.",
+     "metric_keys": [
+      "operating_cash_flow"
+     ]
+    },
+    {
+     "title": "Cash balance falling fast",
+     "detail": "Cash fell from $369 million at Q4 FY25 to $134 million at Q3 FY26, a drop of about 64% in three quarters, which limits room to keep funding losses.",
+     "metric_keys": [
+      "cash"
+     ]
+    },
+    {
+     "title": "Annual losses persist",
+     "detail": "Net income was still negative in FY2025 at -$1.63 billion, with net margin of -230%, showing the profit in Q3 is not yet a full-year turnaround.",
+     "metric_keys": [
+      "net_income",
+      "net_margin"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Debt levels are not in the data, so the cash-versus-debt balance cannot be fully judged.",
+    "Cash conversion (how much profit turns into cash) cannot be calculated because net income is not consistently positive."
+   ]
+  }
+ },
+ {
+  "config": "Opus 5.5, low",
+  "ticker": "PLUG",
+  "tab": "summary",
+  "seconds": 3.4,
+  "cost": 0.020526,
+  "output_tokens": 84,
+  "passed": false,
+  "failures": [
+   "only 1 point(s) for a tab with a lot of data: go through every metric, comparison and headline, and cover each important one (most tabs need 2 to 4 points per side)",
+   "bearish is empty, but the data shows risks, for example: \"The company lost money over the last 12 months (-$1.2B).\""
+  ],
+  "points": 1,
+  "summary": {
+   "bullish": [
+    {
+     "title": "More cash than debt",
+     "detail": "The company holds more cash than debt, with net cash (cash minus debt) of $134.1M.",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [],
+   "data_gaps": []
+  }
+ },
+ {
+  "config": "Sonnet 5.5, thinking off",
+  "ticker": "AAPL",
+  "tab": "ownership_sentiment",
+  "seconds": 7.9,
+  "cost": 0.016744,
+  "output_tokens": 733,
+  "passed": false,
+  "failures": [
+   "bullish[0].detail has 29 words (max 25)",
+   "banned phrase \"hold\" in bullish[2].detail: \"Large institutions (funds and banks) hold 66.5% of shares, led by BlackRock at 7.96% and Vanguard Capital Management at 6.57%.\""
+  ],
+  "points": 7,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Most analysts rate it positively",
+     "detail": "Of 49 Wall Street analysts, 30 rate it Buy or Strong Buy and 15 rate it Hold; average score is 2.27 (1 = strong buy, 5 = strong sell).",
+     "metric_keys": [
+      "wall_street_analyst_ratings"
+     ]
+    },
+    {
+     "title": "Recent upgrade by an analyst firm",
+     "detail": "China Renaissance raised its rating from Hold to Buy on 2026-11-11, and most other firms listed kept their ratings in early November.",
+     "metric_keys": [
+      "recent_rating_changes_by_analysts"
+     ]
+    },
+    {
+     "title": "Strong institutional ownership",
+     "detail": "Large institutions (funds and banks) hold 66.5% of shares, led by BlackRock at 7.96% and Vanguard Capital Management at 6.57%.",
+     "metric_keys": [
+      "who_owns_the_shares_pct",
+      "top_institutions"
+     ]
+    },
+    {
+     "title": "Very low short interest",
+     "detail": "Only 1% of tradable shares are sold short (bets on a price fall), and it would take about 3.6 days of trading to cover them.",
+     "metric_keys": [
+      "short_interest"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Insiders sold every month shown",
+     "detail": "Insiders sold more than they bought in all 6 months listed, including about $90.3 million net in October and $34.2 million in November.",
+     "metric_keys": [
+      "insider_net_buying_by_month"
+     ]
+    },
+    {
+     "title": "Price above analyst average target",
+     "detail": "Wall Street analysts' mean 12-month target is $345.63, below the current price of $355.58; the lowest target is $250.00.",
+     "metric_keys": [
+      "price",
+      "analyst_target_mean",
+      "analyst_target_low"
+     ]
+    },
+    {
+     "title": "Some analysts are negative",
+     "detail": "4 of 49 analysts rate it Sell or Strong Sell, and Barclays kept its Underweight (expects weaker returns than peers) rating in November.",
+     "metric_keys": [
+      "wall_street_analyst_ratings",
+      "recent_rating_changes_by_analysts"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "No insider data for July 2026, so the monthly picture has a gap.",
+    "No comparison of short interest or institutional ownership with peers or its own history."
+   ]
+  }
+ },
+ {
+  "config": "Haiku 5.5, thinking off",
+  "ticker": "AAPL",
+  "tab": "ownership_sentiment",
+  "seconds": 6.2,
+  "cost": 0.000796,
+  "output_tokens": 650,
+  "passed": false,
+  "failures": [
+   "bullish[0].detail has 34 words (max 25)"
+  ],
+  "points": 6,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Most analysts rate it Buy",
+     "detail": "30 of 49 Wall Street analysts rate it Buy or Strong Buy (as of Nov 1, 2026), and the average score is 2.27 on a 1 to 5 scale where 1 is Strong Buy.",
+     "metric_keys": [
+      "analysts",
+      "strong_buy",
+      "buy",
+      "average_score_1_strong_buy_to_5_strong_sell"
+     ]
+    },
+    {
+     "title": "Recent upgrade to Buy",
+     "detail": "China Renaissance upgraded the stock from Hold to Buy on Nov 11, 2026, while most other recent reviews kept their existing ratings.",
+     "metric_keys": [
+      "recent_rating_changes_by_analysts"
+     ]
+    },
+    {
+     "title": "Price target above share price",
+     "detail": "The mean 12-month analyst price target is $345.63, compared with a share price of $355.58, so analysts' average target sits slightly below the current price.",
+     "metric_keys": [
+      "analyst_target_mean",
+      "price"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Some analysts remain cautious",
+     "detail": "15 analysts rate it Hold and 4 rate it Sell or Strong Sell, and Barclays kept an Underweight rating on Nov 3, 2026.",
+     "metric_keys": [
+      "hold",
+      "sell",
+      "strong_sell",
+      "recent_rating_changes_by_analysts"
+     ]
+    },
+    {
+     "title": "Insiders have been net sellers",
+     "detail": "Insiders sold more shares than they bought in every month shown, with net selling of $90.3 million in October and $87.1 million in May 2026.",
+     "metric_keys": [
+      "insider_net_buying_by_month"
+     ]
+    },
+    {
+     "title": "Lowest target well below price",
+     "detail": "The lowest analyst price target is $250.00, about 30% below the current share price of $355.58.",
+     "metric_keys": [
+      "analyst_target_low",
+      "price"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Insider trading data for the most recent weeks may be incomplete, and short interest was last updated on Oct 30, 2026."
+   ]
+  }
+ },
+ {
+  "config": "Sonnet 5.5, thinking off",
+  "ticker": "AAPL",
+  "tab": "valuation",
+  "seconds": 7.4,
+  "cost": 0.014318,
+  "output_tokens": 1031,
+  "passed": false,
+  "failures": [
+   "bullish[0].detail has 26 words (max 25)",
+   "bullish[1].detail has 27 words (max 25)",
+   "bullish[2].detail has 2 sentences (must be one)"
+  ],
+  "points": 9,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Steady profit growth",
+     "detail": "EPS (profit per share) grew 13.6% over the past year and has grown at 13.6% a year over 3 years, with revenue up 11.7% this year.",
+     "metric_keys": [
+      "eps_yoy",
+      "eps_cagr_3y",
+      "revenue_yoy",
+      "revenue_cagr_3y"
+     ]
+    },
+    {
+     "title": "Analysts expect profit to keep growing",
+     "detail": "Wall Street analysts estimate EPS growth of 12.4% next year, and forward P/E (price compared with expected profit) of 33.5 is below the current P/E of 39.6.",
+     "metric_keys": [
+      "forward_pe",
+      "pe",
+      "peg"
+     ]
+    },
+    {
+     "title": "Analyst targets near current price",
+     "detail": "Wall Street analysts' mean price target is $345.63, close to the $355.58 share price; targets range from $250.00 to $425.00. These are third-party estimates.",
+     "metric_keys": [
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high",
+      "price"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Priced far above its own history",
+     "detail": "P/E (price compared with yearly profit) of 39.6 is higher than 96% of the last 5 years, against a 5-year median of 31.6.",
+     "metric_keys": [
+      "pe"
+     ]
+    },
+    {
+     "title": "Priced well above peers",
+     "detail": "P/E of 39.6 is about 1.9 times the peer median of 20.8, and EV/EBITDA (company value compared with operating profit) is 30.3 versus a peer median of 11.7.",
+     "metric_keys": [
+      "pe",
+      "ev_ebitda"
+     ]
+    },
+    {
+     "title": "Sales valued very highly",
+     "detail": "P/S (price compared with yearly sales) is 10.8, higher than 98.9% of the last 5 years and far above the peer median of 2.58.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Growth does not fully explain price",
+     "detail": "PEG (P/E divided by expected growth) is 3.2, above the common reference level of about 1, so the price is high relative to expected EPS growth of 12.4%.",
+     "metric_keys": [
+      "peg",
+      "pe"
+     ]
+    },
+    {
+     "title": "Fair value estimates below price",
+     "detail": "Estimated DCF (value of future cash flows) values are $155.65 to $232.86 per share, below the $355.58 price. These rely on assumptions and are not predictions.",
+     "metric_keys": [
+      "dcf_bear",
+      "dcf_base",
+      "dcf_bull",
+      "price"
+     ]
+    },
+    {
+     "title": "Low cash and earnings yield",
+     "detail": "FCF yield (cash profit compared with company value) is 2.63% and earnings yield is 2.52%, so each $100 of price gets about $2.5 of profit.",
+     "metric_keys": [
+      "fcf_yield",
+      "earnings_yield",
+      "p_fcf"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Peer median revenue growth (46.6%) is far above Apple's 11.7% and looks unusual, so this peer comparison may be unreliable.",
+    "The Graham number ($39.45) is a classic formula that suits asset-heavy companies poorly, so it is of limited use here.",
+    "No peer comparison is given for P/B, P/FCF or PEG."
+   ]
+  }
+ },
+ {
+  "config": "Sonnet 5.5, thinking off",
+  "ticker": "PLUG",
+  "tab": "ownership_sentiment",
+  "seconds": 8.0,
+  "cost": 0.013132,
+  "output_tokens": 1012,
+  "passed": false,
+  "failures": [
+   "bullish has 5 points (max 4)",
+   "bullish[1].detail has 31 words (max 25)",
+   "bullish[1].detail has 2 sentences (must be one)"
+  ],
+  "points": 10,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Analysts' average target above price",
+     "detail": "Wall Street analysts' mean 12-month price target is $2.78, well above the current share price of $1.07; the highest target is $7.00.",
+     "metric_keys": [
+      "analyst_target_mean",
+      "analyst_target_high",
+      "price"
+     ]
+    },
+    {
+     "title": "More buy ratings than sell",
+     "detail": "Of 27 Wall Street analysts, 12 rate it Buy or Strong Buy, versus 3 who rate it Sell or Strong Sell. Average score is 2.63 (1 is best, 5 is worst).",
+     "metric_keys": [
+      "wall_street_analyst_ratings"
+     ]
+    },
+    {
+     "title": "Buy ratings recently repeated",
+     "detail": "B. Riley Securities kept its Buy on Nov 20 and HC Wainwright repeated its Buy on Nov 10, with no downgrades in the recent list.",
+     "metric_keys": [
+      "recent_rating_changes_by_analysts"
+     ]
+    },
+    {
+     "title": "Large institutional ownership",
+     "detail": "Institutions (funds and other big investors) hold 64.5% of shares, led by Blackrock at 13.1%, which shows wide professional interest.",
+     "metric_keys": [
+      "who_owns_the_shares_pct",
+      "top_institutions"
+     ]
+    },
+    {
+     "title": "Price up strongly today",
+     "detail": "The share price rose 13.8% today to $1.07, a one-day move that may reflect fresh market interest.",
+     "metric_keys": [
+      "change_pct_1d",
+      "price"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "High short interest",
+     "detail": "22.6% of tradable shares are sold short (bets the price will fall). It would take about 5.8 days of trading to buy them back.",
+     "metric_keys": [
+      "short_interest"
+     ]
+    },
+    {
+     "title": "Insiders selling, not buying",
+     "detail": "Insiders were net sellers in every month shown, including about $496 thousand in September 2026, with no month of net buying.",
+     "metric_keys": [
+      "insider_net_buying_by_month"
+     ]
+    },
+    {
+     "title": "Most analysts are neutral",
+     "detail": "12 of 27 analysts rate it Hold, and recent updates from UBS, RBC and Susquehanna kept neutral ratings, so confidence is mixed.",
+     "metric_keys": [
+      "wall_street_analyst_ratings",
+      "recent_rating_changes_by_analysts"
+     ]
+    },
+    {
+     "title": "Wide gap between analyst targets",
+     "detail": "Targets range from $0.75 to $7.00. The low target is below today's price of $1.07, showing analysts strongly disagree.",
+     "metric_keys": [
+      "analyst_target_low",
+      "analyst_target_high",
+      "price"
+     ]
+    },
+    {
+     "title": "Low insider ownership",
+     "detail": "Insiders own only 4.51% of shares, so company leaders have a fairly small personal stake compared with institutions at 64.5%.",
+     "metric_keys": [
+      "who_owns_the_shares_pct"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "No analyst upgrades or downgrades in the recent list, only maintained or reiterated ratings, so the trend in opinion is unclear.",
+    "Insider data skips several months (February to May, July and August), so the full selling pattern is not visible."
+   ]
+  }
+ },
+ {
+  "config": "Haiku 5.5, thinking off",
+  "ticker": "AAPL",
+  "tab": "valuation",
+  "seconds": 2.2,
+  "cost": 0.000303,
+  "output_tokens": 179,
+  "passed": true,
+  "failures": [],
+  "points": 2,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Strong profit growth",
+     "detail": "EPS (earnings per share) grew 13.6% over the past year, and analysts expect 12.4% growth next year, which helps explain the higher price.",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [
+    {
+     "title": "P/E above its own history",
+     "detail": "P/E (price compared with yearly profit) is 39.6x, higher than 96% of the last 5 years and above its 5-year median of 31.6x.",
+     "metric_keys": []
+    }
+   ],
+   "data_gaps": []
+  }
+ },
+ {
+  "config": "today: Opus 5.5, medium",
+  "ticker": "JPM",
+  "tab": "summary",
+  "seconds": 8.3,
+  "cost": 0.019716,
+  "output_tokens": 681,
+  "passed": true,
+  "failures": [],
+  "points": 7,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Profits above peers",
+     "detail": "Keeps about $32.50 of every $100 in sales as profit, above the peer median of 27.8%; Profitability pillar scores Strong (87).",
+     "metric_keys": [
+      "net_margin"
+     ]
+    },
+    {
+     "title": "Strong return on shareholder money",
+     "detail": "ROE (profit made from shareholders' money) is 18%, well above the peer median of 11.1%.",
+     "metric_keys": [
+      "roe"
+     ]
+    },
+    {
+     "title": "Steady earnings and recent outperformance",
+     "detail": "Beat EPS (profit per share) estimates in 6 of the last 8 quarters and beat the S&P 500 (SPY) by 7.8% over 6 months.",
+     "metric_keys": []
+    },
+    {
+     "title": "Growth rated Strong",
+     "detail": "Growth pillar scores Strong (73), though yearly revenue growth of 8.1% is about equal to the peer median of 8.2%.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Priced above peers and history",
+     "detail": "P/E (price compared with yearly profit) is 13.2, above the peer median of 11.3 and its 5-year median of 11.7.",
+     "metric_keys": [
+      "pe"
+     ]
+    },
+    {
+     "title": "Sales multiple also higher",
+     "detail": "P/S (price compared with yearly sales) is 4.14, above peers at 2.91; overall Valuation pillar scores Weak (30).",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Weak short-term price trend",
+     "detail": "Price of $316.74 is 2.6% below its 200-day average and below the 52-week high of $366.50.",
+     "metric_keys": [
+      "price",
+      "week52_high",
+      "week52_low"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Financial health could not be scored (0 of 5 metrics), so balance-sheet strength is not covered here.",
+    "Debt to equity and EV/EBITDA are not meaningful for banks and are not shown.",
+    "Dividend yield of 1.94% and beta of 1.08 have no peer or history comparison, so they are hard to judge."
+   ]
+  }
+ },
+ {
+  "config": "Haiku 5.5, thinking off",
+  "ticker": "JPM",
+  "tab": "ownership_sentiment",
+  "seconds": 5.7,
+  "cost": 0.000541,
+  "output_tokens": 757,
+  "passed": false,
+  "failures": [
+   "bullish[0].detail has 26 words (max 25)",
+   "banned phrase \"sell\" in bearish[3].detail: \"Institutions hold 75.5% of shares, so large funds' decisions could move the price if many sell at once.\"",
+   "banned phrase \"hold\" in bearish[3].detail: \"Institutions hold 75.5% of shares, so large funds' decisions could move the price if many sell at once.\""
+  ],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Analysts lean positive overall",
+     "detail": "18 of 31 analysts rate JPM Buy or Strong Buy, and the average score is 2.32 on a 1 (strong buy) to 5 (strong sell) scale.",
+     "metric_keys": [
+      "wall_street_analyst_ratings"
+     ]
+    },
+    {
+     "title": "Price targets above current price",
+     "detail": "Wall Street analysts' average 12-month price target is $373.65, about 18% above today's $316.74 share price (analyst estimates, not guarantees).",
+     "metric_keys": [
+      "analyst_target_mean",
+      "price"
+     ]
+    },
+    {
+     "title": "No Sell ratings from analysts",
+     "detail": "None of the 31 analysts currently rate JPM Sell or Strong Sell, while 13 rate it Hold.",
+     "metric_keys": [
+      "wall_street_analyst_ratings"
+     ]
+    },
+    {
+     "title": "Recent reviews kept ratings steady",
+     "detail": "The six most recent rating reviews, including UBS's on 2026-11-02, all kept the same rating with no downgrades.",
+     "metric_keys": [
+      "recent_rating_changes_by_analysts"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Heavy insider selling recently",
+     "detail": "Insiders sold more than they bought in every month shown, including about $904 million net sold in August and $882 million in September 2026.",
+     "metric_keys": [
+      "insider_net_buying_by_month"
+     ]
+    },
+    {
+     "title": "Lowest analyst target near price",
+     "detail": "The lowest analyst price target is $312, which is below the current $316.74 share price, so at least one analyst sees downside.",
+     "metric_keys": [
+      "analyst_target_low",
+      "price"
+     ]
+    },
+    {
+     "title": "Many analysts only Hold",
+     "detail": "13 of 31 analysts (about 42%) rate JPM Hold, which signals a neutral view rather than conviction.",
+     "metric_keys": [
+      "wall_street_analyst_ratings"
+     ]
+    },
+    {
+     "title": "Large institutional ownership",
+     "detail": "Institutions hold 75.5% of shares, so large funds' decisions could move the price if many sell at once.",
+     "metric_keys": [
+      "who_owns_the_shares_pct"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Short interest is dated 2026-10-30, about four weeks before today, so it may not reflect current positioning.",
+    "Insider data covers only March to September 2026 and omits October and November."
+   ]
+  }
+ },
+ {
+  "config": "today: Opus 5.5, medium",
+  "ticker": "PLUG",
+  "tab": "financials",
+  "seconds": 18.6,
+  "cost": 0.04946,
+  "output_tokens": 2030,
+  "passed": true,
+  "failures": [],
+  "points": 7,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Core losses shrinking fast",
+     "detail": "Gross margin (sales minus direct costs) improved to -2.67% from -67.9% a year earlier; operating margin (after running costs) improved to -37.5% from -197%.",
+     "metric_keys": [
+      "gross_margin",
+      "operating_margin"
+     ]
+    },
+    {
+     "title": "Steady quarterly sales growth",
+     "detail": "Q3 FY26 revenue was $201 million, up 13.3% from a year earlier, and revenue beat the same quarter last year for seven quarters straight.",
+     "metric_keys": [
+      "revenue",
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Cash burn at 8-quarter low",
+     "detail": "Free cash flow (cash left after running costs and investment) was -$79.7 million in Q3 FY26, the smallest outflow in eight quarters.",
+     "metric_keys": [
+      "fcf",
+      "operating_cash_flow"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Cash pile falling quickly",
+     "detail": "Cash dropped from $369 million in Q4 FY25 to $134 million in Q3 FY26, while the business still burned $79.7 million that quarter.",
+     "metric_keys": [
+      "cash",
+      "fcf"
+     ]
+    },
+    {
+     "title": "Profit not from core business",
+     "detail": "Q3 FY26 net profit of about $99.8 million (behind the 100% EPS growth) came despite a -37.5% operating margin and -$76.4 million operating cash flow.",
+     "metric_keys": [
+      "net_income",
+      "net_margin",
+      "operating_margin",
+      "operating_cash_flow",
+      "eps_yoy"
+     ]
+    },
+    {
+     "title": "Large yearly losses continue",
+     "detail": "FY2025 net loss was $1.63 billion on $710 million of revenue, and gross margin is still below zero at -2.67%.",
+     "metric_keys": [
+      "net_income",
+      "net_margin",
+      "revenue",
+      "gross_margin"
+     ]
+    },
+    {
+     "title": "Little long-term revenue growth",
+     "detail": "Revenue CAGR (average yearly growth) over 3 years is only 0.4%, and FY2025 revenue of $710 million was below FY2023's $891 million.",
+     "metric_keys": [
+      "revenue_cagr_3y",
+      "revenue"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "No debt figures are provided, so the balance between cash and debt cannot be judged.",
+    "Cash conversion (how much profit turns into cash) is not available, and the source of the Q3 FY26 profit is not shown.",
+    "Capital spending fell from $40.5 million to about $3 million per quarter, but the data does not explain why."
+   ]
+  }
+ },
+ {
+  "config": "today: Opus 5.5, medium",
+  "ticker": "PLUG",
+  "tab": "valuation",
+  "seconds": 11.9,
+  "cost": 0.032624,
+  "output_tokens": 1301,
+  "passed": false,
+  "failures": [
+   "number \"94\" in bullish[0].detail is not in the data"
+  ],
+  "points": 6,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Priced low versus own history",
+     "detail": "P/S (price compared with yearly sales) is 1.95, lower than 94% of the last 5 years and below its 5-year median of 4.28.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Sales price in line with peers",
+     "detail": "P/S of 1.95 is close to the peer median of 2.02, so the market values its sales similarly to comparable companies.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Analyst targets above current price",
+     "detail": "Wall Street analysts' average price target is $2.78 versus a $1.07 price, though their estimates range widely, from $0.75 to $7.00.",
+     "metric_keys": [
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high",
+      "price"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Large losses compared with price",
+     "detail": "Earnings yield (profit compared with share price) is -88.2%, meaning the company loses money, so P/E cannot be used to judge the price.",
+     "metric_keys": [
+      "earnings_yield"
+     ]
+    },
+    {
+     "title": "Burning cash",
+     "detail": "FCF yield (cash left after spending, compared with company value) is -32.4%, so the business uses more cash than it brings in.",
+     "metric_keys": [
+      "fcf_yield"
+     ]
+    },
+    {
+     "title": "Sales growth slower than peers",
+     "detail": "Revenue grew 13.3% last year versus a peer median of 43.3%, and only about 0.4% per year over 3 years.",
+     "metric_keys": [
+      "revenue_yoy",
+      "revenue_cagr_3y"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "P/E, forward P/E, PEG, EV/EBITDA and P/FCF are not available because earnings, EBITDA and free cash flow are negative.",
+    "DCF fair value estimates (bear, base and bull cases) are not available, so no fair value comparison is possible.",
+    "EPS growth of 100% is hard to interpret because earnings are negative, and P/B of 2.12 has no history or peer comparison."
+   ]
+  }
+ },
+ {
+  "config": "Sonnet 5.5, thinking off",
+  "ticker": "PLUG",
+  "tab": "valuation",
+  "seconds": 6.0,
+  "cost": 0.011342,
+  "output_tokens": 804,
+  "passed": false,
+  "failures": [
+   "bearish has 5 points (max 4)",
+   "bearish[0].detail has 2 sentences (must be one)",
+   "number \"94\" in bullish[1].detail is not in the data"
+  ],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Sales multiple near peer level",
+     "detail": "P/S (price compared with yearly sales) is 1.95x, slightly below the peer median of 2.02x.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Cheaper than its own history",
+     "detail": "P/S of 1.95x is far below its 5-year median of 4.28x and lower than about 94% of the last 5 years.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Analysts' average target is higher",
+     "detail": "Wall Street analysts estimate a mean price target of $2.78, above today's price of $1.07, though targets range from $0.75 to $7.00.",
+     "metric_keys": [
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high",
+      "price"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Heavy losses",
+     "detail": "Earnings yield (yearly profit compared with price) is -88.2%, so the company loses money. P/E and EV/EBITDA cannot be calculated.",
+     "metric_keys": [
+      "earnings_yield"
+     ]
+    },
+    {
+     "title": "Negative cash generation",
+     "detail": "Free cash flow yield (cash profit compared with company value) is -32.4%, meaning the business is using cash rather than producing it.",
+     "metric_keys": [
+      "fcf_yield"
+     ]
+    },
+    {
+     "title": "Growth slower than peers",
+     "detail": "Revenue grew 13.3% over the past year, well below the peer median of 43.3%, so growth does little to explain the price.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Weak long-term sales growth",
+     "detail": "Revenue grew only 0.4% per year over 3 years, so the lower P/S may reflect slow growth rather than a better deal.",
+     "metric_keys": [
+      "revenue_cagr_3y",
+      "ps"
+     ]
+    },
+    {
+     "title": "Wide gap in analyst targets",
+     "detail": "Analyst price targets range from $0.75 to $7.00, and the low target is below today's $1.07 price, showing little agreement.",
+     "metric_keys": [
+      "analyst_target_low",
+      "analyst_target_high",
+      "price"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "P/E, forward P/E, PEG, EV/EBITDA and P/FCF are not available because earnings and cash flow are negative.",
+    "DCF fair value estimates (bear, base, bull) are not available, so there is no assumption-based value to compare with the price.",
+    "The EPS growth figure of 100% is hard to interpret because earnings are negative, so it was not used."
+   ]
+  }
+ },
+ {
+  "config": "today: Opus 5.5, medium",
+  "ticker": "JPM",
+  "tab": "ownership_sentiment",
+  "seconds": 7.1,
+  "cost": 0.017952,
+  "output_tokens": 600,
+  "passed": false,
+  "failures": [
+   "only 1 point(s) for a tab with a lot of data: go through every metric, comparison and headline, and cover each important one (most tabs need 2 to 4 points per side)"
+  ],
+  "points": 1,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Most analysts rate it Buy",
+     "detail": "Of 31 Wall Street analysts, 3 rate it Strong Buy, 15 Buy and 13 Hold, with none rating it Sell.",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [],
+   "data_gaps": []
+  }
+ },
+ {
+  "config": "today: Opus 5.5, medium",
+  "ticker": "AAPL",
+  "tab": "valuation",
+  "seconds": 32.9,
+  "cost": 0.082256,
+  "output_tokens": 3712,
+  "passed": true,
+  "failures": [],
+  "points": 7,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Steady profit growth",
+     "detail": "EPS (profit per share) grew 13.6% in the past year, the same pace as its 3-year yearly average of 13.6%.",
+     "metric_keys": [
+      "eps_yoy",
+      "eps_cagr_3y"
+     ]
+    },
+    {
+     "title": "Sales growth speeding up",
+     "detail": "Revenue grew 11.7% in the past year, faster than its 3-year yearly average of 7.7%.",
+     "metric_keys": [
+      "revenue_yoy",
+      "revenue_cagr_3y"
+     ]
+    },
+    {
+     "title": "Lower P/E on future estimates",
+     "detail": "Using Wall Street analysts' profit estimates for FY2028, forward P/E is 33.5, below the current 39.6.",
+     "metric_keys": [
+      "forward_pe",
+      "pe"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "P/E high versus history, peers",
+     "detail": "P/E (price compared with yearly profit) is 39.6, higher than 96% of the last 5 years and 1.9 times the peer median of 20.8.",
+     "metric_keys": [
+      "pe"
+     ]
+    },
+    {
+     "title": "Other measures near 5-year highs",
+     "detail": "P/S (price vs sales) at 10.8 and EV/EBITDA (company value vs operating profit) at 30.3 are near 5-year highs, above peers (2.6, 11.7).",
+     "metric_keys": [
+      "ps",
+      "ev_ebitda"
+     ]
+    },
+    {
+     "title": "Estimates sit below the price",
+     "detail": "DCF fair value estimates (based on assumptions) of $155.65 to $232.86 and analysts' average target of $345.63 are below the $355.58 price.",
+     "metric_keys": [
+      "dcf_bear",
+      "dcf_base",
+      "dcf_bull",
+      "analyst_target_mean",
+      "price"
+     ]
+    },
+    {
+     "title": "Growth modest for the price",
+     "detail": "PEG (P/E compared with expected growth) is 3.2, and revenue grew 11.7% versus a peer median of 46.6%.",
+     "metric_keys": [
+      "peg",
+      "revenue_yoy"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Forward P/E, PEG, P/B, P/FCF and FCF yield have no history or peer comparison, so they are hard to judge on their own.",
+    "DCF and Graham number values depend heavily on assumptions (such as 12.4% yearly growth and a 10% discount rate) and are not predictions.",
+    "The valuation pillar shows a score of 7.0 labeled Weak, but the scale is not explained."
+   ]
+  }
+ },
+ {
+  "config": "today: Opus 5.5, medium",
+  "ticker": "AAPL",
+  "tab": "summary",
+  "seconds": 14.7,
+  "cost": 0.029768,
+  "output_tokens": 1168,
+  "passed": false,
+  "failures": [
+   "bullish[2].detail has 26 words (max 25)"
+  ],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Profits far above peers",
+     "detail": "Keeps about $28 of every $100 in sales as profit (net margin), well above the peer median of about 7%; Profitability pillar scores 96.",
+     "metric_keys": [
+      "net_margin"
+     ]
+    },
+    {
+     "title": "High return on shareholder money",
+     "detail": "ROE (profit earned on shareholders' money) is 142%, about double the peer median of 73.6%.",
+     "metric_keys": [
+      "roe"
+     ]
+    },
+    {
+     "title": "Steady results and strong finances",
+     "detail": "Beat EPS (profit per share) estimates in 8 of the last 8 quarters, and scores 9 of 9 on the Piotroski checklist (simple financial strength checks).",
+     "metric_keys": []
+    },
+    {
+     "title": "Strong price momentum",
+     "detail": "Share price of $355.58 sits near its 52-week high of $360.83, well above the low of $243.42; Momentum pillar scores 97.",
+     "metric_keys": [
+      "price",
+      "week52_high",
+      "week52_low"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Priced far above peers",
+     "detail": "P/E (price compared with yearly profit) is 39.6, about 1.9 times the peer median of 20.8; Valuation pillar scores only 7.",
+     "metric_keys": [
+      "pe"
+     ]
+    },
+    {
+     "title": "Priced above its own history",
+     "detail": "P/E is higher than 96% of the last 5 years (5-year median 31.6), so expectations are high and weak results may matter more.",
+     "metric_keys": [
+      "pe"
+     ]
+    },
+    {
+     "title": "Other price measures also high",
+     "detail": "P/S (price compared with sales) is 10.8 versus a peer median of 2.58, and higher than about 99% of its last 5 years.",
+     "metric_keys": [
+      "ps",
+      "ev_ebitda"
+     ]
+    },
+    {
+     "title": "Sales growing slower than peers",
+     "detail": "Revenue grew 11.7% over the past year, well below the peer median of 46.6%, though the Growth pillar still scores 77.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Debt to equity (0.697) has no peer or historical comparison, and the Financial health pillar used only 4 of 5 metrics.",
+    "Dividend yield of 0.3% and beta of 0.97 have no peer comparison, so they are hard to judge."
+   ]
+  }
+ },
+ {
+  "config": "Sonnet 5.5, thinking off",
+  "ticker": "JPM",
+  "tab": "financials",
+  "seconds": 7.3,
+  "cost": 0.013762,
+  "output_tokens": 966,
+  "passed": false,
+  "failures": [
+   "bullish[0].detail has 28 words (max 25)",
+   "bullish[2].detail has 27 words (max 25)",
+   "bearish has 5 points (max 4)"
+  ],
+  "points": 9,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Steady revenue growth",
+     "detail": "Revenue grew 8.1% over the past year, and the 3-year compound growth rate (average yearly growth) is 12.3%, with annual revenue rising from $129 billion to $182 billion.",
+     "metric_keys": [
+      "revenue_yoy",
+      "revenue_cagr_3y"
+     ]
+    },
+    {
+     "title": "Profit growing faster than sales",
+     "detail": "EPS (profit per share) grew 9.9% over the past year, slightly ahead of 8.1% revenue growth, and the growth pillar scores 73 (Strong).",
+     "metric_keys": [
+      "eps_yoy",
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Strong latest-quarters profit",
+     "detail": "Net income was $15.3 billion in Q3 FY26 on $50.2 billion revenue, after a record $21.2 billion in Q2 FY26 when revenue jumped 27.7% year over year.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Large cash pile versus debt",
+     "detail": "Cash was $326 billion against $71.3 billion total debt in Q3 FY26, leaving net debt at -$255 billion (more cash than debt).",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Net margin dipped from last year's high",
+     "detail": "Annual net margin (share of revenue kept as profit) fell from 32.9% in FY2024 to 31.3% in FY2025, and net income slipped from $58.5 billion to $57 billion.",
+     "metric_keys": []
+    },
+    {
+     "title": "Quarterly margins are uneven",
+     "detail": "Net margin ranged from 28.4% in Q4 FY25 to 36.9% in Q2 FY26, and was 30.5% in Q3 FY26, so the Q2 peak did not hold.",
+     "metric_keys": []
+    },
+    {
+     "title": "Sudden swings in quarterly revenue",
+     "detail": "Revenue fell 10.5% versus the same quarter a year earlier in Q2 FY25, then rose 27.7% in Q2 FY26, making single quarters hard to compare.",
+     "metric_keys": []
+    },
+    {
+     "title": "Operating cash flow swings widely",
+     "detail": "Operating cash flow ranged from $148 billion in Q4 FY24 to -$252 billion in Q1 FY25 and was negative in 4 of the last 8 quarters, though loans and deposits drive this at banks.",
+     "metric_keys": []
+    },
+    {
+     "title": "Total debt edged up",
+     "detail": "Total debt rose from $64.8 billion in Q4 FY25 to $71.3 billion in Q3 FY26, though it is small next to cash.",
+     "metric_keys": []
+    }
+   ],
+   "data_gaps": [
+    "Free cash flow and cash conversion (how much profit turns into cash) are not available, so cash flow cannot be checked against reported profit.",
+    "Gross and operating margins do not apply to banks, so margin trends rely on net margin only."
+   ]
+  }
+ },
+ {
+  "config": "Haiku 5.5, thinking off",
+  "ticker": "JPM",
+  "tab": "summary",
+  "seconds": 4.2,
+  "cost": 0.000498,
+  "output_tokens": 664,
+  "passed": true,
+  "failures": [],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Highest-scoring pillar is profitability",
+     "detail": "Profitability scores 87 out of 100 and keeps about $32.5 of every $100 in revenue as profit, above the peer median of 27.8%.",
+     "metric_keys": [
+      "net_margin",
+      "roe"
+     ]
+    },
+    {
+     "title": "Earns more on equity than peers",
+     "detail": "Return on equity (profit compared with shareholder money) is 18%, well above the peer median of 11.1%.",
+     "metric_keys": [
+      "roe"
+     ]
+    },
+    {
+     "title": "Beat profit estimates often",
+     "detail": "Earnings beat analyst EPS (profit per share) estimates in 6 of the last 8 quarters.",
+     "metric_keys": []
+    },
+    {
+     "title": "Stock beat the market recently",
+     "detail": "Shares rose about 7.8% more than the S&P 500 benchmark (SPY) over the last 6 months.",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Price is below its trend",
+     "detail": "Shares are 2.6% under their 200-day average, a signal of weak recent price trend.",
+     "metric_keys": []
+    },
+    {
+     "title": "Valuation is the weakest pillar",
+     "detail": "Valuation scores only 30 out of 100, though P/E (price compared with yearly profit) of 13.2 sits above the peer median of 11.3.",
+     "metric_keys": [
+      "pe",
+      "ps"
+     ]
+    },
+    {
+     "title": "Priced higher than its own history",
+     "detail": "P/S (price compared with sales) of 4.14 is above its 5-year median of 3.59, so expectations are already high.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Share price off its high",
+     "detail": "Shares trade at $316.74, about 14% below the 52-week high of $366.50.",
+     "metric_keys": [
+      "price",
+      "week52_high"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Financial health pillar has no data (0 of 5 metrics), so balance sheet strength cannot be judged.",
+    "EV/EBITDA and debt to equity are not meaningful for banks and are not shown."
+   ]
+  }
+ },
+ {
+  "config": "today: Opus 5.5, medium",
+  "ticker": "AAPL",
+  "tab": "ownership_sentiment",
+  "seconds": 12.1,
+  "cost": 0.033564,
+  "output_tokens": 1384,
+  "passed": false,
+  "failures": [
+   "banned phrase \"hold\" in bullish[2].detail: \"Large institutions such as funds hold 66.5% of shares, led by Blackrock at 7.96% and Vanguard at 6.57%.\"",
+   "banned phrase \"will fall\" in bullish[3].detail: \"Only about 1% of tradable shares are sold short (bets the price will fall), and covering them would take about 3.6 trading days.\""
+  ],
+  "points": 7,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Most analysts rate it positively",
+     "detail": "Of 49 Wall Street analysts, 11 rate it strong buy and 19 buy, versus 15 hold and only 4 sell or strong sell.",
+     "metric_keys": [
+      "wall_street_analyst_ratings.analysts",
+      "wall_street_analyst_ratings.strong_buy",
+      "wall_street_analyst_ratings.buy",
+      "wall_street_analyst_ratings.hold",
+      "wall_street_analyst_ratings.sell",
+      "wall_street_analyst_ratings.strong_sell",
+      "wall_street_analyst_ratings.average_score_1_strong_buy_to_5_strong_sell"
+     ]
+    },
+    {
+     "title": "Recent analyst upgrade",
+     "detail": "China Renaissance raised its rating from Hold to Buy on 11 November 2026, while five other firms kept their ratings unchanged in early November.",
+     "metric_keys": [
+      "recent_rating_changes_by_analysts"
+     ]
+    },
+    {
+     "title": "Big institutions own most shares",
+     "detail": "Large institutions such as funds hold 66.5% of shares, led by Blackrock at 7.96% and Vanguard at 6.57%.",
+     "metric_keys": [
+      "who_owns_the_shares_pct.Institutions",
+      "top_institutions"
+     ]
+    },
+    {
+     "title": "Few investors betting against it",
+     "detail": "Only about 1% of tradable shares are sold short (bets the price will fall), and covering them would take about 3.6 trading days.",
+     "metric_keys": [
+      "short_interest.pct_of_float_sold_short",
+      "short_interest.days_to_cover"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Price above average analyst target",
+     "detail": "The share price of $355.58 is above the $345.63 average 12-month price target (analysts' expected price), with targets ranging from $250.00 to $425.00.",
+     "metric_keys": [
+      "price",
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high"
+     ]
+    },
+    {
+     "title": "Insiders sold more than bought",
+     "detail": "Insiders (company leaders) were net sellers in every month shown, including $90.3 million in October and $34.2 million in November 2026.",
+     "metric_keys": [
+      "insider_net_buying_by_month"
+     ]
+    },
+    {
+     "title": "Some analysts remain cautious",
+     "detail": "Barclays kept its Underweight rating (expects weaker results than the market) on 3 November 2026, and 4 analysts rate it sell or strong sell.",
+     "metric_keys": [
+      "recent_rating_changes_by_analysts",
+      "wall_street_analyst_ratings.sell",
+      "wall_street_analyst_ratings.strong_sell"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Insider trading data has no figure for July 2026, and the reasons for insider sales (such as pre-planned sales) are not given.",
+    "No history or peer comparison is given for short interest or institutional ownership, so these levels cannot be judged against others.",
+    "Insiders own only 1.69% of shares, so their trades may not reflect broad views about the company."
+   ]
+  }
+ },
+ {
+  "config": "Opus 5.5, low",
+  "ticker": "PLUG",
+  "tab": "ownership_sentiment",
+  "seconds": 6.8,
+  "cost": 0.020264,
+  "output_tokens": 712,
+  "passed": false,
+  "failures": [
+   "banned phrase \"hold\" in bullish[2].detail: \"Big institutions hold 64.5% of shares, led by Blackrock with 13.1%.\"",
+   "banned phrase \"buy\" in bearish[0].detail: \"22.6% of tradable shares are sold short (bets the price falls), taking about 5.8 days of trading to buy back.\""
+  ],
+  "points": 7,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Analyst targets above current price",
+     "detail": "Wall Street analysts' average 12-month price target is $2.78, above the $1.07 share price, though targets range from $0.75 to $7.00.",
+     "metric_keys": [
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high",
+      "price"
+     ]
+    },
+    {
+     "title": "More analyst buys than sells",
+     "detail": "Of 27 Wall Street analysts, 12 rate it buy or strong buy versus 3 sell or strong sell; 12 say hold.",
+     "metric_keys": [
+      "wall_street_analyst_ratings"
+     ]
+    },
+    {
+     "title": "Large institutions own most shares",
+     "detail": "Big institutions hold 64.5% of shares, led by Blackrock with 13.1%.",
+     "metric_keys": [
+      "who_owns_the_shares_pct",
+      "top_institutions"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "High short interest",
+     "detail": "22.6% of tradable shares are sold short (bets the price falls), taking about 5.8 days of trading to buy back.",
+     "metric_keys": [
+      "short_interest"
+     ]
+    },
+    {
+     "title": "Insiders keep selling",
+     "detail": "Insiders (company leaders) sold more than they bought in all 6 reported months, largest in September 2026 at about $496 thousand net.",
+     "metric_keys": [
+      "insider_net_buying_by_month"
+     ]
+    },
+    {
+     "title": "Analysts lean toward hold",
+     "detail": "Average rating is 2.63 on a 1 (strong buy) to 5 (strong sell) scale; all 6 recent rating actions kept prior views unchanged.",
+     "metric_keys": [
+      "wall_street_analyst_ratings",
+      "recent_rating_changes_by_analysts"
+     ]
+    },
+    {
+     "title": "Lowest target below price",
+     "detail": "The lowest analyst target of $0.75 is below the $1.07 price, and shares moved 13.8% today, showing large swings.",
+     "metric_keys": [
+      "analyst_target_low",
+      "price",
+      "change_pct_1d"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Insider trading data skips several months (Feb to May, Jul, Aug 2026), so the full pattern is unclear.",
+    "Short interest data is from 2026-10-30 and may have changed."
+   ]
+  }
+ },
+ {
+  "config": "today: Opus 5.5, medium",
+  "ticker": "JPM",
+  "tab": "valuation",
+  "seconds": 17.9,
+  "cost": 0.04584,
+  "output_tokens": 1938,
+  "passed": true,
+  "failures": [],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Strong profit growth in recent years",
+     "detail": "EPS (profit per share) grew about 18.3% a year over 3 years, with revenue up 12.3% a year, which helps explain the higher price.",
+     "metric_keys": [
+      "eps_cagr_3y",
+      "revenue_cagr_3y"
+     ]
+    },
+    {
+     "title": "Analyst targets mostly above price",
+     "detail": "Wall Street analysts estimate an average price target of $373.65 (range $312.00 to $425.00), versus today's price of $316.74.",
+     "metric_keys": [
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high",
+      "price"
+     ]
+    },
+    {
+     "title": "Lower P/E on expected profit",
+     "detail": "Forward P/E (price compared with next year's estimated profit) is 12.4, below the current 13.2, based on analysts' profit estimates.",
+     "metric_keys": [
+      "forward_pe",
+      "pe"
+     ]
+    },
+    {
+     "title": "Recent sales growth matches peers",
+     "detail": "Revenue grew 8.1% over the past year, in line with the peer median of 8.2%, while EPS rose 9.9%.",
+     "metric_keys": [
+      "revenue_yoy",
+      "eps_yoy"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Priced above history and peers",
+     "detail": "P/E (price compared with yearly profit) is 13.2, above its 5-year median of 11.7 and peer median of 11.3; valuation score is 30, rated Weak.",
+     "metric_keys": [
+      "pe"
+     ]
+    },
+    {
+     "title": "Price-to-sales well above peers",
+     "detail": "P/S (price compared with yearly sales) is 4.14, above the peer median of 2.91 and its own 5-year median of 3.59.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Expected growth slower than before",
+     "detail": "Analysts expect 6.9% EPS growth next year, slower than the past 3 years, giving a PEG (P/E compared with growth) of 1.9.",
+     "metric_keys": [
+      "peg",
+      "eps_cagr_3y"
+     ]
+    },
+    {
+     "title": "Price above classic fair value formula",
+     "detail": "The Graham number (an old fair value formula, an estimate based on assumptions) is $274.96, below the $316.74 share price.",
+     "metric_keys": [
+      "graham_number",
+      "price"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "EV/EBITDA, free cash flow measures and a DCF fair value estimate are not available because they are not meaningful for banks.",
+    "P/B of 2.26 has no comparison with history or peers, so it is hard to judge.",
+    "The scale of the valuation score (30, Weak) is not explained in the data."
+   ]
+  }
+ },
+ {
+  "config": "Opus 5.5, low",
+  "ticker": "JPM",
+  "tab": "financials",
+  "seconds": 7.3,
+  "cost": 0.025944,
+  "output_tokens": 887,
+  "passed": false,
+  "failures": [
+   "bullish[0].detail has 26 words (max 25)"
+  ],
+  "points": 7,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Steady revenue growth",
+     "detail": "Revenue grew 8.1% from a year ago and about 12.3% per year over 3 years; annual revenue rose from $129 billion (FY2022) to $182 billion (FY2025).",
+     "metric_keys": [
+      "revenue_yoy",
+      "revenue_cagr_3y",
+      "annual.revenue"
+     ]
+    },
+    {
+     "title": "Profit per share rising",
+     "detail": "EPS (profit per share) grew 9.9% from a year ago, slightly faster than revenue growth of 8.1%.",
+     "metric_keys": [
+      "eps_yoy",
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "High and fairly stable margins",
+     "detail": "Keeps about $30 of every $100 in revenue as profit (net margin 30.5% in Q3 FY26), within its 28% to 37% range over 8 quarters.",
+     "metric_keys": [
+      "quarterly_income.net_margin"
+     ]
+    },
+    {
+     "title": "More cash than debt",
+     "detail": "Cash of $326 billion is well above total debt of $71.3 billion, leaving net cash of about $255 billion in Q3 FY26.",
+     "metric_keys": [
+      "balance_sheet.cash",
+      "balance_sheet.total_debt",
+      "balance_sheet.net_debt"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Unusual spike in Q2 FY26",
+     "detail": "Q2 FY26 revenue jumped 27.7% to $57.3 billion with a 36.9% margin, then fell back to $50.2 billion and 30.5% in Q3 FY26.",
+     "metric_keys": [
+      "quarterly_income.revenue",
+      "quarterly_income.revenue_yoy",
+      "quarterly_income.net_margin"
+     ]
+    },
+    {
+     "title": "Annual profit dipped in FY2025",
+     "detail": "Net income slipped from $58.5 billion in FY2024 to $57.0 billion in FY2025, and net margin fell from 32.9% to 31.3%.",
+     "metric_keys": [
+      "annual.net_income",
+      "annual.net_margin"
+     ]
+    },
+    {
+     "title": "Debt has edged up",
+     "detail": "Total debt rose from $64.8 billion in Q4 FY25 to $71.3 billion in Q3 FY26, though cash still far exceeds it.",
+     "metric_keys": [
+      "balance_sheet.total_debt"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Operating cash flow swings widely (from -$252 billion to $148 billion) because loans and deposits pass through it, so it cannot confirm reported profit for a bank.",
+    "Free cash flow, gross margin and operating margin are not available or do not apply to banks.",
+    "The data does not explain the cause of the Q2 FY26 revenue and profit spike or the -10.5% revenue change in Q2 FY25."
+   ]
+  }
+ },
+ {
+  "config": "Haiku 5.5, thinking off",
+  "ticker": "PLUG",
+  "tab": "ownership_sentiment",
+  "seconds": 1.6,
+  "cost": 0.000227,
+  "output_tokens": 126,
+  "passed": false,
+  "failures": [
+   "bullish[0].title has 7 words (2 to 6)",
+   "bullish[0].detail has 27 words (max 25)",
+   "only 1 point(s) for a tab with a lot of data: go through every metric, comparison and headline, and cover each important one (most tabs need 2 to 4 points per side)"
+  ],
+  "points": 1,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Most analysts rate it Buy or Hold",
+     "detail": "Of 27 Wall Street analysts, 12 say Buy or Strong Buy, while 12 say Hold and 3 say Sell, per analysts' ratings as of November 1, 2026.",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [],
+   "data_gaps": []
+  }
+ },
+ {
+  "config": "Opus 5.5, low",
+  "ticker": "JPM",
+  "tab": "ownership_sentiment",
+  "seconds": 8.2,
+  "cost": 0.021412,
+  "output_tokens": 773,
+  "passed": false,
+  "failures": [
+   "bullish[0].detail has 28 words (max 25)",
+   "banned phrase \"buy\" in bullish[2].detail: \"Only 0.9% of tradable shares are sold short (bets the price falls), and short sellers need about 3.4 days to buy back.\"",
+   "banned phrase \"hold\" in bearish[3].detail: \"Insiders own only about 0.42% of shares, so leaders hold a small direct stake.\""
+  ],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Most analysts rate it Buy",
+     "detail": "Of 31 Wall Street analysts, 18 rate it Buy or Strong Buy, 13 Hold and none Sell; average score 2.32 (1 = Strong Buy, 5 = Strong Sell).",
+     "metric_keys": [
+      "wall_street_analyst_ratings"
+     ]
+    },
+    {
+     "title": "Average target above price",
+     "detail": "Wall Street analysts' average 12-month price target is $373.65, above the current $316.74 price; targets range from $312.00 to $425.00.",
+     "metric_keys": [
+      "price",
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high"
+     ]
+    },
+    {
+     "title": "Low short selling",
+     "detail": "Only 0.9% of tradable shares are sold short (bets the price falls), and short sellers need about 3.4 days to buy back.",
+     "metric_keys": [
+      "short_interest"
+     ]
+    },
+    {
+     "title": "Large institutions own most shares",
+     "detail": "Big institutions own 75.5% of shares, led by Blackrock with 7.66% and Vanguard with 6.55%.",
+     "metric_keys": [
+      "who_owns_the_shares_pct",
+      "top_institutions"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Heavy insider selling",
+     "detail": "Insiders (company leaders) sold more than they bought every reported month, including about $904 million in August and $882 million in September 2026.",
+     "metric_keys": [
+      "insider_net_buying_by_month"
+     ]
+    },
+    {
+     "title": "Many analysts say Hold",
+     "detail": "13 of 31 analysts rate it Hold, and recent updates from Citigroup, Truist and Morgan Stanley kept neutral-type ratings.",
+     "metric_keys": [
+      "wall_street_analyst_ratings",
+      "recent_rating_changes_by_analysts"
+     ]
+    },
+    {
+     "title": "Lowest target near current price",
+     "detail": "The lowest analyst target of $312.00 is slightly below today's price of $316.74.",
+     "metric_keys": [
+      "analyst_target_low",
+      "price"
+     ]
+    },
+    {
+     "title": "Small insider ownership",
+     "detail": "Insiders own only about 0.42% of shares, so leaders hold a small direct stake.",
+     "metric_keys": [
+      "who_owns_the_shares_pct"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Insider trading data for July 2026 and October to November 2026 is missing.",
+    "No history of short interest is given, so its trend cannot be judged."
+   ]
+  }
+ },
+ {
+  "config": "Sonnet 5.5, thinking off",
+  "ticker": "PLUG",
+  "tab": "financials",
+  "seconds": 7.4,
+  "cost": 0.01359,
+  "output_tokens": 916,
+  "passed": false,
+  "failures": [
+   "bearish has 5 points (max 4)",
+   "bearish[2].title has 7 words (2 to 6)",
+   "bearish[3].detail has 26 words (max 25)"
+  ],
+  "points": 9,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Sales growing again",
+     "detail": "Revenue was $201 million in Q3 FY26, up 13.3% from a year earlier, after growing in each of the last four quarters.",
+     "metric_keys": [
+      "revenue_yoy",
+      "quarterly_income"
+     ]
+    },
+    {
+     "title": "Losses getting smaller",
+     "detail": "Operating margin (profit from core business as a share of sales) improved from -197% in Q3 FY25 to -37.5% in Q3 FY26.",
+     "metric_keys": [
+      "quarterly_income"
+     ]
+    },
+    {
+     "title": "First quarterly profit shown",
+     "detail": "Q3 FY26 net income was $0.0998 billion (net margin 49.7%), after seven loss-making quarters, though gross margin was still negative at -2.67%.",
+     "metric_keys": [
+      "quarterly_income",
+      "eps_yoy"
+     ]
+    },
+    {
+     "title": "Cash burn is slowing",
+     "detail": "Free cash flow (cash left after running costs and investment) improved from -$153 million in Q4 FY25 to -$79.7 million in Q3 FY26.",
+     "metric_keys": [
+      "quarterly_cash_flow"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Cash balance falling fast",
+     "detail": "Cash dropped from $369 million in Q4 FY25 to $134 million in Q3 FY26, a fall of about $235 million in three quarters.",
+     "metric_keys": [
+      "balance_sheet"
+     ]
+    },
+    {
+     "title": "Still burning cash",
+     "detail": "Operating cash flow was negative in all 8 quarters shown, including -$76.4 million in Q3 FY26, so the business does not yet fund itself.",
+     "metric_keys": [
+      "quarterly_cash_flow"
+     ]
+    },
+    {
+     "title": "Costs exceed sales at the gross level",
+     "detail": "Gross margin was -2.67% in Q3 FY26, meaning making and delivering products cost more than the sales they brought in.",
+     "metric_keys": [
+      "quarterly_income"
+     ]
+    },
+    {
+     "title": "Big yearly losses, uneven sales",
+     "detail": "Net losses were $1.63 billion in FY2025 and $2.1 billion in FY2024, and annual revenue fell from $891 million in FY2023 to $629 million in FY2024.",
+     "metric_keys": [
+      "annual"
+     ]
+    },
+    {
+     "title": "Profit quarter needs a closer look",
+     "detail": "Q3 FY26 profit came with a -37.5% operating margin and -$79.7 million free cash flow, so it does not appear to come from core operations.",
+     "metric_keys": [
+      "quarterly_income",
+      "quarterly_cash_flow"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Cash conversion (how much profit turns into cash) is unavailable because it needs positive net income.",
+    "No debt figures are given, so the balance between cash and debt cannot be assessed.",
+    "The source of the Q3 FY26 profit is not shown in the data."
+   ]
+  }
+ },
+ {
+  "config": "Sonnet 5.5, thinking off",
+  "ticker": "JPM",
+  "tab": "summary",
+  "seconds": 6.1,
+  "cost": 0.010858,
+  "output_tokens": 781,
+  "passed": false,
+  "failures": [
+   "bullish[3].detail has 27 words (max 25)",
+   "bearish[0].detail has 28 words (max 25)"
+  ],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Profit margins above peers",
+     "detail": "Net margin (share of sales kept as profit) is 32.5%, above the peer median of 27.8%, and the Profitability pillar scores Strong at 87.",
+     "metric_keys": [
+      "net_margin"
+     ]
+    },
+    {
+     "title": "Higher return on equity",
+     "detail": "ROE (profit made from shareholders' money) is 18%, well above the peer median of 11.1%.",
+     "metric_keys": [
+      "roe"
+     ]
+    },
+    {
+     "title": "Growth in line with peers",
+     "detail": "Revenue grew 8.07% over the past year, close to the peer median of 8.2%, and the Growth pillar scores Strong at 73.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Beat estimates and the market",
+     "detail": "The company beat EPS (profit per share) estimates in 6 of the last 8 quarters, and the stock beat the market (SPY) by 7.8% over 6 months.",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Priced above peers and history",
+     "detail": "P/E (price compared with yearly profit) is 13.2 versus a peer median of 11.3 and its own 5-year median of 11.7; the Valuation pillar scores Weak at 30.",
+     "metric_keys": [
+      "pe",
+      "ps"
+     ]
+    },
+    {
+     "title": "Sales priced higher than usual",
+     "detail": "P/S (price compared with yearly sales) is 4.14, above the peer median of 2.91 and higher than 69% of the last 5 years.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Price below 200-day average",
+     "detail": "The price is 2.6% below its 200-day average, a sign of a weak trend, and the Momentum pillar is Neutral at 47.",
+     "metric_keys": [
+      "price"
+     ]
+    },
+    {
+     "title": "Modest dividend, average market risk",
+     "detail": "Dividend yield is 1.94% and the Dividend pillar is Neutral at 45; beta (sensitivity to market moves) is 1.08, slightly more volatile than the market.",
+     "metric_keys": [
+      "dividend_yield",
+      "beta"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Financial health pillar has no score (0 of 5 metrics available), so balance sheet strength cannot be judged here.",
+    "Debt to equity is not shown because it is not meaningful for banks.",
+    "EV/EBITDA is not shown because EBITDA is not meaningful for banks."
+   ]
+  }
+ },
+ {
+  "config": "Opus 5.5, low",
+  "ticker": "AAPL",
+  "tab": "summary",
+  "seconds": 6.9,
+  "cost": 0.020188,
+  "output_tokens": 689,
+  "passed": true,
+  "failures": [],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "High profit margins",
+     "detail": "Keeps about $28 of every $100 in sales as profit, well above the peer median of about 7%.",
+     "metric_keys": [
+      "net_margin"
+     ]
+    },
+    {
+     "title": "Strong return on shareholder money",
+     "detail": "ROE (profit earned on shareholders' money) is 142%, about double the peer median of 73.6%.",
+     "metric_keys": [
+      "roe"
+     ]
+    },
+    {
+     "title": "Steady results and solid finances",
+     "detail": "Beat EPS (profit per share) estimates in 8 of the last 8 quarters, and scores 9/9 on Piotroski (9 simple checks of financial strength).",
+     "metric_keys": [
+      "pillars"
+     ]
+    },
+    {
+     "title": "Strong price momentum",
+     "detail": "Share price of $355.58 is near its 52-week high of $360.83, well above the 52-week low of $243.42; momentum score 97.",
+     "metric_keys": [
+      "price",
+      "week52_high",
+      "week52_low"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Priced far above usual levels",
+     "detail": "P/E (price compared with yearly profit) is 39.6, higher than 96% of the last 5 years and above its 5-year median of 31.6.",
+     "metric_keys": [
+      "pe"
+     ]
+    },
+    {
+     "title": "Priced well above peers",
+     "detail": "P/E is 1.9 times the peer median of 20.8, and P/S (price compared with sales) is 10.8 versus a peer median of 2.58.",
+     "metric_keys": [
+      "pe",
+      "ps"
+     ]
+    },
+    {
+     "title": "Slower sales growth than peers",
+     "detail": "Revenue grew 11.7% over the past year, much slower than the peer median of 46.6%.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Small dividend",
+     "detail": "Dividend yield (yearly cash paid compared with share price) is about 0.3%, so most return depends on the share price.",
+     "metric_keys": [
+      "dividend_yield"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Debt to equity (0.697), dividend yield and beta have no peer or history comparison, so they are hard to judge.",
+    "Financial health score uses only 4 of 5 metrics."
+   ]
+  }
+ },
+ {
+  "config": "Haiku 5.5, thinking off",
+  "ticker": "PLUG",
+  "tab": "summary",
+  "seconds": 3.9,
+  "cost": 0.000426,
+  "output_tokens": 531,
+  "passed": false,
+  "failures": [
+   "bearish[0].detail has 28 words (max 25)",
+   "bearish[2].detail has 27 words (max 25)"
+  ],
+  "points": 6,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Revenue growing again",
+     "detail": "Revenue grew 13.3% year over year, though this is well below the peer median of 43.3%, so growth is slower than similar companies.",
+     "metric_keys": []
+    },
+    {
+     "title": "More cash than debt",
+     "detail": "The company holds net cash (cash above debt) of $134.1M, which gives it some room to keep operating for now.",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Heavy losses over the year",
+     "detail": "Net margin (profit kept per $100 of sales) is -154%, compared with a peer median of 6.04%, and the company lost about $1.2B over the last 12 months.",
+     "metric_keys": []
+    },
+    {
+     "title": "Financial distress signal",
+     "detail": "Altman Z-score (a test of bankruptcy risk) of -5.93 falls in the distress zone, which points to higher financial risk.",
+     "metric_keys": []
+    },
+    {
+     "title": "Weak share price trend",
+     "detail": "The price is 54% below its 200-day average (typical price over the past 200 trading days), and it sits near the low end of its 52-week range.",
+     "metric_keys": []
+    },
+    {
+     "title": "Operating loss and missed estimates",
+     "detail": "The core business made an operating loss, and EPS (earnings per share) beat estimates in only 3 of the last 8 quarters.",
+     "metric_keys": []
+    }
+   ],
+   "data_gaps": [
+    "P/E, EV/EBITDA and debt to equity are unavailable because earnings, EBITDA and debt data are negative or missing.",
+    "The Valuation and Dividend pillars lack enough data to judge fairly."
+   ]
+  }
+ },
+ {
+  "config": "Opus 5.5, low",
+  "ticker": "JPM",
+  "tab": "summary",
+  "seconds": 7.2,
+  "cost": 0.020336,
+  "output_tokens": 712,
+  "passed": true,
+  "failures": [],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Profit margins above peers",
+     "detail": "Keeps about $32.50 of every $100 in revenue as profit (net margin), above the peer median of 27.8%; profitability pillar scores Strong (87).",
+     "metric_keys": [
+      "net_margin"
+     ]
+    },
+    {
+     "title": "High return on equity",
+     "detail": "ROE (profit made from shareholders' money) is 18%, well above the peer median of 11.1%.",
+     "metric_keys": [
+      "roe"
+     ]
+    },
+    {
+     "title": "Steady earnings beats",
+     "detail": "Beat EPS (profit per share) estimates in 6 of the last 8 quarters; growth pillar scores Strong (73).",
+     "metric_keys": []
+    },
+    {
+     "title": "Beat the market recently",
+     "detail": "The stock did 7.8% better than the S&P 500 fund (SPY) over the last 6 months.",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Priced above peers and history",
+     "detail": "P/E (price compared with yearly profit) is 13.2, above the peer median of 11.3 and its 5-year median of 11.7.",
+     "metric_keys": [
+      "pe"
+     ]
+    },
+    {
+     "title": "Sales multiple also elevated",
+     "detail": "P/S (price compared with yearly sales) is 4.14, above peers at 2.91 and its 5-year median of 3.59; valuation pillar scores Weak (30).",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Weak short-term trend",
+     "detail": "Price of $316.74 is 2.6% below its 200-day average and about 14% under its 52-week high of $366.50.",
+     "metric_keys": [
+      "price",
+      "week52_high"
+     ]
+    },
+    {
+     "title": "Revenue growth only average",
+     "detail": "Revenue grew 8.1% over the past year, about the same as the peer median of 8.2%.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Financial health pillar has no data (0 of 5 metrics), so debt and capital strength cannot be judged here.",
+    "EV/EBITDA and debt to equity are not shown because they are not meaningful for banks.",
+    "Dividend yield of 1.94% and beta of 1.08 have no peer or history comparison."
+   ]
+  }
+ },
+ {
+  "config": "Sonnet 5.5, thinking off",
+  "ticker": "JPM",
+  "tab": "ownership_sentiment",
+  "seconds": 6.9,
+  "cost": 0.012056,
+  "output_tokens": 908,
+  "passed": false,
+  "failures": [
+   "bullish has 5 points (max 4)",
+   "bullish[0].detail has 31 words (max 25)",
+   "bullish[0].detail has 2 sentences (must be one)"
+  ],
+  "points": 9,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Analysts lean positive overall",
+     "detail": "Of 31 Wall Street analysts, 18 rate it Strong Buy or Buy, 13 say Hold, and none say Sell. Average score is 2.32 (1 = strong buy, 5 = strong sell).",
+     "metric_keys": [
+      "wall_street_analyst_ratings"
+     ]
+    },
+    {
+     "title": "Analyst targets above current price",
+     "detail": "Wall Street analysts' average 12-month price target is $373.65, above the current $316.74. Targets range from $312.00 to $425.00.",
+     "metric_keys": [
+      "price",
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high"
+     ]
+    },
+    {
+     "title": "Rating stance holding steady",
+     "detail": "All six recent analyst actions, from UBS, Barclays, RBC and others, kept existing ratings, with no downgrades since mid-October.",
+     "metric_keys": [
+      "recent_rating_changes_by_analysts"
+     ]
+    },
+    {
+     "title": "Large institutional ownership",
+     "detail": "Institutions such as BlackRock (7.66%) and Vanguard (6.55%) hold 75.5% of shares, showing broad backing from large professional investors.",
+     "metric_keys": [
+      "who_owns_the_shares_pct",
+      "top_institutions"
+     ]
+    },
+    {
+     "title": "Very few shares sold short",
+     "detail": "Only 0.9% of shares available for trading are sold short (bets on a price fall), with about 3.4 days of average volume needed to cover them.",
+     "metric_keys": [
+      "short_interest"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Heavy insider selling",
+     "detail": "Insiders sold more than they bought in every month shown, including net sales of about $904 million in August and $882 million in September.",
+     "metric_keys": [
+      "insider_net_buying_by_month"
+     ]
+    },
+    {
+     "title": "Low insider ownership",
+     "detail": "Insiders own only 0.421% of shares, so company leaders have a small ownership stake alongside shareholders.",
+     "metric_keys": [
+      "who_owns_the_shares_pct"
+     ]
+    },
+    {
+     "title": "Many analysts only say Hold",
+     "detail": "13 of 31 analysts rate it Hold, including Citigroup, Truist and Morgan Stanley, so a large group does not see a clear upside.",
+     "metric_keys": [
+      "wall_street_analyst_ratings",
+      "recent_rating_changes_by_analysts"
+     ]
+    },
+    {
+     "title": "Lowest target near current price",
+     "detail": "The lowest analyst target is $312.00, slightly below the current $316.74, so some analysts see little room for the price to rise.",
+     "metric_keys": [
+      "analyst_target_low",
+      "price"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "No insider data is shown for July 2026, so the monthly picture has a gap.",
+    "Analyst rating counts are from November 2026, and the latest rating change listed is from 2 November."
+   ]
+  }
+ },
+ {
+  "config": "Haiku 5.5, thinking off",
+  "ticker": "AAPL",
+  "tab": "financials",
+  "seconds": 4.3,
+  "cost": 0.000636,
+  "output_tokens": 777,
+  "passed": false,
+  "failures": [
+   "bearish[3].detail has 27 words (max 25)"
+  ],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Revenue growing steadily",
+     "detail": "Revenue grew 11.7% in Q4 FY26 versus the same quarter last year, and 7.7% per year over 3 years (CAGR, average yearly growth).",
+     "metric_keys": []
+    },
+    {
+     "title": "Full-year profit rising",
+     "detail": "Annual net income reached $132 billion in FY2026, up from $93.7 billion in FY2024, with net margin (profit kept per dollar of sales) at 27.6%.",
+     "metric_keys": []
+    },
+    {
+     "title": "Margins improving over time",
+     "detail": "Gross margin (profit after direct costs) rose from 46.9% in Q1 FY25 to a peak of 50.1% in Q3 FY26, before easing to 47.9%.",
+     "metric_keys": []
+    },
+    {
+     "title": "Cash flow backs up profit",
+     "detail": "Cash conversion (cash generated compared with reported profit) is 1.1x, and free cash flow (cash left after spending on equipment) stayed positive every quarter.",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Q4 margins slipped",
+     "detail": "Gross margin fell from 50.1% in Q3 FY26 to 47.9% in Q4, and operating margin dropped to 31.1%.",
+     "metric_keys": []
+    },
+    {
+     "title": "Quarterly profit flat recently",
+     "detail": "Net income was about $30 billion in each of the last three quarters, despite revenue growth of 11.7% to 16.6% year over year.",
+     "metric_keys": []
+    },
+    {
+     "title": "Cash balance declining",
+     "detail": "Cash fell from $45.6 billion in Q2 FY26 to $36.3 billion in Q4 FY26, while total debt stayed above $78 billion.",
+     "metric_keys": []
+    },
+    {
+     "title": "Q1 FY26 spike may distort trend",
+     "detail": "Q1 FY26 revenue of $144 billion and operating cash flow of $53.9 billion were far above other quarters, so yearly comparisons may look stronger than underlying results.",
+     "metric_keys": []
+    }
+   ],
+   "data_gaps": [
+    "Quarterly revenue growth for Q1 FY26 is not shown in full detail, so the reason for the spike cannot be confirmed from this data.",
+    "Balance sheet data covers only four quarters, so longer debt trends are unclear."
+   ]
+  }
+ },
+ {
+  "config": "today: Opus 5.5, medium",
+  "ticker": "PLUG",
+  "tab": "ownership_sentiment",
+  "seconds": 12.4,
+  "cost": 0.032284,
+  "output_tokens": 1313,
+  "passed": false,
+  "failures": [
+   "bullish[2].detail has 2 sentences (must be one)",
+   "bullish[3].detail has 2 sentences (must be one)",
+   "banned phrase \"buy\" in bearish[0].detail: \"22.6% of tradable shares are sold short (bets the price falls); days to cover (time to buy them back) is 5.81.\""
+  ],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Analyst targets above current price",
+     "detail": "Wall Street analysts' average 12-month price target (their estimate of future price) is $2.78, versus a current price of $1.07.",
+     "metric_keys": [
+      "analyst_target_mean",
+      "price"
+     ]
+    },
+    {
+     "title": "Many analysts rate it buy",
+     "detail": "Of 27 Wall Street analysts, 12 rate it buy or strong buy, though 12 say hold; average score is 2.63 on a 1-5 scale.",
+     "metric_keys": [
+      "wall_street_analyst_ratings"
+     ]
+    },
+    {
+     "title": "No recent analyst downgrades",
+     "detail": "All 6 rating actions in November 2026 kept earlier views, including buy ratings from B. Riley Securities and HC Wainwright & Co.",
+     "metric_keys": [
+      "recent_rating_changes_by_analysts"
+     ]
+    },
+    {
+     "title": "Large institutions own most shares",
+     "detail": "Big institutions such as funds own 64.5% of shares, with Blackrock Inc. alone holding 13.1%.",
+     "metric_keys": [
+      "who_owns_the_shares_pct",
+      "top_institutions"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "High bet against the stock",
+     "detail": "22.6% of tradable shares are sold short (bets the price falls); days to cover (time to buy them back) is 5.81.",
+     "metric_keys": [
+      "short_interest"
+     ]
+    },
+    {
+     "title": "Insiders sold, none bought",
+     "detail": "Company insiders sold more than they bought in every month listed, with the largest net selling of $496 thousand in September 2026.",
+     "metric_keys": [
+      "insider_net_buying_by_month"
+     ]
+    },
+    {
+     "title": "Wide range of analyst views",
+     "detail": "Analyst price targets range from $0.75, below today's $1.07 price, to $7.00, and 3 of 27 analysts rate it sell or strong sell.",
+     "metric_keys": [
+      "analyst_target_low",
+      "analyst_target_high",
+      "price",
+      "wall_street_analyst_ratings"
+     ]
+    },
+    {
+     "title": "Large daily price moves",
+     "detail": "The share price jumped 13.8% today to $1.07, showing this low-priced stock can move sharply in a single day.",
+     "metric_keys": [
+      "change_pct_1d",
+      "price"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Insider trading data skips several months (February to May, July and August 2026), so the full picture of insider activity is unclear.",
+    "Short interest is from 2026-10-30 and has no peer or market comparison, so it is hard to judge how unusual it is."
+   ]
+  }
+ },
+ {
+  "config": "Sonnet 5.5, thinking off",
+  "ticker": "JPM",
+  "tab": "valuation",
+  "seconds": 5.3,
+  "cost": 0.01135,
+  "output_tokens": 781,
+  "passed": true,
+  "failures": [],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Strong profit growth record",
+     "detail": "EPS (profit per share) grew 18.3% a year over 3 years and 9.9% over the past year, which helps explain the higher price.",
+     "metric_keys": [
+      "eps_cagr_3y",
+      "eps_yoy"
+     ]
+    },
+    {
+     "title": "Priced lower on next year's profit",
+     "detail": "Forward P/E (price compared with expected next-year profit) is 12.4, below today's 13.2, so analysts expect profit to rise.",
+     "metric_keys": [
+      "forward_pe",
+      "pe"
+     ]
+    },
+    {
+     "title": "Revenue growth matches peers",
+     "detail": "Revenue grew 8.1% over the past year, in line with the peer median of 8.2%, and 12.3% a year over 3 years.",
+     "metric_keys": [
+      "revenue_yoy",
+      "revenue_cagr_3y"
+     ]
+    },
+    {
+     "title": "Analysts' targets sit above price",
+     "detail": "Wall Street analysts estimate a mean price target of $373.65 versus $316.74 now; the lowest target, $312, is near today's price.",
+     "metric_keys": [
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high",
+      "price"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "P/E above peers and history",
+     "detail": "P/E (price compared with yearly profit) is 13.2, above the peer median of 11.3 and its own 5-year median of 11.7.",
+     "metric_keys": [
+      "pe"
+     ]
+    },
+    {
+     "title": "Sales priced higher than peers",
+     "detail": "P/S (price compared with yearly sales) is 4.14, above the peer median of 2.91 and higher than 69% of the last 5 years.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Growth may not cover the price",
+     "detail": "PEG (P/E divided by expected profit growth) is 1.9, with analysts expecting next-year EPS growth of 6.9%, slower than recent years.",
+     "metric_keys": [
+      "peg"
+     ]
+    },
+    {
+     "title": "Above classic fair value formula",
+     "detail": "The Graham number (a classic fair value formula, only an estimate based on assumptions) is $274.96, below the $316.74 share price.",
+     "metric_keys": [
+      "graham_number",
+      "price"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "EV/EBITDA, P/FCF, FCF yield and DCF are not shown because they do not suit banks.",
+    "No peer comparison is given for P/B or forward P/E, so those are hard to judge."
+   ]
+  }
+ },
+ {
+  "config": "Haiku 5.5, thinking off",
+  "ticker": "JPM",
+  "tab": "valuation",
+  "seconds": 5.4,
+  "cost": 0.000599,
+  "output_tokens": 818,
+  "passed": false,
+  "failures": [
+   "bullish[0].detail has 28 words (max 25)",
+   "bullish[2].detail has 27 words (max 25)",
+   "number \"1.5\" in bearish[2].title is not in the data"
+  ],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "P/E below own 5-year median",
+     "detail": "P/E (price compared with yearly profit) is 13.2, versus its own 5-year median of 11.7; it has been priced higher than this before, in 66% of past periods.",
+     "metric_keys": [
+      "pe"
+     ]
+    },
+    {
+     "title": "Priced in line with peers",
+     "detail": "P/E of 13.2 is close to the peer median of 11.3, and forward P/E (based on next-year estimates) is 12.4.",
+     "metric_keys": [
+      "pe",
+      "forward_pe"
+     ]
+    },
+    {
+     "title": "Strong earnings growth over 3 years",
+     "detail": "Earnings per share grew 18.3% a year over 3 years (EPS CAGR), and revenue grew 12.3% a year, faster than the 8.07% growth of the latest year.",
+     "metric_keys": [
+      "eps_cagr_3y",
+      "revenue_cagr_3y",
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Analysts' average target above price",
+     "detail": "Wall Street analysts' mean price target is $373.65, about 18% above the current price of $316.74 (third-party estimates, not predictions).",
+     "metric_keys": [
+      "analyst_target_mean",
+      "price"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "P/S above own history and peers",
+     "detail": "P/S (price compared with yearly sales) is 4.14, above its 5-year median of 3.59 and the peer median of 2.91.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Price above classic fair value estimate",
+     "detail": "The Graham number (a classic fair value formula, estimate based on assumptions) is $274.96, below the current price of $316.74.",
+     "metric_keys": [
+      "graham_number",
+      "price"
+     ]
+    },
+    {
+     "title": "PEG above 1.5",
+     "detail": "PEG (P/E adjusted for expected growth) is 1.9, because analysts expect only 6.9% EPS growth next year, slower than the past 3-year pace.",
+     "metric_keys": [
+      "peg",
+      "eps_cagr_3y"
+     ]
+    },
+    {
+     "title": "Recent growth slower than past",
+     "detail": "EPS grew 9.86% in the latest year, well below its 18.3% 3-year pace, so the earnings trend is slowing.",
+     "metric_keys": [
+      "eps_yoy",
+      "eps_cagr_3y"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "EV/EBITDA, P/FCF and FCF yield are not shown because they do not apply well to banks.",
+    "The DCF estimate is not shown because it does not apply well to banks; the Graham number is an estimate based on assumptions."
+   ]
+  }
+ },
+ {
+  "config": "Opus 5.5, low",
+  "ticker": "AAPL",
+  "tab": "financials",
+  "seconds": 8.2,
+  "cost": 0.026524,
+  "output_tokens": 858,
+  "passed": true,
+  "failures": [],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Revenue growth speeding up",
+     "detail": "Revenue rose 11.7% from the same quarter last year, faster than the 3-year average growth of 7.7% per year; full-year sales reached $479 billion.",
+     "metric_keys": [
+      "revenue_yoy",
+      "revenue_cagr_3y",
+      "annual"
+     ]
+    },
+    {
+     "title": "Profit growing faster than sales",
+     "detail": "EPS (profit per share) grew 13.6% from a year ago, and yearly net income rose from $112 billion in FY2025 to $132 billion in FY2026.",
+     "metric_keys": [
+      "eps_yoy",
+      "annual"
+     ]
+    },
+    {
+     "title": "Profit margins higher than before",
+     "detail": "Yearly net margin (profit kept from each $100 of sales) rose from 24% in FY2024 to 27.6% in FY2026.",
+     "metric_keys": [
+      "annual",
+      "quarterly_income"
+     ]
+    },
+    {
+     "title": "Cash flow backs up profit",
+     "detail": "Cash conversion (cash earned compared with reported profit) is 1.1x, and free cash flow was $25.9 billion in Q4 FY26.",
+     "metric_keys": [
+      "cash_conversion",
+      "quarterly_cash_flow"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Growth slowed in latest quarter",
+     "detail": "Revenue growth vs the same quarter last year fell to 11.7% in Q4 FY26, down from about 16% in the three quarters before.",
+     "metric_keys": [
+      "quarterly_income",
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Latest quarter margins dipped",
+     "detail": "Gross margin (sales left after product costs) fell from 50.1% in Q3 FY26 to 47.9% in Q4 FY26; operating margin slipped from 32.6% to 31.1%.",
+     "metric_keys": [
+      "quarterly_income"
+     ]
+    },
+    {
+     "title": "Debt larger than cash",
+     "detail": "Total debt of $78.1 billion is above cash of $36.3 billion, and cash fell from $45.6 billion two quarters earlier.",
+     "metric_keys": [
+      "balance_sheet"
+     ]
+    },
+    {
+     "title": "Cash flow fell in Q4",
+     "detail": "Free cash flow (cash left after investment spending) dropped from $31.9 billion in Q3 FY26 to $25.9 billion in Q4 FY26.",
+     "metric_keys": [
+      "quarterly_cash_flow"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "No peer or S&P 500 comparisons are given for margins, growth or debt, so the figures are compared only with Apple's own history.",
+    "Balance sheet data covers only four quarters, limiting the view of longer-term debt and cash trends."
+   ]
+  }
+ },
+ {
+  "config": "Sonnet 5.5, thinking off",
+  "ticker": "AAPL",
+  "tab": "summary",
+  "seconds": 6.4,
+  "cost": 0.012654,
+  "output_tokens": 945,
+  "passed": false,
+  "failures": [
+   "bullish has 5 points (max 4)",
+   "bullish[1].detail has 26 words (max 25)",
+   "bullish[3].detail has 28 words (max 25)"
+  ],
+  "points": 10,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Very high profitability",
+     "detail": "Keeps about 28% of sales as profit (net margin), well above the peer median of 7.2%; the Profitability pillar scores 96 and is rated Strong.",
+     "metric_keys": [
+      "net_margin"
+     ]
+    },
+    {
+     "title": "Strong return on shareholder money",
+     "detail": "ROE (profit earned on shareholders' money) is 142%, nearly double the peer median of 73.6%, showing the company earns a lot from the capital it holds.",
+     "metric_keys": [
+      "roe"
+     ]
+    },
+    {
+     "title": "Steady revenue growth",
+     "detail": "Revenue grew 11.7% compared with last year, and the Growth pillar is rated Strong at 77, though the peer median growth is 46.6%.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Reliable earnings and financial strength",
+     "detail": "Beat EPS (profit per share) estimates in 8 of the last 8 quarters, and the Piotroski score (9 simple checks of financial strength) is 9 out of 9.",
+     "metric_keys": [
+      "debt_to_equity"
+     ]
+    },
+    {
+     "title": "Strong price momentum",
+     "detail": "Momentum pillar scores 97 and is rated Strong; the price of $355.58 sits close to its 52-week high of $360.83.",
+     "metric_keys": [
+      "price",
+      "week52_high",
+      "week52_low"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Price high compared with profit",
+     "detail": "P/E (price compared with yearly profit) is 39.6, higher than 96% of the last 5 years and 1.9 times the peer median of 20.8.",
+     "metric_keys": [
+      "pe"
+     ]
+    },
+    {
+     "title": "Other price measures also stretched",
+     "detail": "P/S (price compared with sales) is 10.8 versus a peer median of 2.58, and EV/EBITDA (company value compared with operating profit) is 30.3 versus 11.7.",
+     "metric_keys": [
+      "ps",
+      "ev_ebitda"
+     ]
+    },
+    {
+     "title": "Valuation pillar rated Weak",
+     "detail": "The Valuation pillar scores only 7, the lowest of all pillars, meaning high expectations are already reflected in the price.",
+     "metric_keys": [
+      "pe",
+      "ps",
+      "ev_ebitda"
+     ]
+    },
+    {
+     "title": "Growth slower than peers",
+     "detail": "Revenue growth of 11.7% is far below the peer median of 46.6%, which may matter given the high price compared with sales.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Small dividend",
+     "detail": "Dividend yield (yearly dividend compared with price) is only 0.3%, and the Dividend pillar is rated Neutral at 67.",
+     "metric_keys": [
+      "dividend_yield"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Financial health pillar uses 4 of 5 metrics, so its score is based on incomplete data.",
+    "No peer comparison is given for debt to equity (0.697), so its context is limited."
+   ]
+  }
+ },
+ {
+  "config": "Opus 5.5, low",
+  "ticker": "AAPL",
+  "tab": "ownership_sentiment",
+  "seconds": 7.3,
+  "cost": 0.020404,
+  "output_tokens": 726,
+  "passed": false,
+  "failures": [
+   "bullish[0].detail has 28 words (max 25)",
+   "banned phrase \"buy\" in bullish[2].detail: \"Only about 1% of tradable shares are sold short (bets the price falls), and it would take about 3.6 days to buy them back.\""
+  ],
+  "points": 7,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Most analysts rate it positively",
+     "detail": "Of 49 Wall Street analysts, 30 rate it buy or strong buy, 15 hold and 4 sell; average score 2.27 (1 = strong buy, 5 = strong sell).",
+     "metric_keys": [
+      "wall_street_analyst_ratings"
+     ]
+    },
+    {
+     "title": "Recent upgrade, ratings steady",
+     "detail": "China Renaissance upgraded it from Hold to Buy on 2026-11-11, while 5 other firms kept their ratings unchanged in November.",
+     "metric_keys": [
+      "recent_rating_changes_by_analysts"
+     ]
+    },
+    {
+     "title": "Few investors betting against it",
+     "detail": "Only about 1% of tradable shares are sold short (bets the price falls), and it would take about 3.6 days to buy them back.",
+     "metric_keys": [
+      "short_interest"
+     ]
+    },
+    {
+     "title": "Large institutions own most shares",
+     "detail": "Big institutions own 66.5% of shares, led by BlackRock at about 8% and Vanguard at about 6.6%.",
+     "metric_keys": [
+      "who_owns_the_shares_pct",
+      "top_institutions"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Price above average analyst target",
+     "detail": "The share price of $355.58 is above Wall Street analysts' mean 12-month target of $345.63; targets range from $250.00 to $425.00.",
+     "metric_keys": [
+      "price",
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high"
+     ]
+    },
+    {
+     "title": "Insiders keep selling",
+     "detail": "Insiders (company leaders) sold more than they bought in every reported month since May 2026, including net $90.3 million in October.",
+     "metric_keys": [
+      "insider_net_buying_by_month"
+     ]
+    },
+    {
+     "title": "Some analysts remain cautious",
+     "detail": "4 of 49 analysts rate it sell or strong sell, and Barclays kept its Underweight (below-market) rating on 2026-11-03.",
+     "metric_keys": [
+      "wall_street_analyst_ratings",
+      "recent_rating_changes_by_analysts"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Insider trading data is missing for July 2026.",
+    "No history of analyst ratings or short interest is given, so changes over time cannot be compared."
+   ]
+  }
+ },
+ {
+  "config": "today: Opus 5.5, medium",
+  "ticker": "PLUG",
+  "tab": "summary",
+  "seconds": 10.4,
+  "cost": 0.029616,
+  "output_tokens": 1186,
+  "passed": false,
+  "failures": [
+   "number \"94\" in bullish[2].detail is not in the data"
+  ],
+  "points": 7,
+  "summary": {
+   "bullish": [
+    {
+     "title": "More cash than debt",
+     "detail": "The company holds more cash than debt, with net cash (cash minus debt) of $134.1M, which gives it some cushion despite losses.",
+     "metric_keys": [
+      "rule_based_strengths"
+     ]
+    },
+    {
+     "title": "Sales still growing",
+     "detail": "Revenue grew 13.3% from a year ago and the Growth pillar scores Strong (70), though peers grew faster (median 43.3%).",
+     "metric_keys": [
+      "revenue_yoy",
+      "pillars"
+     ]
+    },
+    {
+     "title": "Priced low versus own history",
+     "detail": "P/S (price compared with yearly sales) is 1.95, near the peer median of 2.02 and lower than 94% of its last 5 years.",
+     "metric_keys": [
+      "ps"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Large ongoing losses",
+     "detail": "Lost $1.2B over 12 months; net margin is -154% and ROE (profit on shareholder money) is -111%, versus peer medians near 6%.",
+     "metric_keys": [
+      "net_margin",
+      "roe",
+      "rule_based_risks"
+     ]
+    },
+    {
+     "title": "High financial distress signals",
+     "detail": "Altman Z-score (a test of bankruptcy risk) is -5.93, in the distress zone, and operating losses do not cover interest payments.",
+     "metric_keys": [
+      "rule_based_risks",
+      "pillars"
+     ]
+    },
+    {
+     "title": "Very weak price trend",
+     "detail": "At $1.07, the price is 54% below its 200-day average and far under its 52-week high of $4.33; Momentum scores 0.",
+     "metric_keys": [
+      "price",
+      "week52_high",
+      "rule_based_risks",
+      "pillars"
+     ]
+    },
+    {
+     "title": "Often misses profit estimates",
+     "detail": "Beat EPS (profit per share) estimates in only 3 of the last 8 quarters; next earnings report is due 2027-03-01.",
+     "metric_keys": [
+      "rule_based_risks",
+      "upcoming_events"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Valuation pillar uses only 1 of 5 metrics; P/E and EV/EBITDA are not available because earnings and EBITDA are negative.",
+    "Debt to equity is missing, so Financial health uses only 3 of 5 metrics.",
+    "Earnings quality is based on only 2 of 4 metrics, so that score is less reliable."
+   ]
+  }
+ },
+ {
+  "config": "Haiku 5.5, thinking off",
+  "ticker": "PLUG",
+  "tab": "valuation",
+  "seconds": 3.6,
+  "cost": 0.000504,
+  "output_tokens": 650,
+  "passed": true,
+  "failures": [],
+  "points": 6,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Revenue growing faster than past years",
+     "detail": "Revenue grew 13.3% over the past year, but peers grew a median 43.3%, so this is slower than its peers now.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Price-to-sales below its own history",
+     "detail": "P/S (price compared with yearly sales) is 1.95x, below its 5-year median of 4.28x and under its peer median of 2.02x.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Earnings per share improved sharply",
+     "detail": "EPS (profit per share) grew 100% year over year, though the company still has negative earnings overall.",
+     "metric_keys": [
+      "eps_yoy"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Cash flow and earnings deeply negative",
+     "detail": "Free cash flow yield is -32.4% and earnings yield is -88.2%, meaning the company is losing money relative to its share price.",
+     "metric_keys": [
+      "fcf_yield",
+      "earnings_yield"
+     ]
+    },
+    {
+     "title": "Most valuation ratios unavailable",
+     "detail": "P/E, P/FCF and EV/EBITDA cannot be calculated because earnings, EBITDA and free cash flow are negative, so comparisons are limited.",
+     "metric_keys": [
+      "pe",
+      "p_fcf",
+      "ev_ebitda"
+     ]
+    },
+    {
+     "title": "Analyst targets span a wide range",
+     "detail": "Wall Street analysts' price targets range from $0.75 to $7.00, with a mean of $2.78, well above the current $1.07 price, but estimates vary greatly.",
+     "metric_keys": [
+      "analyst_target_low",
+      "analyst_target_mean",
+      "analyst_target_high"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Fair value (DCF) estimates are unavailable, so no assumption-based value range can be shown.",
+    "Negative earnings make PEG, P/E and forward P/E unusable for comparison.",
+    "Revenue growth over three years (0.401%) appears unusually low and may need verification."
+   ]
+  }
+ },
+ {
+  "config": "Opus 5.5, low",
+  "ticker": "PLUG",
+  "tab": "financials",
+  "seconds": 2.3,
+  "cost": 0.01308,
+  "output_tokens": 211,
+  "passed": true,
+  "failures": [],
+  "points": 2,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Revenue growing again",
+     "detail": "Q3 FY26 revenue was $201 million, up 13.3% from the same quarter last year, after FY2025 revenue rose to $710 million from $629 million.",
+     "metric_keys": [
+      "revenue_yoy",
+      "quarterly_income.revenue",
+      "annual.revenue"
+     ]
+    },
+    {
+     "title": "Losses from operations shrinking",
+     "detail": "Operating margin (profit from core business compared with sales) improved to -37.5% in Q3 FY26 from -197% a year earlier.",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [],
+   "data_gaps": []
+  }
+ },
+ {
+  "config": "Haiku 5.5, thinking off",
+  "ticker": "JPM",
+  "tab": "financials",
+  "seconds": 1.6,
+  "cost": 0.000267,
+  "output_tokens": 96,
+  "passed": false,
+  "failures": [
+   "only 1 point(s) for a tab with a lot of data: go through every metric, comparison and headline, and cover each important one (most tabs need 2 to 4 points per side)"
+  ],
+  "points": 1,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Steady revenue growth",
+     "detail": "Revenue grew 8.1% year over year and 12.3% a year over three years, showing consistent expansion for a large bank.",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [],
+   "data_gaps": []
+  }
+ },
+ {
+  "config": "Sonnet 5.5, thinking off",
+  "ticker": "AAPL",
+  "tab": "financials",
+  "seconds": 7.6,
+  "cost": 0.015212,
+  "output_tokens": 1053,
+  "passed": false,
+  "failures": [
+   "bullish has 5 points (max 4)",
+   "bullish[2].detail has 28 words (max 25)",
+   "bullish[3].detail has 26 words (max 25)"
+  ],
+  "points": 10,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Revenue growth speeding up",
+     "detail": "Revenue grew 11.7% over the past year, above its 3-year average of 7.7% a year, and annual sales rose from $416 billion to $479 billion.",
+     "metric_keys": [
+      "revenue_yoy",
+      "revenue_cagr_3y",
+      "annual"
+     ]
+    },
+    {
+     "title": "Profit growing faster than sales",
+     "detail": "Net income rose from $112 billion to $132 billion in FY2026, and EPS (profit per share) grew 13.6% against revenue growth of 11.7%.",
+     "metric_keys": [
+      "eps_yoy",
+      "revenue_yoy",
+      "annual"
+     ]
+    },
+    {
+     "title": "Margins improving over time",
+     "detail": "Net margin (profit kept from each $100 of sales) rose from 24.0% in FY2024 to 27.6% in FY2026, and gross margin reached 47.9% to 50.1% in FY26 quarters.",
+     "metric_keys": [
+      "annual",
+      "quarterly_income"
+     ]
+    },
+    {
+     "title": "Cash flow backs up profit",
+     "detail": "Cash conversion (cash earned compared with reported profit) is 1.1x, and free cash flow stayed positive at $25.9 billion to $51.6 billion each quarter in FY26.",
+     "metric_keys": [
+      "cash_conversion",
+      "quarterly_cash_flow"
+     ]
+    },
+    {
+     "title": "Debt falling",
+     "detail": "Total debt fell from $88.5 billion in Q1 FY26 to $78.1 billion in Q4 FY26, though cash is lower than total debt.",
+     "metric_keys": [
+      "balance_sheet"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Growth slowing in latest quarter",
+     "detail": "Revenue growth versus the same quarter last year dropped to 11.7% in Q4 FY26 from 16.4% in Q3 and 16.6% in Q2.",
+     "metric_keys": [
+      "quarterly_income"
+     ]
+    },
+    {
+     "title": "Margins dipped in Q4",
+     "detail": "Gross margin fell to 47.9% in Q4 FY26 from 50.1% in Q3, and operating margin slipped to 31.1% from 32.6%.",
+     "metric_keys": [
+      "quarterly_income"
+     ]
+    },
+    {
+     "title": "Cash shrinking, net debt rising",
+     "detail": "Cash fell from $45.6 billion in Q2 FY26 to $36.3 billion in Q4, and net debt (debt minus cash) rose from $14.2 billion to $21.4 billion.",
+     "metric_keys": [
+      "balance_sheet"
+     ]
+    },
+    {
+     "title": "Debt still above cash",
+     "detail": "Total debt of $78.1 billion is more than double cash of $36.3 billion at Q4 FY26, leaving net debt of $21.4 billion.",
+     "metric_keys": [
+      "balance_sheet"
+     ]
+    },
+    {
+     "title": "Q1 cash flow was unusually high",
+     "detail": "Operating cash flow of $53.9 billion in Q1 FY26 was far above the $28.1 billion to $34.4 billion of the other FY26 quarters, so it may not repeat.",
+     "metric_keys": [
+      "quarterly_cash_flow"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "No peer or S&P 500 comparisons are given for growth, margins or debt, so these points are judged against the company's own history only."
+   ]
+  }
+ },
+ {
+  "config": "Sonnet 5.5, thinking off",
+  "ticker": "PLUG",
+  "tab": "summary",
+  "seconds": 7.2,
+  "cost": 0.012038,
+  "output_tokens": 909,
+  "passed": false,
+  "failures": [
+   "bearish has 6 points (max 4)",
+   "bearish[4].detail has 2 sentences (must be one)",
+   "number \"94\" in bullish[2].detail is not in the data"
+  ],
+  "points": 10,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Revenue still growing",
+     "detail": "Revenue grew 13.3% over the past year, and the Growth pillar scores 70 out of 100 (rated Strong), the only pillar rated Strong.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "More cash than debt",
+     "detail": "The company holds net cash of $134.1M, meaning its cash is larger than its debt, which gives some room to fund operations.",
+     "metric_keys": []
+    },
+    {
+     "title": "Sales price low versus own history",
+     "detail": "P/S (price compared with yearly sales) is 1.95, in line with the peer median of 2.02 and lower than 94% of the last 5 years.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Price moved less than the market",
+     "detail": "Beta (how much the stock swings versus the market) is 0.87, below 1, though the price rose 13.8% today.",
+     "metric_keys": [
+      "beta",
+      "change_pct_1d"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Deep losses",
+     "detail": "Net margin is -154%, far below the peer median of 6.04%, and the company lost about $1.2B over the last 12 months.",
+     "metric_keys": [
+      "net_margin"
+     ]
+    },
+    {
+     "title": "Very weak returns on equity",
+     "detail": "ROE (profit compared with shareholders' money) is -111%, against a peer median of 6.16%; the Profitability pillar scores 14 out of 100.",
+     "metric_keys": [
+      "roe"
+     ]
+    },
+    {
+     "title": "High bankruptcy risk signal",
+     "detail": "Altman Z-score (a test of bankruptcy risk) is -5.93, in the distress zone, and operating losses do not cover interest payments.",
+     "metric_keys": []
+    },
+    {
+     "title": "Growth slower than peers",
+     "detail": "Revenue growth of 13.3% is well below the peer median of 43.3%, even though the Growth pillar is rated Strong.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Weak price trend",
+     "detail": "Price is $1.07, 54% below its 200-day average and near the 52-week low of $0.83, versus a high of $4.33. Momentum scores 0.",
+     "metric_keys": [
+      "price",
+      "week52_high",
+      "week52_low"
+     ]
+    },
+    {
+     "title": "Inconsistent earnings results",
+     "detail": "The company beat EPS (profit per share) estimates in only 3 of the last 8 quarters; Earnings quality scores 25 out of 100.",
+     "metric_keys": []
+    }
+   ],
+   "data_gaps": [
+    "P/E, EV/EBITDA and debt to equity are unavailable because of negative earnings or equity, so the Valuation pillar has only 1 of 5 metrics.",
+    "Financial health and Earnings quality use only 3 of 5 and 2 of 4 metrics, so those scores are less complete."
+   ]
+  }
+ },
+ {
+  "config": "today: Opus 5.5, medium",
+  "ticker": "AAPL",
+  "tab": "financials",
+  "seconds": 13.2,
+  "cost": 0.042024,
+  "output_tokens": 1633,
+  "passed": false,
+  "failures": [
+   "bearish[2].detail has 26 words (max 25)"
+  ],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Sales growth picked up",
+     "detail": "Yearly revenue rose to $479 billion in FY2026 from $416 billion in FY2025, faster than the 7.7% yearly average over 3 years.",
+     "metric_keys": [
+      "revenue_cagr_3y",
+      "revenue"
+     ]
+    },
+    {
+     "title": "Profit growing faster than sales",
+     "detail": "Net income reached $132 billion in FY2026, up from $112 billion, and EPS (profit per share) grew 13.6% versus last year.",
+     "metric_keys": [
+      "eps_yoy",
+      "net_income"
+     ]
+    },
+    {
+     "title": "Margins higher than past years",
+     "detail": "Net margin (profit kept from each $100 of sales) was 27.6% in FY2026, up from 24% in FY2024.",
+     "metric_keys": [
+      "net_margin"
+     ]
+    },
+    {
+     "title": "Cash flow backs reported profit",
+     "detail": "Cash conversion (cash from operations compared with profit) is 1.1x, and free cash flow (cash left after spending) stayed positive every quarter.",
+     "metric_keys": [
+      "cash_conversion",
+      "operating_cash_flow",
+      "fcf"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Growth slowed last quarter",
+     "detail": "Revenue grew 11.7% versus the same quarter last year in Q4 FY26, down from 16.4% in Q3 FY26.",
+     "metric_keys": [
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "Margins dipped last quarter",
+     "detail": "Gross margin (profit after product costs) fell to 47.9% from 50.1%, and operating margin slipped to 31.1%, below 31.6% a year earlier.",
+     "metric_keys": [
+      "gross_margin",
+      "operating_margin"
+     ]
+    },
+    {
+     "title": "Cash falling, debt above cash",
+     "detail": "Cash dropped to $36.3 billion from $45.3 billion in Q1 FY26; net debt (debt minus cash) is $21.4 billion, though total debt fell to $78.1 billion.",
+     "metric_keys": [
+      "cash",
+      "total_debt",
+      "net_debt"
+     ]
+    },
+    {
+     "title": "Latest free cash flow softer",
+     "detail": "Free cash flow was $25.9 billion in Q4 FY26, below $26.5 billion a year earlier and $31.9 billion the quarter before.",
+     "metric_keys": [
+      "fcf"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "No peer or S&P 500 comparisons are given, so margins and growth can only be judged against the company's own history.",
+    "Balance sheet data covers only 4 quarters, so the longer trend in cash and debt is unclear.",
+    "The data does not explain the one-time jump in Q1 FY26 operating cash flow to $53.9 billion."
+   ]
+  }
+ },
+ {
+  "config": "Haiku 5.5, thinking off",
+  "ticker": "AAPL",
+  "tab": "summary",
+  "seconds": 1.9,
+  "cost": 0.000228,
+  "output_tokens": 109,
+  "passed": false,
+  "failures": [
+   "bullish[0].detail has 27 words (max 25)",
+   "only 1 point(s) for a tab with a lot of data: go through every metric, comparison and headline, and cover each important one (most tabs need 2 to 4 points per side)",
+   "bearish is empty, but the data shows risks, for example: \"P/E is higher than 96% of the last 5 years, so the price is higher than usual compared with profit.\""
+  ],
+  "points": 1,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Strong profitability",
+     "detail": "Keeps 27.6% of revenue as profit (net margin), far above the peer median of 7.15%, and return on equity is 142% versus a peer median of 73.6%.",
+     "metric_keys": []
+    }
+   ],
+   "bearish": [],
+   "data_gaps": []
+  }
+ },
+ {
+  "config": "Opus 5.5, low",
+  "ticker": "PLUG",
+  "tab": "valuation",
+  "seconds": 7.3,
+  "cost": 0.021504,
+  "output_tokens": 745,
+  "passed": false,
+  "failures": [
+   "number \"94\" in bullish[0].detail is not in the data"
+  ],
+  "points": 7,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Sales priced near low of range",
+     "detail": "P/S (price compared with yearly sales) is 1.95, lower than 94% of the last 5 years and below its 5-year median of 4.28.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "P/S close to peers",
+     "detail": "P/S of 1.95 is roughly in line with the peer median of 2.02, so sales are priced similarly to similar companies.",
+     "metric_keys": [
+      "ps"
+     ]
+    },
+    {
+     "title": "Analyst targets above current price",
+     "detail": "Wall Street analysts' average price target is $2.78 versus a $1.07 share price, though targets range widely from $0.75 to $7.00.",
+     "metric_keys": [
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high",
+      "price"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Large losses and cash burn",
+     "detail": "Earnings yield (profit compared with price) is -88.2% and FCF yield (cash flow compared with value) is -32.4%, showing big losses and cash outflow.",
+     "metric_keys": [
+      "earnings_yield",
+      "fcf_yield"
+     ]
+    },
+    {
+     "title": "Sales growth behind peers",
+     "detail": "Revenue grew 13.3% over the past year, well below the peer median of 43.3%, and only about 0.4% per year over 3 years.",
+     "metric_keys": [
+      "revenue_yoy",
+      "revenue_cagr_3y"
+     ]
+    },
+    {
+     "title": "Profit-based measures not usable",
+     "detail": "P/E, forward P/E, EV/EBITDA and P/FCF cannot be calculated because earnings, EBITDA and free cash flow are negative.",
+     "metric_keys": []
+    },
+    {
+     "title": "Very volatile share price",
+     "detail": "The price moved 13.8% in one day, and the lowest analyst target of $0.75 is below the current $1.07 price.",
+     "metric_keys": [
+      "change_pct_1d",
+      "analyst_target_low",
+      "price"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "DCF fair value estimates (bear, base and bull cases) are not available, so no model-based value can be shown.",
+    "EPS growth of 100% is reported without base figures; with negative earnings this number is hard to interpret.",
+    "No peer or historical comparison is given for P/B of 2.12, and the overall valuation rating shows not enough data."
+   ]
+  }
+ },
+ {
+  "config": "Opus 5.5, low",
+  "ticker": "JPM",
+  "tab": "valuation",
+  "seconds": 6.6,
+  "cost": 0.02302,
+  "output_tokens": 797,
+  "passed": true,
+  "failures": [],
+  "points": 8,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Strong multi-year profit growth",
+     "detail": "EPS (profit per share) grew about 18.3% a year over 3 years and 9.9% last year, which helps explain the higher price.",
+     "metric_keys": [
+      "eps_cagr_3y",
+      "eps_yoy"
+     ]
+    },
+    {
+     "title": "Analyst targets above price",
+     "detail": "Wall Street analysts estimate an average price target of $373.65 (range $312.00 to $425.00), versus today's $316.74; these are estimates, not promises.",
+     "metric_keys": [
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high",
+      "price"
+     ]
+    },
+    {
+     "title": "Price within its normal range",
+     "detail": "P/E (price compared with yearly profit) of 13.2 sits inside its 5-year range of 7.7 to 17.1, and forward P/E is 12.4.",
+     "metric_keys": [
+      "pe",
+      "forward_pe"
+     ]
+    },
+    {
+     "title": "Steady revenue growth",
+     "detail": "Revenue grew about 12.3% a year over 3 years; last year's 8.1% was close to the peer median of 8.2%.",
+     "metric_keys": [
+      "revenue_cagr_3y",
+      "revenue_yoy"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Priced above peers",
+     "detail": "P/E of 13.2 is above the peer median of 11.3, and P/S (price compared with sales) of 4.14 is above peers' 2.91.",
+     "metric_keys": [
+      "pe",
+      "ps"
+     ]
+    },
+    {
+     "title": "Priced above its own history",
+     "detail": "P/E is higher than 66% of the last 5 years (median 11.7), and P/S higher than 69% (median 3.59).",
+     "metric_keys": [
+      "pe",
+      "ps"
+     ]
+    },
+    {
+     "title": "Slower expected growth",
+     "detail": "PEG (P/E compared with expected growth) is 1.9, as analysts expect only 6.9% EPS growth next year, below recent growth.",
+     "metric_keys": [
+      "peg"
+     ]
+    },
+    {
+     "title": "Above a classic fair value formula",
+     "detail": "The Graham number (a classic fair value estimate based on assumptions) is $274.96, below the $316.74 share price; overall valuation score is 30, 'Weak'.",
+     "metric_keys": [
+      "graham_number",
+      "price"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "EV/EBITDA, free cash flow measures and DCF estimate are not available because they are not meaningful for banks.",
+    "No peer or historical comparison is given for P/B (2.26) or forward P/E."
+   ]
+  }
+ },
+ {
+  "config": "Opus 5.5, low",
+  "ticker": "AAPL",
+  "tab": "valuation",
+  "seconds": 6.7,
+  "cost": 0.022496,
+  "output_tokens": 724,
+  "passed": true,
+  "failures": [],
+  "points": 7,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Steady profit growth",
+     "detail": "EPS (profit per share) grew 13.6% over the past year and 13.6% a year on average over 3 years.",
+     "metric_keys": [
+      "eps_yoy",
+      "eps_cagr_3y"
+     ]
+    },
+    {
+     "title": "Forward P/E lower than current",
+     "detail": "Forward P/E (price compared with analysts' next-year profit estimate) is 33.5, below today's P/E of 39.6, as analysts expect profit growth.",
+     "metric_keys": [
+      "forward_pe",
+      "pe"
+     ]
+    },
+    {
+     "title": "Price near analyst average target",
+     "detail": "Wall Street analysts' mean price target is $345.63, close to the $355.58 price, with a range of $250.00 to $425.00.",
+     "metric_keys": [
+      "analyst_target_mean",
+      "analyst_target_low",
+      "analyst_target_high",
+      "price"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Priced near its 5-year high",
+     "detail": "P/E (price compared with yearly profit) is 39.6, higher than 96% of the last 5 years and its 5-year median of 31.6.",
+     "metric_keys": [
+      "pe"
+     ]
+    },
+    {
+     "title": "Priced well above peers",
+     "detail": "P/E is about 1.9 times the peer median of 20.8, and P/S (price compared with sales) is 10.8 versus a peer median of 2.58.",
+     "metric_keys": [
+      "pe",
+      "ps"
+     ]
+    },
+    {
+     "title": "Sales growth slower than peers",
+     "detail": "Revenue grew 11.7% last year versus a peer median of 46.6%, and PEG (P/E compared with growth) is a high 3.2.",
+     "metric_keys": [
+      "revenue_yoy",
+      "peg"
+     ]
+    },
+    {
+     "title": "Fair value estimates below price",
+     "detail": "DCF models (estimates based on assumptions) give $155.65 to $232.86 per share, all below the current $355.58 price.",
+     "metric_keys": [
+      "dcf_bear",
+      "dcf_base",
+      "dcf_bull",
+      "price"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "No 5-year history or peer comparison is given for forward P/E, P/B, P/FCF or FCF yield.",
+    "DCF values depend on assumptions such as 12.4% yearly growth and a 10% discount rate, so they are rough estimates."
+   ]
+  }
+ },
+ {
+  "config": "today: Opus 5.5, medium",
+  "ticker": "JPM",
+  "tab": "financials",
+  "seconds": 15.6,
+  "cost": 0.042424,
+  "output_tokens": 1711,
+  "passed": true,
+  "failures": [],
+  "points": 7,
+  "summary": {
+   "bullish": [
+    {
+     "title": "Revenue growing steadily",
+     "detail": "Revenue rose 8.1% from a year earlier and grew about 12.3% per year over 3 years, from $129B in FY2022 to $182B in FY2025.",
+     "metric_keys": [
+      "revenue_yoy",
+      "revenue_cagr_3y",
+      "annual.revenue",
+      "rule_based_pillars.growth"
+     ]
+    },
+    {
+     "title": "Profit per share growing faster",
+     "detail": "EPS (profit per share) grew 9.9% over the past year, a bit faster than revenue growth of 8.1%.",
+     "metric_keys": [
+      "eps_yoy",
+      "revenue_yoy"
+     ]
+    },
+    {
+     "title": "High and fairly stable margins",
+     "detail": "Net margin (profit kept from each $100 of revenue) stayed around 30-33% in most quarters, with 30.5% in Q3 FY26.",
+     "metric_keys": [
+      "quarterly_income.net_margin",
+      "annual.net_margin"
+     ]
+    },
+    {
+     "title": "Much more cash than debt",
+     "detail": "In Q3 FY26 cash was $326B against total debt of $71.3B, leaving about $255B more cash than debt.",
+     "metric_keys": [
+      "balance_sheet.cash",
+      "balance_sheet.total_debt",
+      "balance_sheet.net_debt"
+     ]
+    }
+   ],
+   "bearish": [
+    {
+     "title": "Strong Q2 jump did not repeat",
+     "detail": "Q2 FY26 revenue jumped 27.7% to $57.3B with a 36.9% margin, but Q3 FY26 fell back to $50.2B and 30.5%.",
+     "metric_keys": [
+      "quarterly_income.revenue",
+      "quarterly_income.revenue_yoy",
+      "quarterly_income.net_margin"
+     ]
+    },
+    {
+     "title": "FY2025 profit slipped slightly",
+     "detail": "Net income dipped from $58.5B in FY2024 to $57B in FY2025, and net margin fell from 32.9% to 31.3%, despite higher revenue.",
+     "metric_keys": [
+      "annual.net_income",
+      "annual.net_margin",
+      "annual.revenue"
+     ]
+    },
+    {
+     "title": "Debt edging up, cash lower",
+     "detail": "Total debt rose from $64.8B in Q4 FY25 to $71.3B in Q3 FY26, while cash fell from $343B to $326B.",
+     "metric_keys": [
+      "balance_sheet.total_debt",
+      "balance_sheet.cash"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Free cash flow is not reported, and operating cash flow swings widely for banks (from -$252B to $148B), so it cannot confirm reported profit.",
+    "Gross and operating margins do not apply to banks, so net margin is the only margin shown.",
+    "The data does not explain the unusual Q2 swings (-10.5% in Q2 FY25, +27.7% in Q2 FY26), so one-off items cannot be ruled out."
+   ]
+  }
+ }
+]

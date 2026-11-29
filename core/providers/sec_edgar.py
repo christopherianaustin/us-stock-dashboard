@@ -23,6 +23,7 @@ log = get_logger("sec")
 
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
+SUBMISSIONS_FILE_URL = "https://data.sec.gov/submissions/{name}"   # older filings, listed under filings.files
 COMPANYFACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
 ARCHIVE_URL = "https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodash}/{doc}"
 INDEX_URL = "https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_nodash}/"
@@ -89,7 +90,7 @@ class SecEdgarClient(FundamentalsProvider):
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": self.user_agent, "Accept-Encoding": "gzip, deflate"})
 
-    def _get_json(self, url: str, what: str, retries: int = 3) -> dict | list:
+    def _get(self, url: str, what: str, retries: int = 3) -> requests.Response:
         if not self.user_agent:
             raise ProviderError("SEC_USER_AGENT is not set in .env (SEC requires a contact email).")
         last: Exception | None = None
@@ -103,7 +104,7 @@ class SecEdgarClient(FundamentalsProvider):
                     if r.status_code in (403, 429):
                         raise requests.HTTPError(f"SEC returned {r.status_code} (check SEC_USER_AGENT / rate limit)")
                     r.raise_for_status()
-                    return r.json()
+                    return r
             except ProviderError:
                 raise
             except Exception as exc:  # noqa: BLE001
@@ -111,6 +112,9 @@ class SecEdgarClient(FundamentalsProvider):
                 if attempt < retries - 1:
                     time.sleep(1.0 * (2 ** attempt))
         raise ProviderError(f"SEC request failed ({what}): {last}")
+
+    def _get_json(self, url: str, what: str, retries: int = 3) -> dict | list:
+        return self._get(url, what, retries).json()
 
     # ---------- ticker -> CIK ----------
     @cached("sec_tickers", "sec_tickers", tag_arg=None, method=True)
@@ -133,6 +137,38 @@ class SecEdgarClient(FundamentalsProvider):
     @cached("sec_submissions", "sec_submissions", method=True)
     def get_submissions(self, cik: str) -> dict[str, Any]:
         return self._get_json(SUBMISSIONS_URL.format(cik=pad_cik(cik)), f"submissions {cik}")
+
+    @cached("sec_submissions_file", "sec_submissions_file", tag_arg=None, method=True)
+    def get_submissions_file(self, name: str) -> dict[str, Any]:
+        """An older page of a company's filing list (submissions JSON lists these under filings.files)."""
+        return self._get_json(SUBMISSIONS_FILE_URL.format(name=name), f"submissions file {name}")
+
+    @cached("sec_filing_doc", "sec_filing_doc", tag_arg=None, method=True)
+    def get_filing_document(self, cik: str, accession: str, document: str) -> str:
+        """One document of one filing, as text (e.g. a Form 4 XML). Cached forever: filings never change.
+        `document` is the raw file name; the XSL-rendered path from submissions ("xslF345X06/form4.xml")
+        is turned into the raw XML ("form4.xml")."""
+        doc = document.split("/", 1)[1] if document.lower().startswith("xsl") and "/" in document else document
+        url = ARCHIVE_URL.format(cik_int=int(cik), acc_nodash=accession.replace("-", ""), doc=doc)
+        return self._get(url, f"filing {accession} {doc}").text
+
+    def filings_since(self, submissions: dict[str, Any], forms: set[str], since: date) -> list[Filing]:
+        """Every filing of the given forms filed on or after `since`, from the recent list plus any older pages
+        that are needed (busy companies can have more than the ~1000 filings in the recent list)."""
+        out = [f for f in self.recent_filings(submissions, forms, limit=None) if f.filing_date and f.filing_date >= since]
+        cik = submissions.get("cik")
+        for page in submissions.get("filings", {}).get("files", []) or []:
+            if _parse_date(page.get("filingTo")) and _parse_date(page["filingTo"]) < since:
+                continue
+            older = self.get_submissions_file(page["name"])
+            out += [f for f in self.recent_filings({"cik": cik, "filings": {"recent": older}}, forms, limit=None)
+                    if f.filing_date and f.filing_date >= since]
+        seen, uniq = set(), []
+        for f in out:
+            if f.accession_number not in seen:
+                seen.add(f.accession_number)
+                uniq.append(f)
+        return sorted(uniq, key=lambda f: f.filing_date, reverse=True)
 
     @cached("sec_companyfacts", "sec_companyfacts", method=True)
     def get_company_facts_by_cik(self, cik: str) -> dict[str, Any]:

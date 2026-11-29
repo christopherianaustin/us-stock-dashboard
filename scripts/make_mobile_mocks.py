@@ -21,7 +21,9 @@ from api import main as api  # noqa: E402
 
 OUT = ROOT / "mobile-ui" / "public" / "mock"
 I18N = ROOT / "mobile-ui" / "src" / "i18n"
-TICKERS = sys.argv[1:] or ["AAPL", "KO", "TSLA", "JPM"]
+# Optional: --only=holders,sentiment  saves just those sections (the other saved files stay as they are)
+ONLY = {x for a in sys.argv[1:] if a.startswith("--only=") for x in a[7:].split(",") if x}
+TICKERS = [a for a in sys.argv[1:] if not a.startswith("--")] or ["AAPL", "KO", "TSLA", "JPM"]
 
 # Columns the Technicals tab uses (the full API answer has more; trimmed to keep the files small).
 BAR_COLS = {"date", "Open", "High", "Low", "Close", "Volume", "sma20", "sma50", "sma200", "rsi14",
@@ -38,6 +40,8 @@ def calls(t: str) -> dict:
         "earnings": lambda: api.earnings(t, False),
         "dividends": lambda: api.dividends(t, False),
         "ownership": lambda: api.ownership(t, False),
+        "sentiment": lambda: api.sentiment(t, False),
+        "holders": lambda: api.holders(t, False, 300),
         "news": lambda: api.news(t, False, 30),
         "profile": lambda: api.profile(t, False),
     }
@@ -54,6 +58,10 @@ def trim(name: str, data: dict) -> dict:
     if name == "ownership":
         it = data["data"]["insider_transactions"]
         it["items"] = it["items"][:30]
+    if name == "holders":
+        d = data["data"]
+        d["insider_transactions"]["items"] = d["insider_transactions"]["items"][:120]
+        d["cross_check_yfinance"]["items"] = []
     if name == "news":
         data["data"]["sec_filings"]["items"] = data["data"]["sec_filings"]["items"][:30]
     return data
@@ -64,6 +72,8 @@ def main() -> None:
         folder = OUT / t
         folder.mkdir(parents=True, exist_ok=True)
         for name, fn in calls(t).items():
+            if ONLY and name not in ONLY:
+                continue
             try:
                 data = trim(name, fn().model_dump())
             except HTTPException as exc:

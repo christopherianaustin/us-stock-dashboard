@@ -480,7 +480,7 @@ ex_dividend:
 holders:
   label: "Who owns the shares"
   what: "How the shares are split between company insiders, institutions (funds, pensions) and everyone else."
-  how: "Latest filings collected by Yahoo Finance."
+  how: "Institutions from SEC Form 13F; insiders from Yahoo Finance; other = 100% minus the rest."
   good_bad: "High institutional ownership means professional investors are involved; meaningful insider ownership aligns management with shareholders."
 insiders:
   label: "Insider transactions"
@@ -507,3 +507,39 @@ sec_filings:
   what: "The company's official reports to the US regulator."
   how: "10-K = annual report, 10-Q = quarterly report, 8-K = important event (e.g. earnings), Form 4 = insider trade."
   good_bad: "The most reliable source: what the company must legally disclose."
+
+institutional_ownership:
+  label: "Held by institutions"
+  what: "The share of all the company's shares that big investment firms (funds, banks, pension funds) report holding."
+  how: "All shares held by SEC Form 13F filers at the latest quarter end / shares outstanding. Capped at 100% (shares lent out can be counted twice)."
+  good_bad: "Not good or bad by itself. Large companies are usually 60-80% held by institutions."
+insider_ownership:
+  label: "Held by insiders"
+  what: "The share of the company's shares owned by its directors, officers and 10% owners."
+  how: "Yahoo Finance's insider ownership figure (demo source)."
+  good_bad: "Meaningful insider ownership means management's money moves with the stock. Founders often own a lot."
+holders_13f:
+  label: "13F holders"
+  what: "Investment firms managing over $100 million must report their US stock holdings every quarter on SEC Form 13F."
+  how: "From the SEC 13F data sets: all funds holding this stock at the latest quarter end, with the change in shares vs the quarter before. New = opened a position, Sold out = closed it."
+  good_bad: "Facts, not advice. 13F is filed up to 45 days after the quarter ends, so it can be out of date, and it shows long positions only."
+inst_flow:
+  label: "Institutional flow"
+  what: "Net shares bought or sold by all 13F funds together, per quarter."
+  how: "Sum of each fund's change in shares (split-adjusted). Only funds that filed in both quarters are counted."
+  good_bad: "Shows the direction of big investors' positions, with a delay of up to 45 days. Many funds simply follow indexes."
+insider_net:
+  label: "Insider open-market trades"
+  what: "Shares insiders bought or sold on the stock market with their own money (SEC Form 4 codes P and S)."
+  how: "Buys minus sales in US dollars. Grants, option exercises, tax withholding and gifts are left out. 10b5-1 = a sale planned in advance under a trading plan."
+  good_bad: "Insiders sell for many reasons (taxes, diversification, pre-planned 10b5-1 plans). Open-market buys are less common."
+cluster_buying:
+  label: "Cluster buying"
+  what: "Three or more different insiders buying shares on the open market within 30 days."
+  how: "From SEC Form 4 filings (code P), last 24 months."
+  good_bad: "A fact worth noticing, not a signal to copy."
+big_owners:
+  label: "Owners of 5% or more"
+  what: "Anyone owning more than 5% of a share class must file Schedule 13G (passive investor) or 13D (may try to influence the company)."
+  how: "The newest structured SEC 13D / 13G filing of each owner (filed since 2025)."
+  good_bad: "13D filers may push for changes at the company. 13G filers are usually index or long-term funds."

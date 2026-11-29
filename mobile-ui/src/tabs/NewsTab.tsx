@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ep, useData } from '../lib/data'
+import { ep, usePrefetchAI, useData } from '../lib/data'
 import { ago, dateShort } from '../lib/format'
 import { useL, useT } from '../lib/i18n'
 import bloomberg from '../assets/figma/news-bloomberg.svg'
@@ -46,6 +46,7 @@ function formText(f: Filing, L: (en: string, id: string) => string) {
 }
 
 export function NewsTab() {
+  usePrefetchAI(['news_filings'])   // AI Insight starts with the data, not after it
   const t = useT()
   const L = useL()
   const q = useData<any>(ep.news)

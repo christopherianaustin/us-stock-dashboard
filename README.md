@@ -102,7 +102,7 @@ How responses work:
 ## 4b. Run the mobile prototype (Phase 9, internal only)
 
 A phone-sized mock-up of the Nanovest US stock page with the analysis added as pill tabs
-(Analysis · Fundamentals · News · Financials · Technicals · About). **Internal prototype: run it on your own computer only, never deploy it to a public URL.**
+(Analysis · Fundamentals · News · Financials · Technicals · Holders · About). **Internal prototype: run it on your own computer only, never deploy it to a public URL.**
 
 One time, install Node.js (version 20 or newer) and the prototype's packages:
 
@@ -128,7 +128,9 @@ Open http://127.0.0.1:5173. On a computer the page shows inside a 390 × 844 pho
 - **Language:** add `?lang=id` for Bahasa Indonesia (or switch it in the settings menu). The screen text, dates and the
   analysis summary are translated. Some explanations that come straight from the API in other tabs (for example the
   Piotroski checks and technical signals) are still in English.
-- **Open a tab directly:** `?tab=fundamentals` (also `news`, `financials`, `technicals`, `about`).
+- **Open a tab directly:** `?tab=fundamentals` (also `news`, `financials`, `technicals`, `holders`, `about`).
+- **Holders:** needs the 13F data once (`.venv\Scripts\python scripts/update_13f.py`, see 4d). "See all" opens the full
+  holders list and every insider trade (filter: market trades only / all), each with a link to the SEC filing.
 - **Without the API:** AAPL, KO, TSLA and JPM also work from saved data (`mobile-ui/public/mock/`), so the prototype still runs if the API
   or the data sources are down during a meeting. Refresh the saved data with `.venv\Scripts\python scripts/make_mobile_mocks.py`.
 - **Buy / Sell are not real.** They only show "Prototype only".
@@ -164,7 +166,9 @@ Other tabs load quietly in the background once the first screen is ready. Check 
 With `npx vite preview` and the API running, in the `mobile-ui` folder:
 
 - `node scripts/shoot-final.mjs AAPL` saves the presentation set in `design/final/`: every tab in English and Indonesian, plus
-  the loading, error, empty, offline, production-safe and tap states.
+  the loading, error, empty, offline, production-safe and tap states, and the two Holders "See all" pages. AI Insight cards
+  are filled from the saved step-10b samples, so taking screenshots costs nothing (Holders has no saved sample, so its
+  card is not in the screenshots).
 - `node scripts/check-tabs.mjs ../design/phase9c AAPL` screenshots every tab and reports any section that failed to load.
 
 ## 4c. AI Insight cards (Phase 10)
@@ -195,6 +199,44 @@ investment advice" footer.
   so it costs nothing.
 - **Cost:** about $0.06 per card, $1.25 per stock for all tabs in both languages. See
   [docs/AI_SUMMARIES.md](docs/AI_SUMMARIES.md).
+
+## 4d. Holders tab (Phase 11)
+
+Who owns the stock and who has been buying or selling, from official SEC filings:
+
+- **Institutions:** SEC Form 13F. Funds managing over $100 million report their US stock holdings every quarter, up
+  to 45 days after the quarter ends (long positions only).
+- **Insiders:** SEC Form 4, filed within 2 business days of a trade. Only open-market buys (code P) and sales (code S)
+  count as buying or selling; grants, option exercises, tax withholding and gifts are listed as "Other".
+- **5% owners:** Schedule 13D (may try to influence the company) and 13G (passive), from the structured filings since 2025.
+
+**Why not a "broker summary"?** The Indonesian stock exchange publishes buying and selling by broker. US markets do
+not. 13F, Form 4 and 13D/13G are the closest free, official US equivalents. The tab's ⓘ says this in plain words.
+
+**One-time setup (and every 3 months):** download the 13F data into `data/13f/13f.duckdb` (about 640 MB, git-ignored):
+
+```
+.venv\Scripts\python scripts/update_13f.py
+```
+
+It takes about 5 minutes and keeps the newest 9 SEC windows (9 quarters). Without it the tab still shows insiders
+and 5% owners, and Yahoo's top holders as a demo fallback. Form 4 files are cached forever, so the first open of a
+stock can take up to a minute; later opens take about 2 seconds.
+
+How the numbers are made (`core/institutions.py`, tests in `tests/test_institutions.py`):
+- All lines of one fund are added up; option (Put/Call) rows are left out of share totals.
+- Value = shares x quarter-end price. Share counts are adjusted for stock splits.
+- An amendment marked "restatement" replaces the fund's filing; "new holdings" adds to it.
+- Change vs last quarter: New, Added, Reduced, Sold out, No change. Three more labels keep buying and selling totals
+  honest: **New filer** (the fund's first 13F, e.g. after a reorganisation), **Not filed yet** (no filing this
+  quarter) and **Partial filing** (a fund like Norges Bank first files part of its list and the rest later). These
+  are left out of the flow and biggest buyers/sellers.
+- Funds that changed their SEC number are joined in `config/13f_filer_aliases.yaml` (e.g. BlackRock in 2024).
+- Ticker to CUSIP: checked with OpenFIGI (demo-only until its terms are checked); fix by hand in
+  `config/cusip_overrides.yaml`.
+
+API: `GET /stocks/{ticker}/holders`. The old `GET /stocks/{ticker}/ownership` still works; the renamed tab's data
+(analysts and short interest only) is at `GET /stocks/{ticker}/sentiment`.
 
 ## 5. Run the tests
 
@@ -329,14 +371,17 @@ Rules (in `core/earnings.py`, tests in `tests/test_earnings.py`):
 - **Quarter labels:** each report is matched to the fiscal quarter that ended just before it. If the 10-Q isn't filed yet, the quarter is marked "(est.)".
 - **Expected EPS** is shown with 3 decimals. Providers round the estimate to cents but calculate the surprise from the exact value, so $0.40 vs $0.40 can correctly be a −1.1% "miss".
 
-### Dividends, ownership, sentiment, news
+### Dividends, holders, sentiment, news
 
 | What | Source (priority) | License |
 |---|---|---|
 | Dividend history, ex-dividend dates, yield | yfinance (split-adjusted) | Demo data |
 | Payout ratio, FCF payout | Calculated from SEC dividends paid, net income and free cash flow | Calculated |
 | Dividends declared per share (cross-check) | SEC EDGAR | Licensed-safe |
-| Holders, top institutions, insider transactions, short interest, rating changes | yfinance | Demo data |
+| Institutional holders and quarter changes (Holders tab) | SEC Form 13F data sets | Licensed-safe |
+| Insider transactions and summary (Holders tab) | SEC Form 4 | Licensed-safe |
+| Owners of 5% or more | SEC Schedule 13D / 13G | Licensed-safe |
+| Insiders' % of shares, short interest, rating changes | yfinance | Demo data |
 | Wall Street analysts' ratings by month | Finnhub, then yfinance | Demo data |
 | News | Finnhub company news, then yfinance | Demo data |
 | SEC filings feed (8-K, 10-Q, 10-K, Form 4, ...) | SEC EDGAR | Licensed-safe |
@@ -403,7 +448,7 @@ Every price-based number (ratios, technicals, risk, valuation history, Altman Z)
 ## Known limitations
 
 **Data**
-- 42 of the 73 fields come from demo-only sources (yfinance, Finnhub free tier). They must be replaced before a commercial launch; see `DATA_SOURCES.md`.
+- 43 of the 78 fields come from demo-only sources (yfinance, Finnhub free tier). They must be replaced before a commercial launch; see `DATA_SOURCES.md`.
 - yfinance is unofficial and can fail or rate-limit. The app then shows "N/A" with a reason instead of crashing.
 - Past revenue estimates need a paid provider; the free sources only cover the latest quarter.
 - Banks and insurers:
@@ -413,6 +458,13 @@ Every price-based number (ratios, technicals, risk, valuation history, Altman Z)
 - MSFT and TSLA report only plain depreciation (no amortization), so their EBITDA is slightly understated.
 - Very long dividend streaks can be undercounted (e.g. PG, JNJ), because Yahoo's records from the 1960s–80s are incomplete.
 - Stock split dates come from yfinance.
+- **Holders tab:**
+  - 13F data comes from the SEC's quarterly data sets, which appear a few weeks after each 3-month window ends. So the
+    newest quarter can lag Yahoo by one quarter (in late November 2026 we show 30 June; Yahoo shows 30 September).
+  - 5% owners are read only from the structured 13D/13G filings since 2025. Owners whose last filing is the older text
+    format (e.g. BlackRock for AAPL, last filed in 2024) are missing; the tab says how many were skipped.
+  - For share-class tickers (BRK-B), and when the SEC's share count is out of date, "% of company" uses Yahoo's share count for that class (so it is tagged demo data).
+  - Insiders' % of shares comes from Yahoo (demo). It is hidden in production-safe mode.
 
 **Differences with Yahoo's numbers**
 - **Timing:** right after an earnings report, Yahoo may include the new quarter before the official SEC filing exists (e.g. NVDA in November 2026).

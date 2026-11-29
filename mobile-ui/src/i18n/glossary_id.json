@@ -548,7 +548,7 @@
  "holders": {
   "label": "Siapa pemilik saham",
   "what": "Pembagian saham antara orang dalam perusahaan, institusi (dana, pensiun), dan pihak lain.",
-  "how": "Laporan terbaru yang dikumpulkan Yahoo Finance.",
+  "how": "Institusi dari Form 13F SEC; orang dalam dari Yahoo Finance; lainnya = 100% dikurangi sisanya.",
   "good_bad": "Kepemilikan institusi tinggi berarti investor profesional terlibat; kepemilikan orang dalam yang berarti menyelaraskan manajemen dengan pemegang saham."
  },
  "insiders": {
@@ -580,5 +580,47 @@
   "what": "Laporan resmi perusahaan kepada regulator AS.",
   "how": "10-K = laporan tahunan, 10-Q = laporan kuartalan, 8-K = peristiwa penting (mis. laporan laba), Form 4 = transaksi orang dalam.",
   "good_bad": "Sumber paling andal: apa yang wajib diungkapkan perusahaan secara hukum."
+ },
+ "institutional_ownership": {
+  "label": "Dimiliki institusi",
+  "what": "Porsi seluruh saham perusahaan yang dilaporkan dimiliki perusahaan investasi besar (dana, bank, dana pensiun).",
+  "how": "Total saham milik pelapor Form 13F SEC pada akhir kuartal terakhir / jumlah saham beredar. Maksimal 100% (saham yang dipinjamkan bisa terhitung dua kali).",
+  "good_bad": "Tidak baik atau buruk dengan sendirinya. Perusahaan besar biasanya 60-80% dimiliki institusi."
+ },
+ "insider_ownership": {
+  "label": "Dimiliki orang dalam",
+  "what": "Porsi saham yang dimiliki direktur, pejabat, dan pemilik 10% perusahaan.",
+  "how": "Angka kepemilikan orang dalam dari Yahoo Finance (sumber demo).",
+  "good_bad": "Kepemilikan orang dalam yang berarti membuat uang manajemen bergerak bersama saham. Pendiri sering memiliki banyak."
+ },
+ "holders_13f": {
+  "label": "Pemegang 13F",
+  "what": "Perusahaan investasi yang mengelola lebih dari $100 juta wajib melaporkan saham AS yang dimiliki setiap kuartal di Form 13F SEC.",
+  "how": "Dari data set 13F SEC: semua dana yang memegang saham ini pada akhir kuartal terakhir, beserta perubahan jumlah saham dibanding kuartal sebelumnya. Baru = membuka posisi, Terjual habis = menutup posisi.",
+  "good_bad": "Fakta, bukan saran. 13F dilaporkan paling lambat 45 hari setelah kuartal berakhir, jadi bisa sudah lama, dan hanya menunjukkan posisi beli (long)."
+ },
+ "inst_flow": {
+  "label": "Arus institusi",
+  "what": "Jumlah bersih saham yang dibeli atau dijual semua dana 13F, per kuartal.",
+  "how": "Jumlah perubahan saham tiap dana (disesuaikan stock split). Hanya dana yang melapor di kedua kuartal yang dihitung.",
+  "good_bad": "Menunjukkan arah posisi investor besar, dengan jeda sampai 45 hari. Banyak dana hanya mengikuti indeks."
+ },
+ "insider_net": {
+  "label": "Transaksi orang dalam di pasar",
+  "what": "Saham yang dibeli atau dijual orang dalam di pasar saham dengan uang sendiri (kode P dan S di Form 4 SEC).",
+  "how": "Pembelian dikurangi penjualan dalam dolar AS. Hibah, pelaksanaan opsi, pemotongan pajak, dan hadiah tidak dihitung. 10b5-1 = penjualan yang sudah direncanakan sebelumnya.",
+  "good_bad": "Orang dalam menjual karena banyak alasan (pajak, diversifikasi, rencana 10b5-1). Pembelian di pasar lebih jarang terjadi."
+ },
+ "cluster_buying": {
+  "label": "Pembelian berkelompok",
+  "what": "Tiga atau lebih orang dalam yang berbeda membeli saham di pasar dalam 30 hari.",
+  "how": "Dari Form 4 SEC (kode P), 24 bulan terakhir.",
+  "good_bad": "Fakta yang patut diperhatikan, bukan sinyal untuk ditiru."
+ },
+ "big_owners": {
+  "label": "Pemilik 5% atau lebih",
+  "what": "Siapa pun yang memiliki lebih dari 5% satu kelas saham wajib melapor Schedule 13G (investor pasif) atau 13D (mungkin ingin memengaruhi perusahaan).",
+  "how": "Laporan 13D / 13G terstruktur terbaru dari tiap pemilik (dilaporkan sejak 2025).",
+  "good_bad": "Pelapor 13D mungkin mendorong perubahan di perusahaan. Pelapor 13G biasanya dana indeks atau jangka panjang."
  }
 }

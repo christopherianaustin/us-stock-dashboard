@@ -1,5 +1,5 @@
 import { Bar, BarChart, Line, LineChart, ReferenceArea, ReferenceLine, XAxis, YAxis } from 'recharts'
-import { ep, useData, useSettings, type V } from '../lib/data'
+import { ep, usePrefetchAI, useData, useSettings, type V } from '../lib/data'
 import { dateShort, num, pct, pctSigned, rp, rpS } from '../lib/format'
 import { useL, useT } from '../lib/i18n'
 import * as P from '../lib/plain'
@@ -9,6 +9,7 @@ import { DataCard, Empty, NA, Row, ToneChip, Val } from '../components/ui'
 const x2 = (v: number) => `${num(v, 2)}x`
 
 export function FundamentalsTab({ rate, priceUsd }: { rate: number; priceUsd: number | null }) {
+  usePrefetchAI(['valuation'])   // AI Insight starts with the data, not after it
   const t = useT()
   const L = useL()
   const { lang } = useSettings()

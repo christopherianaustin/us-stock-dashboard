@@ -22,14 +22,14 @@ dividends:
   name: Dividends
   focus: The dividend yield vs its own history, whether profits and free cash flow cover the dividend, and the dividend growth streak. If there is no dividend, say so simply and mention buybacks only if they are in the data. Sort the findings into bullish and bearish points.
 ownership_sentiment:
-  name: Ownership and Sentiment
-  focus: What Wall Street analysts rate the stock (always attributed to them), recent rating changes, insider buying or selling, how much big institutions own, and short interest. Sort the findings into bullish and bearish points.
+  name: Analysts and Sentiment
+  focus: What Wall Street analysts rate the stock (always attributed to them), recent rating changes, price targets compared with the current price, and short interest. Sort the findings into bullish and bearish points.
 news_filings:
   name: News and Filings
   focus: The main themes in recent headlines and filings, using only the headline wording. Do not guess what the articles say. Sort the findings into bullish and bearish points.
 company_profile:
   name: Company Profile
   focus: What the company does and how it makes money, in plain words, using only the data. Sort the findings into bullish and bearish points.
-holders:   # Phase 11 (SPEC 17.6); not in TABS until the Holders tab exists
+holders:   # Phase 11 (SPEC 17.6)
   name: Holders
   focus: "Who owns the stock and how that is changing: institutional buying or selling over recent quarters (number of holders, net shares, biggest moves), insider open-market buying or selling (not grants or option exercises), how much selling was pre-planned under 10b5-1 plans, cluster buying, and how concentrated ownership is. Mention that 13F data can be up to 45 days old when it matters. Insider selling has many possible reasons; do not suggest a reason the data does not show. Sort the findings into bullish and bearish points."

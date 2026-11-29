@@ -1,0 +1,4 @@
+# 13F filers that changed their SEC CIK (same firm, new filer number). Old CIK -> new CIK, so the firm counts as
+# one holder across quarters instead of "Sold out" under the old number and "New" under the new one.
+# Find them with scripts/institutions_example.py: a huge "Sold out" and "New" pair with the same name.
+"0001364742": "0002012383"   # BlackRock Inc. -> BlackRock, Inc. (new CIK from the 30 Sep 2024 quarter)

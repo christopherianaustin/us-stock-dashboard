@@ -18,6 +18,7 @@ from app.components.dividends_tab import render_dividends_tab  # noqa: E402
 from app.components.earnings_tab import render_earnings_tab  # noqa: E402
 from app.components.financials_tab import render_financials_tab  # noqa: E402
 from app.components.header import render_header  # noqa: E402
+from app.components.holders_tab import render_holders_tab  # noqa: E402
 from app.components.health_tab import render_health_tab  # noqa: E402
 from app.components.news_tab import render_news_tab  # noqa: E402
 from app.components.ownership_tab import render_ownership_tab  # noqa: E402
@@ -33,10 +34,10 @@ from core.logging_setup import get_logger  # noqa: E402
 
 log = get_logger("app")
 
-TAB_KEYS = ["summary", "price", "earnings", "financials", "valuation", "health", "dividends", "ownership", "news",
+TAB_KEYS = ["summary", "price", "earnings", "financials", "valuation", "health", "dividends", "ownership", "holders", "news",
             "profile", "coverage"]
 PART_NAMES = {"financials": "Financial statements", "ratios": "Ratios", "prices": "Prices and technicals",
-              "earnings": "Earnings", "dividends": "Dividends", "ownership": "Ownership", "news": "News and filings"}
+              "earnings": "Earnings", "dividends": "Dividends", "ownership": "Analysts and sentiment", "news": "News and filings"}
 
 st.set_page_config(page_title="US Stock Dashboard", page_icon="📈", layout="wide", initial_sidebar_state="collapsed")
 ui.inject_css()
@@ -93,6 +94,7 @@ def main() -> None:
         "health": lambda: render_health_tab(b.analysis, b.fin),
         "dividends": lambda: render_dividends_tab(b.dividends, b.fin),
         "ownership": lambda: render_ownership_tab(b.ownership),
+        "holders": lambda: render_holders_tab(resolved.symbol),
         "news": lambda: render_news_tab(b.news),
         "profile": lambda: render_profile_tab(b.header, on_pick_ticker=set_ticker),
         "coverage": lambda: render_coverage_tab(b),

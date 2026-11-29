@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import threading
+from dataclasses import replace
 from datetime import date, datetime, timezone
 from typing import Optional
 
@@ -20,6 +21,9 @@ LOG_FILE = LOG_DIR / "ai_summaries.jsonl"
 FEEDBACK_FILE = LOG_DIR / "ai_feedback.jsonl"
 _log_lock = threading.Lock()
 _key_locks: dict[str, threading.Lock] = {}   # one generation per cache key at a time (two cards, two tabs...)
+# A retry after a failed check thinks a bit more than the first try: the fast first try is usually fine, and the
+# few that aren't (often too thin) get one careful second try instead of failing again.
+RETRY_EFFORT = {"low": "medium"}
 # running totals for the debug panel (this process only)
 TOTALS = {"calls": 0, "tokens": 0, "cost_usd": 0.0}
 
@@ -77,7 +81,9 @@ def get_summary(ticker: str, tab: str, lang: str, currency: str, ti: TabInput, *
 
 def _generate(key: str, base: dict, ticker: str, tab: str, lang: str, currency: str, ti: TabInput, cfg: Settings,
               client: Optional[AIClient], today: Optional[date], version: str) -> dict:
-    client = client or AIClient(cfg)
+    first = client or AIClient(cfg)
+    retry_cfg = replace(cfg, ai_effort=RETRY_EFFORT.get(cfg.ai_effort, cfg.ai_effort))
+    retry = client or (first if retry_cfg.ai_effort == cfg.ai_effort else AIClient(retry_cfg))
     ihash = cache.input_hash(ti.payload)
     total = Usage()
     model_used, note, last_error = cfg.ai_model, None, None
@@ -85,9 +91,10 @@ def _generate(key: str, base: dict, ticker: str, tab: str, lang: str, currency: 
         msg = user_message(tab, lang, currency, ti.payload, today=today, retry_note=note)
         entry = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "ticker": ticker.upper(),
                  "tab": tab, "lang": lang, "attempt": attempt, "input_hash": ihash, "prompt_version": version,
-                 "model_requested": cfg.ai_model, "effort": cfg.ai_effort}
+                 "model_requested": cfg.ai_model,
+                 "effort": cfg.ai_effort if attempt == 1 else retry_cfg.ai_effort}
         try:
-            r = client.summarize(msg)
+            r = (first if attempt == 1 else retry).summarize(msg)
         except AIRefused as e:
             _log({**entry, "result": "refused", "error": str(e)})
             last_error = str(e)
