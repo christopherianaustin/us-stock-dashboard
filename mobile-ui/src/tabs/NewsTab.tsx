@@ -4,7 +4,8 @@ import { ago, dateShort } from '../lib/format'
 import { useL, useT } from '../lib/i18n'
 import bloomberg from '../assets/figma/news-bloomberg.svg'
 import cnn from '../assets/figma/news-cnn.svg'
-import { Badge, DataCard, Empty, Pills } from '../components/ui'
+import { AIInsight } from '../components/AIInsight'
+import { Badge, DataCard, Empty, Pills, SeeMore } from '../components/ui'
 
 type News = { datetime: string; headline: string; source: string; url: string; summary?: string }
 type Filing = { form: string; filing_date: string; description?: string; items?: string | null; url: string }
@@ -55,7 +56,8 @@ export function NewsTab() {
 
   return (
     <>
-      <DataCard q={q} title={t('latest_news')} info="news" h={300} ai="news_filings">
+      <AIInsight tab="news_filings" standalone />
+      <DataCard q={q} title={t('latest_news')} info="news" h={300}>
         {(d) => {
           if (!d.news?.available) return <Empty icon="news">{L('News is not available right now.', 'Berita sedang tidak tersedia.')}{d.news?.na_reason ? ` (${d.news.na_reason.replace(/^N\/A\s*\(?|\)$/g, '')})` : ''}</Empty>
           // count back from when the data was fetched (saved data may be a few days old)
@@ -93,10 +95,28 @@ export function NewsTab() {
         }}
       </DataCard>
 
-      <DataCard q={q} title={t('sec_filings')} info="sec_filings" defaultOpen h={200}>
+      <DataCard q={q} title={L('Earnings reports', 'Laporan laba')} info="sec_filings" defaultOpen h={200}>
         {(d) => !d.sec_filings?.items?.length ? <Empty icon="doc">{L('No SEC filings found for this company.', 'Tidak ada laporan SEC untuk perusahaan ini.')}</Empty> : (
+          <>
+            {(() => {
+              const earn = (d.sec_filings.items as Filing[]).filter((f) => f.form === '10-K' || f.form === '10-Q' || (f.form === '8-K' && (f.items ?? '').includes('2.02'))).slice(0, 6)
+              return earn.length ? <FilingList items={earn} L={L} /> : <p className="t-label-m text-dgrey m-0">{L('No earnings reports in the recent filings.', 'Tidak ada laporan laba di daftar terbaru.')}</p>
+            })()}
+            <p className="t-action text-dgrey mt-2 mb-0">{L('Official reports the company sends to the US regulator (SEC). Insider trades are in Owners.', 'Laporan resmi perusahaan ke regulator AS (SEC). Transaksi orang dalam ada di Pemilik.')}</p>
+            <SeeMore label={L('See all SEC filings', 'Lihat semua laporan SEC')}>
+              <FilingList items={d.sec_filings.items.slice(0, 15)} L={L} />
+            </SeeMore>
+          </>
+        )}
+      </DataCard>
+    </>
+  )
+}
+
+function FilingList({ items, L }: { items: Filing[]; L: (en: string, id: string) => string }) {
+  return (
           <ul className="list-none m-0 p-0 flex flex-col">
-            {d.sec_filings.items.slice(0, 12).map((f: Filing, i: number) => (
+            {items.map((f: Filing, i: number) => (
               <li key={i} className="border-b border-grey2 last:border-0">
                 <a href={f.url} target="_blank" rel="noreferrer noopener" className="flex items-center gap-3 py-2.5 no-underline">
                   <span className="t-action-b text-purple bg-lavender rounded-md px-1.5 py-0.5 min-w-[44px] text-center">{f.form}</span>
@@ -107,8 +127,5 @@ export function NewsTab() {
               </li>
             ))}
           </ul>
-        )}
-      </DataCard>
-    </>
   )
 }

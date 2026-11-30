@@ -1,4 +1,5 @@
-"""AI Insight card at the top of each tab: Bullish and Bearish lists side by side (SPEC 16.5).
+"""AI Insight card at the top of each tab: the bullish and bearish lists side by side (SPEC 16.5), shown to users as
+"Good signs" and "Watch-outs" (plain words, Nov 2026 beginner audit).
 
 Flow per tab: a skeleton is drawn at the top first, the rest of the tab renders below it, then the summary is
 fetched (cache -> AI -> checks -> rule-based fallback, see core/ai_summary/service.py) and replaces the skeleton.
@@ -25,22 +26,22 @@ AI_TAB = {"summary": "summary", "price": "price_technicals", "earnings": "earnin
 
 TXT = {
     "en": {"label": "AI Insight", "auto": "Automatic summary", "writing": "Writing the AI Insight…",
-           "bull": "Bullish", "bear": "Bearish",
-           "bull_help": "Bullish = points that support a positive view",
-           "bear_help": "Bearish = points that support a negative view or are risks",
-           "bull_empty": "No clear bullish points in this tab's data.",
-           "bear_empty": "No major bearish points in this tab's data. Check the other tabs too.",
+           "bull": "Good signs", "bear": "Watch-outs",
+           "bull_help": "Good signs = facts in the data that look positive",
+           "bear_help": "Watch-outs = facts that look negative, or risks to keep in mind",
+           "bull_empty": "No clear good signs in this tab's data.",
+           "bear_empty": "No major watch-outs in this tab's data. Check the other tabs too.",
            "gaps": "Data gaps",
            "footer": "AI-generated from the data on this page (as of {date}). It can make mistakes and is not "
                      "investment advice.",
            "auto_footer": "Automatic summary from our rule-based checks (as of {date}). Not investment advice.",
            "thanks": "Thanks for the feedback."},
     "id": {"label": "Insight AI", "auto": "Ringkasan otomatis", "writing": "Sedang menulis Insight AI…",
-           "bull": "Bullish", "bear": "Bearish",
-           "bull_help": "Bullish = poin yang mendukung pandangan positif",
-           "bear_help": "Bearish = poin yang mendukung pandangan negatif atau risiko",
-           "bull_empty": "Tidak ada poin bullish yang jelas di data tab ini.",
-           "bear_empty": "Tidak ada poin bearish utama di data tab ini. Periksa juga tab lainnya.",
+           "bull": "Kabar baik", "bear": "Perlu diwaspadai",
+           "bull_help": "Kabar baik = fakta di data yang terlihat positif",
+           "bear_help": "Perlu diwaspadai = fakta yang terlihat negatif, atau risiko yang perlu diingat",
+           "bull_empty": "Tidak ada kabar baik yang jelas di data tab ini.",
+           "bear_empty": "Tidak ada hal utama yang perlu diwaspadai di tab ini. Periksa juga tab lainnya.",
            "gaps": "Data yang kurang",
            "footer": "Dibuat oleh AI dari data di halaman ini (per {date}). Bisa keliru dan bukan saran investasi.",
            "auto_footer": "Ringkasan otomatis dari pemeriksaan berbasis aturan kami (per {date}). Bukan saran investasi.",

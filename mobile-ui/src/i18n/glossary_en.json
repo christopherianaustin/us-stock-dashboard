@@ -18,7 +18,7 @@
   "good_bad": "Daily moves are mostly noise. Moves above about 5% usually have news behind them."
  },
  "market_cap": {
-  "label": "Market cap",
+  "label": "Company size (market cap)",
   "what": "The total value of all the company's shares, i.e. what the market thinks the whole company is worth.",
   "how": "Share price x number of shares outstanding.",
   "good_bad": "Not good or bad. Large companies (over $10B) are usually more stable; small ones can grow faster but are riskier."
@@ -72,7 +72,7 @@
   "good_bad": "Older listed companies have a longer track record to study."
  },
  "revenue": {
-  "label": "Revenue",
+  "label": "Total sales (revenue)",
   "what": "All the money the company earned from selling its products and services, before any costs.",
   "how": "Reported in the income statement (10-Q / 10-K).",
   "good_bad": "Steadily rising revenue is a good sign. Falling revenue for several quarters is a warning."
@@ -102,7 +102,7 @@
   "good_bad": "Positive and growing is good."
  },
  "net_income": {
-  "label": "Net income",
+  "label": "Profit after everything (net income)",
   "what": "The final profit after all costs, interest and taxes. The 'bottom line'.",
   "how": "Reported in the income statement.",
   "good_bad": "Positive and growing is good. One-off items can make a single quarter look unusual."
@@ -144,8 +144,8 @@
   "good_bad": "Lower is safer. Debt is fine if profits easily cover the interest."
  },
  "net_debt": {
-  "label": "Net debt",
-  "what": "Debt left over if the company used all its cash to repay it.",
+  "label": "Debt minus cash (net debt)",
+  "what": "Money owed minus the cash the company holds. Negative = it has more cash than debt.",
   "how": "Total debt - cash - short-term investments.",
   "good_bad": "Negative net debt (more cash than debt) is a very strong position."
  },
@@ -156,7 +156,7 @@
   "good_bad": "Above 1.5 is comfortable. Below 1.0 can be a warning (except for very strong companies like Apple)."
  },
  "debt_to_equity": {
-  "label": "Debt to equity",
+  "label": "Debt level (debt to equity)",
   "what": "How much the company borrows compared with the money owned by shareholders.",
   "how": "Total debt / shareholders' equity.",
   "good_bad": "Below 1.0 is generally conservative; above 2.0 is high. Large buybacks can make equity small and this ratio look high."
@@ -174,8 +174,8 @@
   "good_bad": "Needed to grow, but very high capex leaves less cash for shareholders."
  },
  "fcf": {
-  "label": "Free cash flow (FCF)",
-  "what": "Cash left after running and investing in the business. This can pay dividends, buy back shares or repay debt.",
+  "label": "Cash left over (free cash flow)",
+  "what": "Cash left after paying for running and growing the business. It can pay dividends, buy back shares or pay off debt.",
   "how": "Operating cash flow - capex.",
   "good_bad": "Positive and growing is very good. Negative FCF for a long time is a warning."
  },
@@ -192,8 +192,8 @@
   "good_bad": "They are exact for most items. Q4 EPS and share counts are close approximations."
  },
  "pe": {
-  "label": "P/E (TTM)",
-  "what": "How many dollars investors pay for each $1 of yearly profit.",
+  "label": "Price vs profit (P/E)",
+  "what": "How many dollars you pay for each $1 of the company's yearly profit. Example: P/E 40 = you pay $40 for every $1 of profit.",
   "how": "Share price / earnings per share of the last 12 months. N/A when earnings are negative.",
   "good_bad": "Lower can mean cheaper, higher means investors expect more growth. Compare with the stock's own history and its peers."
  },
@@ -264,7 +264,7 @@
   "good_bad": "Targets are often wrong and change often. Treat as one opinion, not a forecast."
  },
  "roe": {
-  "label": "ROE (return on equity)",
+  "label": "Profit on owners' money (ROE)",
   "what": "How much profit the company makes with the money owned by shareholders.",
   "how": "Net income (TTM) / average shareholders' equity.",
   "good_bad": "Above 15% is generally strong. Very high ROE can come from large debt or buybacks (small equity)."
@@ -348,20 +348,20 @@
   "good_bad": "Built for stable, asset-heavy companies. Most growth companies trade far above it."
  },
  "dcf": {
-  "label": "DCF (discounted cash flow)",
-  "what": "An estimate of value from the cash the business might generate in the future.",
+  "label": "Estimate from future cash (DCF)",
+  "what": "A guess of what the company is worth from the cash it may make in the future. It is a guess, not a prediction.",
   "how": "Project free cash flow 5 years, add a terminal value, discount back to today, subtract net debt, divide by shares.",
   "good_bad": "Very sensitive to the assumptions. Use it to understand what the price implies, not as a prediction."
  },
  "piotroski": {
-  "label": "Piotroski F-score",
-  "what": "A 0-9 checklist of financial strength: profitability, debt, and efficiency, each compared with the year before.",
+  "label": "Financial health checks (Piotroski)",
+  "what": "9 simple yes/no tests on profit, debt and efficiency. More passes = healthier finances.",
   "how": "One point for each of 9 tests passed, using annual SEC data.",
   "good_bad": "7-9 is strong, 4-6 is average, 0-3 is weak."
  },
  "altman": {
-  "label": "Altman Z-score",
-  "what": "A formula that estimates the risk of financial distress (bankruptcy) within about 2 years.",
+  "label": "Bankruptcy risk (Altman Z)",
+  "what": "A formula that estimates how close a company is to money trouble. We show it as Low / Medium / High.",
   "how": "1.2 x working capital/assets + 1.4 x retained earnings/assets + 3.3 x EBIT/assets + 0.6 x market cap/liabilities + 1.0 x sales/assets.",
   "good_bad": "Above 2.99 = safe zone, 1.81-2.99 = grey zone, below 1.81 = distress zone. Not used for banks and insurers."
  },
@@ -474,7 +474,7 @@
   "good_bad": "Deep and long 'underwater' periods show how risky the stock has been."
  },
  "eps_surprise": {
-  "label": "EPS actual vs expected",
+  "label": "Did it beat expectations?",
   "what": "Compares the profit per share the company reported with what Wall Street analysts expected.",
   "how": "Surprise % = (reported EPS - average analyst estimate) / |estimate|. Beat = above +1%, miss = below -1%, otherwise inline. 'Reported EPS' is usually the adjusted (non-GAAP) number analysts track.",
   "good_bad": "Regular beats suggest the company sets beatable expectations or is doing better than expected. The price reaction matters as much as the beat itself."
@@ -516,7 +516,7 @@
   "good_bad": "Beating on revenue shows real demand; beating only on EPS can come from cost cuts or lower taxes."
  },
  "dividend_yield": {
-  "label": "Dividend yield (TTM)",
+  "label": "Yearly cash payout (dividend yield)",
   "what": "The yearly cash dividend as a percentage of the share price.",
   "how": "Dividends per share paid in the last 12 months / current price.",
   "good_bad": "2-4% is typical for mature companies. A very high yield can be a warning that the market expects a cut."
@@ -594,7 +594,7 @@
   "good_bad": "Meaningful insider ownership means management's money moves with the stock. Founders often own a lot."
  },
  "holders_13f": {
-  "label": "13F holders",
+  "label": "Big investment funds (13F)",
   "what": "Investment firms managing over $100 million must report their US stock holdings every quarter on SEC Form 13F.",
   "how": "From the SEC 13F data sets: all funds holding this stock at the latest quarter end, with the change in shares vs the quarter before. New = opened a position, Sold out = closed it.",
   "good_bad": "Facts, not advice. 13F is filed up to 45 days after the quarter ends, so it can be out of date, and it shows long positions only."

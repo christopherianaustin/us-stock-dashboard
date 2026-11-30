@@ -1,33 +1,75 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CandlestickSeries, ColorType, CrosshairMode, LineSeries, LineStyle, createChart, type ISeriesApi, type SeriesType } from 'lightweight-charts'
 import { Bar, BarChart, Cell, Line, LineChart, ReferenceArea, ReferenceLine, XAxis, YAxis } from 'recharts'
-import { ep, usePrefetchAI, useData, useSettings } from '../lib/data'
+import { ep, usePrefetchAI, useData } from '../lib/data'
 import { dateShort, num, pct, pctSigned, rp, rpShort } from '../lib/format'
 import { useL, useT } from '../lib/i18n'
-import * as P from '../lib/plain'
 import { C, ChartBox, TapTip, axisTick } from '../components/charts'
-import { Badge, DataCard, NA, Pills, Row, ToneChip } from '../components/ui'
+import { AIInsight } from '../components/AIInsight'
+import { Badge, Card, DataCard, NA, Pills } from '../components/ui'
 
 type BarRow = { date: string; Open: number; High: number; Low: number; Close: number; sma50?: number; sma200?: number; rsi14?: number; macd?: number; signal?: number; hist?: number }
 type Level = { price: number; kind: string; strength: number; touches: number; distance: number }
 const RANGES = { '1M': 21, '3M': 63, '6M': 126, '1Y': 252, '3Y': 756, '5Y': 1260 } as const
 type Range = keyof typeof RANGES
 
+// Charts (beginner audit, Nov 2026): the price chart and "how did it do vs the S&P 500" for everyone; trader tools
+// (support & resistance, averages, RSI, MACD, signals) only after switching on "Advanced charts". Risk moved to Safety.
 export function TechnicalsTab({ rate }: { rate: number }) {
-  usePrefetchAI(['price_technicals'])   // AI Insight starts with the data, not after it
+  usePrefetchAI(['price_technicals'])
   const t = useT()
   const L = useL()
-  const { lang } = useSettings()
   const q = useData<any>(ep.technicals)
+  const [adv, setAdv] = useState(false)
 
   return (
     <>
-      <DataCard q={q} title={t('price_chart')} info="price_chart" h={300} ai="price_technicals">
+      <AIInsight tab="price_technicals" standalone />
+
+      <DataCard q={q} title={t('price_chart')} info="price_chart" h={300}>
         {(d) => !d.bars?.available ? <NA reason={d.bars?.na_reason} /> :
-          <PriceChart bars={d.bars.items} levels={[...(d.support_resistance?.value?.supports ?? []), ...(d.support_resistance?.value?.resistances ?? [])]} rate={rate} />}
+          <PriceChart bars={d.bars.items} advanced={adv} levels={[...(d.support_resistance?.value?.supports ?? []), ...(d.support_resistance?.value?.resistances ?? [])]} rate={rate} />}
       </DataCard>
 
-      <DataCard q={q} title={t('sr')} info="support_resistance">
+      <DataCard q={q} title={t('perf')} info="relative_performance">
+        {(d) => {
+          const r = d.returns?.value as Record<string, Record<string, number | null>> | null
+          if (!r) return <NA reason={d.returns?.na_reason} />
+          const keys = Object.keys(r['1Y'] ?? r['1M'] ?? {})
+          const [stock, spy, sector] = [keys[0], keys.find((k) => k === 'SPY'), keys.find((k) => k !== keys[0] && k !== 'SPY')]
+          const cols = [stock, spy, sector].filter(Boolean) as string[]
+          const y1 = r['1Y']?.[stock], sp = spy ? r['1Y']?.[spy] : null
+          const word = (x: number) => (x >= 0 ? L('up', 'naik') : L('down', 'turun'))
+          return (
+            <>
+              {y1 != null && <p className="t-body text-navy mt-0 mb-3">
+                {L(`In the last year ${stock} is ${word(y1)} ${pct(Math.abs(y1), 0)}`, `Dalam setahun terakhir ${stock} ${word(y1)} ${pct(Math.abs(y1), 0)}`)}
+                {sp != null ? L(`; the S&P 500 (the 500 biggest US companies) is ${word(sp)} ${pct(Math.abs(sp), 0)}.`, `; S&P 500 (500 perusahaan terbesar AS) ${word(sp)} ${pct(Math.abs(sp), 0)}.`) : '.'}
+              </p>}
+              <div className="grid gap-x-3 gap-y-2.5 items-center" style={{ gridTemplateColumns: `1fr repeat(${cols.length}, auto)` }}>
+                <span />{cols.map((c) => <span key={c} className="t-action-b text-dgrey text-right">{c === 'SPY' ? 'S&P 500' : c === stock ? c : `${L('Sector', 'Sektor')} (${c})`}</span>)}
+                {['1M', '3M', '6M', 'YTD', '1Y', '3Y', '5Y'].filter((p) => r[p]).map((p) => (
+                  <Perf key={p} p={p} cols={cols} v={r[p]} />
+                ))}
+              </div>
+              <p className="t-action text-dgrey mt-3 mb-0">{L('Past returns do not predict future returns.', 'Kinerja masa lalu tidak menjamin hasil di masa depan.')}</p>
+            </>
+          )
+        }}
+      </DataCard>
+
+      {/* Advanced charts: off by default */}
+      <Card title={L('Advanced charts', 'Grafik lanjutan')} info="trend_signals">
+        <div className="flex items-center justify-between gap-3">
+          <p className="t-label-m text-dgrey m-0">{L('Tools traders use: support and resistance, averages, RSI, MACD and signals. They describe past prices, not the future.', 'Alat yang dipakai trader: support dan resistance, rata-rata, RSI, MACD, dan sinyal. Semua menggambarkan harga masa lalu, bukan masa depan.')}</p>
+          <button type="button" role="switch" aria-checked={adv} onClick={() => setAdv(!adv)} aria-label={L('Show advanced charts', 'Tampilkan grafik lanjutan')}
+            className={`relative shrink-0 w-12 h-7 rounded-full border-0 cursor-pointer transition-colors ${adv ? 'bg-purple' : 'bg-grey2'}`}>
+            <span className={`absolute top-1 size-5 rounded-full bg-white transition-all ${adv ? 'left-6' : 'left-1'}`} />
+          </button>
+        </div>
+      </Card>
+
+      {adv && <DataCard q={q} title={t('sr')} info="support_resistance">
         {(d) => {
           const sr = d.support_resistance?.value
           if (!sr) return <NA reason={d.support_resistance?.na_reason} />
@@ -44,50 +86,12 @@ export function TechnicalsTab({ rate }: { rate: number }) {
             </>
           )
         }}
-      </DataCard>
+      </DataCard>}
 
-      <DataCard q={q} title={t('momentum')} info="rsi" defaultOpen={false}>
+      {adv && <DataCard q={q} title={t('momentum')} info="rsi">
         {(d) => <Momentum d={d} />}
-      </DataCard>
+      </DataCard>}
 
-      <DataCard q={q} title={t('perf')} info="relative_performance" defaultOpen={false}>
-        {(d) => {
-          const r = d.returns?.value as Record<string, Record<string, number | null>> | null
-          if (!r) return <NA reason={d.returns?.na_reason} />
-          const keys = Object.keys(r['1Y'] ?? r['1M'] ?? {})
-          const [stock, spy, sector] = [keys[0], keys.find((k) => k === 'SPY'), keys.find((k) => k !== keys[0] && k !== 'SPY')]
-          const cols = [stock, spy, sector].filter(Boolean) as string[]
-          return (
-            <div className="grid gap-x-3 gap-y-2.5 items-center" style={{ gridTemplateColumns: `1fr repeat(${cols.length}, auto)` }}>
-              <span />{cols.map((c) => <span key={c} className="t-action-b text-dgrey text-right">{c === 'SPY' ? 'S&P 500' : c === stock ? c : `${L('Sector', 'Sektor')} (${c})`}</span>)}
-              {['1M', '3M', '6M', 'YTD', '1Y', '3Y', '5Y'].filter((p) => r[p]).map((p) => (
-                <Perf key={p} p={p} cols={cols} v={r[p]} />
-              ))}
-            </div>
-          )
-        }}
-      </DataCard>
-
-      <DataCard q={q} title={t('risk')} info="beta" defaultOpen={false}>
-        {(d) => {
-          const k = d.risk?.value
-          if (!k) return <NA reason={d.risk?.na_reason} />
-          const items: [string, string | null, P.Explained][] = [
-            ['Beta', k.beta != null ? num(k.beta, 2) : null, P.beta(k.beta, lang)],
-            [L('Volatility (1 year)', 'Volatilitas (1 tahun)'), k.volatility_1y != null ? pct(k.volatility_1y, 1) : null, P.volatility(k.volatility_1y, lang)],
-            [L('Biggest drop (1 year)', 'Penurunan terbesar (1 tahun)'), k.max_drawdown_1y != null ? pct(k.max_drawdown_1y, 1) : null, P.drawdown(k.max_drawdown_1y, lang)],
-            [L('Biggest drop (5 years)', 'Penurunan terbesar (5 tahun)'), k.max_drawdown_5y != null ? pct(k.max_drawdown_5y, 1) : null, P.drawdown(k.max_drawdown_5y, lang)],
-            [L('Sharpe ratio (1 year)', 'Rasio Sharpe (1 tahun)'), k.sharpe_1y != null ? num(k.sharpe_1y, 2) : null, P.sharpe(k.sharpe_1y, lang)],
-          ]
-          return (
-            <div className="flex flex-col gap-4">
-              {items.map(([l, v, e]) => (
-                <Row key={l} label={l} value={v == null ? <NA /> : <span className="inline-flex items-center gap-2"><ToneChip tone={e.tone}>{e.label}</ToneChip>{v}</span>} sub={e.sentence || undefined} />
-              ))}
-            </div>
-          )
-        }}
-      </DataCard>
     </>
   )
 }
@@ -116,12 +120,14 @@ const Perf = ({ p, cols, v }: { p: string; cols: string[]; v: Record<string, num
 )
 
 /* ---------- TradingView Lightweight Charts: line / candles, ranges, averages, support & resistance ---------- */
-function PriceChart({ bars, levels, rate }: { bars: BarRow[]; levels: Level[]; rate: number }) {
+function PriceChart({ bars, levels, rate, advanced }: { bars: BarRow[]; levels: Level[]; rate: number; advanced: boolean }) {
   const L = useL()
   const [range, setRange] = useState<Range>('1Y')
-  const [kind, setKind] = useState<'line' | 'candle'>('candle')
-  const [ma, setMa] = useState(true)
-  const [sr, setSr] = useState(true)
+  const [kind, setKind] = useState<'line' | 'candle'>('line')
+  const [maOn, setMa] = useState(true)
+  const [srOn, setSr] = useState(true)
+  const ma = advanced && maOn
+  const sr = advanced && srOn
   const [tip, setTip] = useState<string | null>(null)
   const box = useRef<HTMLDivElement>(null)
   const rows = useMemo(() => bars.slice(-RANGES[range]), [bars, range])
@@ -177,10 +183,10 @@ function PriceChart({ bars, levels, rate }: { bars: BarRow[]; levels: Level[]; r
             className={`t-label rounded-full px-3 pt-1 pb-0.5 border-0 cursor-pointer ${r === range ? 'bg-chip text-navy' : 'bg-transparent text-grey'}`}>{r}</button>
         ))}
       </div>
-      <div className="flex gap-2 mt-3 flex-wrap">
+      {advanced && <div className="flex gap-2 mt-3 flex-wrap">
         <Toggle on={ma} set={setMa} label={L('Averages 50 / 200 days', 'Rata-rata 50 / 200 hari')} dots={[C.blue, C.amber]} />
         <Toggle on={sr} set={setSr} label="Support / resistance" dots={[C.green, C.red]} />
-      </div>
+      </div>}
     </>
   )
 }

@@ -18,7 +18,7 @@
   "good_bad": "Pergerakan harian sebagian besar adalah noise. Pergerakan di atas sekitar 5% biasanya ada beritanya."
  },
  "market_cap": {
-  "label": "Kapitalisasi pasar",
+  "label": "Ukuran perusahaan (kapitalisasi pasar)",
   "what": "Nilai total seluruh saham perusahaan, yaitu nilai perusahaan menurut pasar.",
   "how": "Harga saham x jumlah saham beredar.",
   "good_bad": "Tidak baik atau buruk. Perusahaan besar (di atas $10 miliar) biasanya lebih stabil; perusahaan kecil bisa tumbuh lebih cepat tapi lebih berisiko."
@@ -72,7 +72,7 @@
   "good_bad": "Perusahaan yang sudah lama tercatat punya rekam jejak lebih panjang untuk dipelajari."
  },
  "revenue": {
-  "label": "Pendapatan",
+  "label": "Total penjualan (pendapatan)",
   "what": "Semua uang yang diperoleh perusahaan dari penjualan produk dan jasa, sebelum biaya apa pun.",
   "how": "Dilaporkan di laporan laba rugi (10-Q / 10-K).",
   "good_bad": "Pendapatan yang terus naik adalah tanda baik. Pendapatan turun beberapa kuartal berturut-turut adalah peringatan."
@@ -102,7 +102,7 @@
   "good_bad": "Positif dan tumbuh itu baik."
  },
  "net_income": {
-  "label": "Laba bersih",
+  "label": "Laba bersih (setelah semua biaya)",
   "what": "Laba akhir setelah semua biaya, bunga, dan pajak.",
   "how": "Dilaporkan di laporan laba rugi.",
   "good_bad": "Positif dan tumbuh itu baik. Pos satu kali bisa membuat satu kuartal terlihat tidak biasa."
@@ -144,8 +144,8 @@
   "good_bad": "Semakin rendah semakin aman. Utang wajar jika laba mudah menutup bunganya."
  },
  "net_debt": {
-  "label": "Utang bersih",
-  "what": "Sisa utang jika perusahaan memakai seluruh kasnya untuk melunasi.",
+  "label": "Utang dikurangi kas (utang bersih)",
+  "what": "Utang dikurangi kas yang dimiliki perusahaan. Negatif = kas lebih besar dari utang.",
   "how": "Total utang - kas - investasi jangka pendek.",
   "good_bad": "Utang bersih negatif (kas lebih besar dari utang) adalah posisi sangat kuat."
  },
@@ -156,7 +156,7 @@
   "good_bad": "Di atas 1,5 nyaman. Di bawah 1,0 bisa menjadi peringatan (kecuali perusahaan sangat kuat seperti Apple)."
  },
  "debt_to_equity": {
-  "label": "Utang terhadap ekuitas",
+  "label": "Tingkat utang (utang terhadap ekuitas)",
   "what": "Seberapa besar pinjaman dibanding modal milik pemegang saham.",
   "how": "Total utang / ekuitas pemegang saham.",
   "good_bad": "Di bawah 1,0 umumnya konservatif; di atas 2,0 tinggi. Buyback besar bisa membuat ekuitas kecil dan rasio ini tampak tinggi."
@@ -174,8 +174,8 @@
   "good_bad": "Diperlukan untuk tumbuh, tapi capex sangat tinggi menyisakan lebih sedikit kas untuk pemegang saham."
  },
  "fcf": {
-  "label": "Arus kas bebas (FCF)",
-  "what": "Kas yang tersisa setelah menjalankan dan berinvestasi di bisnis. Bisa untuk dividen, buyback, atau bayar utang.",
+  "label": "Sisa kas (arus kas bebas)",
+  "what": "Kas yang tersisa setelah membiayai operasi dan pertumbuhan bisnis. Bisa dipakai untuk dividen, buyback, atau melunasi utang.",
   "how": "Arus kas operasi - capex.",
   "good_bad": "Positif dan tumbuh sangat baik. FCF negatif dalam waktu lama adalah peringatan."
  },
@@ -192,8 +192,8 @@
   "good_bad": "Tepat untuk sebagian besar pos. EPS dan jumlah saham Q4 adalah perkiraan yang sangat dekat."
  },
  "pe": {
-  "label": "P/E (TTM)",
-  "what": "Berapa dolar yang dibayar investor untuk setiap $1 laba tahunan.",
+  "label": "Harga vs laba (P/E)",
+  "what": "Berapa dolar yang Anda bayar untuk setiap $1 laba tahunan perusahaan. Contoh: P/E 40 = Anda membayar $40 untuk setiap $1 laba.",
   "how": "Harga saham / laba per saham 12 bulan terakhir. N/A jika laba negatif.",
   "good_bad": "Lebih rendah bisa berarti lebih murah, lebih tinggi berarti investor berharap pertumbuhan lebih besar. Bandingkan dengan riwayat dan perusahaan sejenis."
  },
@@ -264,7 +264,7 @@
   "good_bad": "Target sering meleset dan berubah. Anggap sebagai satu opini, bukan ramalan."
  },
  "roe": {
-  "label": "ROE (imbal hasil ekuitas)",
+  "label": "Laba dari modal pemilik (ROE)",
   "what": "Berapa laba yang dihasilkan dari modal milik pemegang saham.",
   "how": "Laba bersih (TTM) / rata-rata ekuitas pemegang saham.",
   "good_bad": "Di atas 15% umumnya kuat. ROE sangat tinggi bisa karena utang besar atau buyback (ekuitas kecil)."
@@ -348,20 +348,20 @@
   "good_bad": "Dibuat untuk perusahaan stabil dengan aset besar. Sebagian besar perusahaan bertumbuh diperdagangkan jauh di atasnya."
  },
  "dcf": {
-  "label": "DCF (arus kas terdiskonto)",
-  "what": "Estimasi nilai dari kas yang mungkin dihasilkan bisnis di masa depan.",
+  "label": "Perkiraan dari kas masa depan (DCF)",
+  "what": "Tebakan nilai perusahaan dari kas yang mungkin dihasilkan di masa depan. Ini tebakan, bukan prediksi.",
   "how": "Proyeksikan arus kas bebas 5 tahun, tambah nilai terminal, diskon ke hari ini, kurangi utang bersih, bagi jumlah saham.",
   "good_bad": "Sangat sensitif terhadap asumsi. Gunakan untuk memahami apa yang tersirat dari harga, bukan sebagai ramalan."
  },
  "piotroski": {
-  "label": "Skor F Piotroski",
-  "what": "Daftar periksa 0-9 tentang kekuatan keuangan: profitabilitas, utang, dan efisiensi, dibanding tahun sebelumnya.",
+  "label": "Cek kesehatan keuangan (Piotroski)",
+  "what": "9 tes ya/tidak sederhana tentang laba, utang, dan efisiensi. Makin banyak lulus = keuangan makin sehat.",
   "how": "Satu poin untuk setiap dari 9 tes yang lulus, memakai data tahunan SEC.",
   "good_bad": "7-9 kuat, 4-6 rata-rata, 0-3 lemah."
  },
  "altman": {
-  "label": "Skor Z Altman",
-  "what": "Rumus yang memperkirakan risiko kesulitan keuangan (kebangkrutan) dalam sekitar 2 tahun.",
+  "label": "Risiko bangkrut (Altman Z)",
+  "what": "Rumus yang memperkirakan seberapa dekat perusahaan dengan masalah keuangan. Kami tampilkan sebagai Rendah / Sedang / Tinggi.",
   "how": "1,2 x modal kerja/aset + 1,4 x laba ditahan/aset + 3,3 x EBIT/aset + 0,6 x kapitalisasi pasar/liabilitas + 1,0 x penjualan/aset.",
   "good_bad": "Di atas 2,99 = zona aman, 1,81-2,99 = zona abu-abu, di bawah 1,81 = zona bahaya. Tidak dipakai untuk bank dan asuransi."
  },
@@ -474,7 +474,7 @@
   "good_bad": "Periode 'di bawah air' yang dalam dan lama menunjukkan seberapa berisiko saham ini."
  },
  "eps_surprise": {
-  "label": "EPS aktual vs perkiraan",
+  "label": "Sesuai perkiraan?",
   "what": "Membandingkan laba per saham yang dilaporkan perusahaan dengan perkiraan analis Wall Street.",
   "how": "Kejutan % = (EPS dilaporkan - rata-rata estimasi analis) / |estimasi|. Beat = di atas +1%, miss = di bawah -1%, selain itu sesuai (inline). 'EPS dilaporkan' biasanya angka yang disesuaikan (non-GAAP).",
   "good_bad": "Beat yang rutin menunjukkan perusahaan menetapkan ekspektasi yang bisa dilampaui atau berkinerja lebih baik. Reaksi harga sama pentingnya."
@@ -516,7 +516,7 @@
   "good_bad": "Melampaui di pendapatan menunjukkan permintaan nyata; melampaui hanya di EPS bisa karena pemotongan biaya atau pajak lebih rendah."
  },
  "dividend_yield": {
-  "label": "Imbal hasil dividen (TTM)",
+  "label": "Dividen per tahun (dividend yield)",
   "what": "Dividen tunai tahunan sebagai persentase harga saham.",
   "how": "Dividen per saham yang dibayar 12 bulan terakhir / harga saat ini.",
   "good_bad": "2-4% wajar untuk perusahaan matang. Imbal hasil sangat tinggi bisa menjadi tanda pasar memperkirakan pemotongan."
@@ -594,7 +594,7 @@
   "good_bad": "Kepemilikan orang dalam yang berarti membuat uang manajemen bergerak bersama saham. Pendiri sering memiliki banyak."
  },
  "holders_13f": {
-  "label": "Pemegang 13F",
+  "label": "Dana investasi besar (13F)",
   "what": "Perusahaan investasi yang mengelola lebih dari $100 juta wajib melaporkan saham AS yang dimiliki setiap kuartal di Form 13F SEC.",
   "how": "Dari data set 13F SEC: semua dana yang memegang saham ini pada akhir kuartal terakhir, beserta perubahan jumlah saham dibanding kuartal sebelumnya. Baru = membuka posisi, Terjual habis = menutup posisi.",
   "good_bad": "Fakta, bukan saran. 13F dilaporkan paling lambat 45 hari setelah kuartal berakhir, jadi bisa sudah lama, dan hanya menunjukkan posisi beli (long)."

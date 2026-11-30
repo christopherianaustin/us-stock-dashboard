@@ -52,13 +52,16 @@ export function HoldingCard({ priceUsd, rate }: { priceUsd: number; rate: number
 
 /* ---------- Company details ---------- */
 export type CompanyRow = { label: string; value: React.ReactNode }
-export function CompanyCard({ legalName, ticker, description, rows }: {
+export function CompanyCard({ legalName, ticker, description, rows, bare = false }: {
   legalName: string; ticker: string; description: string; rows: CompanyRow[]
+  /** bare = no card frame (when it sits inside another card) */
+  bare?: boolean
 }) {
   const [more, setMore] = useState(false)
   const L = useL()
-  return (
-    <Card title={`${legalName} | ${ticker}`}>
+  const body = (
+    <>
+      {bare && <div className="t-label text-navy mb-2">{legalName} | {ticker}</div>}
       <div className="relative">
         <p className={`t-body text-navy m-0 ${more ? '' : 'line-clamp-4'}`}>
           {description}
@@ -74,8 +77,9 @@ export function CompanyCard({ legalName, ticker, description, rows }: {
       <div className="flex flex-col gap-4 mt-6">
         {rows.map((r) => <Row key={r.label} label={r.label} value={r.value} />)}
       </div>
-    </Card>
+    </>
   )
+  return bare ? body : <Card title={`${legalName} | ${ticker}`}>{body}</Card>
 }
 
 /* ---------- Analyst ratings (Wall Street analysts, not Nanovest) ---------- */

@@ -8,9 +8,9 @@ const T = process.argv[2] ?? 'AAPL'
 const MODE = process.argv[3] ?? 'mock'
 const OUT = '../design/final'
 mkdirSync(OUT, { recursive: true })
-const TABS = {   // AI sections on each pill tab
-  analysis: ['summary'], fundamentals: ['valuation', 'profitability_health', 'dividends'], news: ['news_filings'],
-  financials: ['financials', 'earnings'], technicals: ['price_technicals'], about: ['company_profile', 'ownership_sentiment'],
+const TABS = {   // one AI section at the top of each pill tab (Nov 2026 restructure)
+  overview: ['summary'], money: ['financials'], price: ['valuation'], safety: ['profitability_health'],
+  owners: ['holders'], news: ['news_filings'], charts: ['price_technicals'],
 }
 /** With saved data we know the answer: an automatic summary with no points is hidden on purpose. */
 function expected(lang, tabs) {
@@ -47,7 +47,7 @@ for (const lang of ['en', 'id']) {
     if (!ok) bad++
     console.log(`${ok ? 'OK ' : 'BAD'} ${T} ${lang} ${tab}: ${n}/${want} AI blocks, ${sides} bullish/bearish lists ${errs.length ? 'errors: ' + errs.join(' | ') : ''}`)
     heads.forEach((x) => console.log('     ' + x))
-    if (tab === 'analysis' || tab === 'fundamentals') await page.screenshot({ path: `${OUT}/ai_${T}_${tab}_${lang}.png` })
+    if (tab === 'overview' || tab === 'price') await page.screenshot({ path: `${OUT}/ai_${T}_${tab}_${lang}.png` })
     await ctx.close()
   }
 }

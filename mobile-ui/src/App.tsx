@@ -8,19 +8,25 @@ import { HoldingCard } from './components/Cards'
 import { Divider, SheetProvider, Skeleton, Toast } from './components/ui'
 
 // Each tab's code (and the chart library it uses) is downloaded only when needed, so the first screen loads faster.
-const AnalysisTab = lazy(() => import('./tabs/AnalysisTab').then((m) => ({ default: m.AnalysisTab })))
-const FundamentalsTab = lazy(() => import('./tabs/FundamentalsTab').then((m) => ({ default: m.FundamentalsTab })))
-const NewsTab = lazy(() => import('./tabs/NewsTab').then((m) => ({ default: m.NewsTab })))
-const FinancialsTab = lazy(() => import('./tabs/FinancialsTab').then((m) => ({ default: m.FinancialsTab })))
-const StatementPage = lazy(() => import('./tabs/FinancialsTab').then((m) => ({ default: m.StatementPage })))
-const TechnicalsTab = lazy(() => import('./tabs/TechnicalsTab').then((m) => ({ default: m.TechnicalsTab })))
-const AboutTab = lazy(() => import('./tabs/AboutTab').then((m) => ({ default: m.AboutTab })))
+// 7 sections, each answering one beginner question (Nov 2026 beginner audit):
+// Overview (quick picture) · Money (does it make money?) · Price (is it expensive?) · Safety (is it risky?)
+// · Owners (who is buying or selling?) · News · Charts (for experienced users)
+const OverviewTab = lazy(() => import('./tabs/OverviewTab').then((m) => ({ default: m.OverviewTab })))
+const MoneyTab = lazy(() => import('./tabs/MoneyTab').then((m) => ({ default: m.MoneyTab })))
+const PriceTab = lazy(() => import('./tabs/PriceTab').then((m) => ({ default: m.PriceTab })))
+const SafetyTab = lazy(() => import('./tabs/SafetyTab').then((m) => ({ default: m.SafetyTab })))
 const HoldersTab = lazy(() => import('./tabs/HoldersTab').then((m) => ({ default: m.HoldersTab })))
+const NewsTab = lazy(() => import('./tabs/NewsTab').then((m) => ({ default: m.NewsTab })))
+const TechnicalsTab = lazy(() => import('./tabs/TechnicalsTab').then((m) => ({ default: m.TechnicalsTab })))
+const StatementPage = lazy(() => import('./tabs/FinancialsTab').then((m) => ({ default: m.StatementPage })))
 const HoldersPage = lazy(() => import('./tabs/HoldersTab').then((m) => ({ default: m.HoldersPage })))
+const GlossaryPage = lazy(() => import('./components/GlossaryPage').then((m) => ({ default: m.GlossaryPage })))
 const DebugMenu = lazy(() => import('./components/DebugMenu').then((m) => ({ default: m.DebugMenu })))
 
-const TABS = ['analysis', 'fundamentals', 'news', 'financials', 'technicals', 'holders', 'about'] as const satisfies readonly TKey[]
+const TABS = ['overview', 'money', 'price', 'safety', 'owners', 'news', 'charts'] as const satisfies readonly TKey[]
 type Tab = (typeof TABS)[number]
+/** Old ?tab= links (before the Nov 2026 restructure) still open the right section. */
+const OLD_TABS: Record<string, Tab> = { analysis: 'overview', about: 'overview', financials: 'money', fundamentals: 'price', holders: 'owners', technicals: 'charts' }
 
 const wideScreen = () => window.matchMedia('(min-width: 520px)').matches
 
@@ -53,12 +59,14 @@ function Page({ statusBar }: { statusBar: boolean }) {
   const tech = useData<any>(ep.technicals)
   const { rate, asOf, kind } = useRate(MOCK_USD_IDR)
   const [tab, setTab] = useState<Tab>(() => {
-    const q = new URLSearchParams(location.search).get('tab') as Tab
-    return TABS.includes(q) ? q : 'analysis'
+    const raw = new URLSearchParams(location.search).get('tab') ?? ''
+    const q = (OLD_TABS[raw] ?? raw) as Tab
+    return TABS.includes(q) ? q : 'overview'
   })
   const [toast, setToast] = useState<string | null>(null)
   const [statement, setStatement] = useState<'quarterly' | 'annual' | null>(null)
   const [holdersPage, setHoldersPage] = useState<'holders' | 'insiders' | null>(null)
+  const [learn, setLearn] = useState(false)
   const [debug, setDebug] = useState(false)
   const taps = useRef<number[]>([])
   const sentinel = useRef<HTMLDivElement>(null)
@@ -87,8 +95,8 @@ function Page({ statusBar }: { statusBar: boolean }) {
   useEffect(() => {
     if (!firstReady) return
     const run = () => {
-      for (const m of [import('./tabs/FundamentalsTab'), import('./tabs/NewsTab'), import('./tabs/FinancialsTab'),
-        import('./tabs/TechnicalsTab'), import('./tabs/HoldersTab'), import('./tabs/AboutTab')]) m.catch(() => {})
+      for (const m of [import('./tabs/MoneyTab'), import('./tabs/PriceTab'), import('./tabs/SafetyTab'), import('./tabs/HoldersTab'),
+        import('./tabs/NewsTab'), import('./tabs/TechnicalsTab')]) m.catch(() => {})
       prefetch(s.ticker, [
       ep.ratios(s.ticker), ep.valuation(s.ticker), ep.sentiment(s.ticker), ep.holders(s.ticker), ep.profile(s.ticker), ep.news(s.ticker),
       ep.dividends(s.ticker), ep.earnings(s.ticker), ep.financials(s.ticker, 'quarterly', 'income'),
@@ -185,17 +193,22 @@ function Page({ statusBar }: { statusBar: boolean }) {
 
           <main key={`${tab}-${s.ticker}-${s.lang}`} className="tab-fade flex flex-col gap-6 px-6 pt-5 pb-6" role="tabpanel">
             <Suspense fallback={<><Skeleton h={220} /><Skeleton h={160} /></>}>
-              {tab === 'analysis' && <AnalysisTab rate={rate} priceUsd={priceUsd} />}
-              {tab === 'fundamentals' && <FundamentalsTab rate={rate} priceUsd={priceUsd} />}
+              {tab === 'overview' && <OverviewTab rate={rate} onToast={setToast} />}
+              {tab === 'money' && <MoneyTab rate={rate} onFullStatement={setStatement} />}
+              {tab === 'price' && <PriceTab rate={rate} priceUsd={priceUsd} />}
+              {tab === 'safety' && <SafetyTab rate={rate} />}
+              {tab === 'owners' && <HoldersTab rate={rate} onSeeAll={setHoldersPage} />}
               {tab === 'news' && <NewsTab />}
-              {tab === 'financials' && <FinancialsTab rate={rate} onFullStatement={setStatement} />}
-              {tab === 'technicals' && <TechnicalsTab rate={rate} />}
-              {tab === 'holders' && <HoldersTab rate={rate} onSeeAll={setHoldersPage} />}
-              {tab === 'about' && <AboutTab rate={rate} onToast={setToast} />}
+              {tab === 'charts' && <TechnicalsTab rate={rate} />}
             </Suspense>
           </main>
 
           <footer className="px-6 pb-10">
+            <button type="button" onClick={() => setLearn(true)}
+              className="w-full mb-5 bg-white rounded-2xl shadow-card p-4 flex items-center justify-between border-0 cursor-pointer">
+              <span className="t-link text-navy">{t('learn')}</span>
+              <span className="size-7 rounded-full bg-lavender grid place-items-center text-purple font-bold">›</span>
+            </button>
             <p className="t-action text-dgrey m-0">{t('disclaimer')}</p>
             <p className="t-action text-grey mt-2 mb-0">
               {sum.src === 'mock'
@@ -210,6 +223,7 @@ function Page({ statusBar }: { statusBar: boolean }) {
       <Suspense fallback={null}>
         {statement && <StatementPage period={statement} rate={rate} onClose={() => setStatement(null)} />}
         {holdersPage && <HoldersPage kind={holdersPage} rate={rate} onClose={() => setHoldersPage(null)} />}
+        {learn && <GlossaryPage onClose={() => setLearn(false)} />}
         {debug && <DebugMenu onClose={() => setDebug(false)} src={sum.src} />}
       </Suspense>
       <Toast text={toast} />

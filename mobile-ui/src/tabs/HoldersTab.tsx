@@ -1,13 +1,14 @@
-// Holders section (SPEC 17.5): who owns the stock and who has been buying or selling, from official SEC filings.
-// Snapshot, donut, top 5 holders, insider summary, and "See all" pages for the full holders list and insider trades.
+// Owners section (SPEC 17.5, simplified in the Nov 2026 beginner audit): who owns the stock and who has been buying
+// or selling, from official SEC filings. One "who owns it" card with a trend, the 5 biggest funds, the insider summary
+// in one sentence, and the expert details (13F counts, 5% owners, short interest) under "See more".
 import { useState } from 'react'
-import { Cell, Pie, PieChart } from 'recharts'
+import { Cell, Line, LineChart, Pie, PieChart, XAxis, YAxis } from 'recharts'
 import { ep, usePrefetchAI, useData, useSettings } from '../lib/data'
-import { dateShort, num, rpS } from '../lib/format'
-import { useL, useT } from '../lib/i18n'
+import { dateShort, num, pct, rpS, shortNum } from '../lib/format'
+import { useL } from '../lib/i18n'
 import { AIInsight } from '../components/AIInsight'
-import { C } from '../components/charts'
-import { Badge, Card, Empty, ErrorLine, NA, Pills, Row, Skeleton, ToneChip, type SheetContent } from '../components/ui'
+import { C, ChartBox, TapTip, axisTick } from '../components/charts'
+import { Badge, Card, Empty, ErrorLine, NA, Pills, Row, SeeMore, Skeleton, ToneChip, Updated, type SheetContent } from '../components/ui'
 
 export type HoldersPageKind = 'holders' | 'insiders'
 
@@ -16,8 +17,7 @@ const STATUS_ID: Record<string, string> = {
   'New filer': 'Pelapor baru', 'Not filed yet': 'Belum melapor', 'Partial filing': 'Laporan sebagian',
 }
 const tone = (s: string) => (s === 'New' || s === 'Added' ? 'good' : s === 'Reduced' || s === 'Sold out' ? 'watch' : 'neutral') as 'good' | 'watch' | 'neutral'
-const shares = (v?: number | null) => v == null ? '—'
-  : Math.abs(v) >= 1e9 ? `${num(v / 1e9, 2)}B` : Math.abs(v) >= 1e6 ? `${num(v / 1e6, 1)}M` : Math.abs(v) >= 1e3 ? `${num(v / 1e3, 0)}K` : num(v)
+const shares = (v?: number | null) => v == null ? '—' : shortNum(v, Math.abs(v) >= 1e9 ? 2 : 1)
 const signed = (v?: number | null) => v == null ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${shares(Math.abs(v))}`
 const money = (usd: number | null | undefined, rate: number) => usd == null ? '—' : `${usd < 0 ? '−' : ''}${rpS(Math.abs(usd), rate)}`
 
@@ -43,62 +43,33 @@ export function HoldersTab({ rate, onSeeAll }: { rate: number; onSeeAll: (k: Hol
   return (
     <>
       <AIInsight tab="holders" standalone />
-      <Snapshot d={d} rate={rate} />
       <WhoOwns d={d} />
-      <TopHolders d={d} onSeeAll={() => onSeeAll('holders')} />
       <Insiders d={d} rate={rate} onSeeAll={() => onSeeAll('insiders')} />
-      {(d.big_owners?.items ?? []).length > 0 && <BigOwners d={d} />}
+      <TopHolders d={d} onSeeAll={() => onSeeAll('holders')} />
+      <MoreOwners d={d} />
     </>
   )
 }
 
-function Tile({ label, children, sub }: { label: string; children: React.ReactNode; sub?: React.ReactNode }) {
-  return (
-    <div className="rounded-xl bg-lgrey p-3 min-w-0">
-      <div className="t-action text-dgrey">{label}</div>
-      <div className="t-link text-navy mt-1">{children}</div>
-      {sub && <div className="t-action text-dgrey mt-0.5">{sub}</div>}
-    </div>
-  )
-}
+const OWN_ID: Record<string, string> = { Institutions: 'Big funds', Insiders: 'Insiders', Other: 'Everyone else', 'Insiders and other': 'Insiders and everyone else' }
+const OWN_ID_ID: Record<string, string> = { Institutions: 'Dana besar', Insiders: 'Orang dalam', Other: 'Lainnya', 'Insiders and other': 'Orang dalam & lainnya' }
 
-function Snapshot({ d, rate }: { d: any; rate: number }) {
-  const t = useT()
-  const L = useL()
-  const info = useInfo()
-  const s = d.snapshot ?? {}
-  const f = d.data_freshness ?? {}
-  const v = (x: any, fmt: (n: number) => string) => x?.value == null ? <NA reason={x?.na_reason} /> : <>{fmt(x.value)} <Badge tag={x.license_tag} /></>
-  const ch = s.holders_13f_change?.value
-  return (
-    <Card title={t('holders')} info={info}>
-      <div className="grid grid-cols-2 gap-3">
-        <Tile label={L('Held by institutions', 'Dimiliki institusi')}>{v(s.institutions_pct, (n) => `${num(Math.min(n, 100), 1)}%`)}</Tile>
-        <Tile label={L('Held by insiders', 'Dimiliki orang dalam')}>{v(s.insiders_pct, (n) => `${num(n, 2)}%`)}</Tile>
-        <Tile label={L('13F holders', 'Pemegang 13F')} sub={ch != null ? L(`${ch > 0 ? '+' : ''}${num(ch)} vs last quarter`, `${ch > 0 ? '+' : ''}${num(ch)} vs kuartal lalu`) : undefined}>
-          {v(s.holders_13f, (n) => num(n))}
-        </Tile>
-        <Tile label={L('Insider net, 6 months', 'Bersih orang dalam, 6 bln')}>
-          {v(s.insider_net_value_6m, (n) => money(n, rate))}
-        </Tile>
-      </div>
-      <p className="t-action text-dgrey mt-3 mb-0">
-        {L('Data as of', 'Data per')} · 13F: {f.latest_13f_quarter ? dateShort(f.latest_13f_quarter) : 'N/A'}
-        {f.latest_13f_quarter && f.latest_13f_quarter_complete === false ? L(' (incomplete)', ' (belum lengkap)') : ''} · Form 4: {f.latest_form4_filing ? dateShort(f.latest_form4_filing) : 'N/A'}
-      </p>
-    </Card>
-  )
-}
-
-const OWN_ID: Record<string, string> = { Institutions: 'Institusi', Insiders: 'Orang dalam', Other: 'Lainnya', 'Insiders and other': 'Orang dalam & lainnya' }
-
+/** Who owns it: donut (big funds / insiders / everyone else) plus the big funds' share over the last 8 quarters. */
 function WhoOwns({ d }: { d: any }) {
   const L = useL()
+  const { lang } = useSettings()
+  const info = useInfo()
   const b = d.ownership_breakdown
+  const f = d.data_freshness ?? {}
   const colors = [C.purple, C.blue, C.grey2]
   const pie = b?.value ? Object.entries(b.value as Record<string, number>).map(([name, value]) => ({ name, value: Math.max(0, value) })) : []
+  const trend = ((d.institutional_flow?.items ?? []) as any[]).filter((q) => q.pct_outstanding != null)
+    .map((q) => ({ q: String(q.period).slice(0, 7), v: Math.min(100, q.pct_outstanding) }))
+  const first = trend[0]?.v, last = trend[trend.length - 1]?.v
+  const s = d.snapshot ?? {}
+  const ch = s.holders_13f_change?.value
   return (
-    <Card title={L('Who owns the stock', 'Siapa pemilik saham')} info="holders">
+    <Card title={L('Who owns the stock', 'Siapa pemilik saham')} info={info}>
       {pie.length ? (
         <div className="flex items-center gap-4">
           <div className="size-[120px] shrink-0">
@@ -111,13 +82,66 @@ function WhoOwns({ d }: { d: any }) {
           <div className="flex flex-col gap-2 min-w-0">
             {pie.map((x, i) => (
               <div key={x.name} className="flex items-center gap-2 t-label-m text-navy">
-                <span className="size-2.5 rounded-sm shrink-0" style={{ background: colors[i % 3] }} />{L(x.name, OWN_ID[x.name] ?? x.name)}<b className="ml-auto pl-2">{num(x.value, 1)}%</b>
+                <span className="size-2.5 rounded-sm shrink-0" style={{ background: colors[i % 3] }} />{lang === 'id' ? OWN_ID_ID[x.name] ?? x.name : OWN_ID[x.name] ?? x.name}<b className="ml-auto pl-2">{num(x.value, 1)}%</b>
               </div>
             ))}
             <Badge tag={b.license_tag} />
           </div>
         </div>
       ) : <NA reason={b?.na_reason} />}
+      {trend.length > 2 && first != null && last != null && (
+        <>
+          <p className="t-label-m text-navy mt-4 mb-0">
+            {L(`Big investment funds own ${num(last, 0)}% of the shares, ${Math.abs(last - first) < 1 ? 'about the same as' : last > first ? 'up from' : 'down from'} ${num(first, 0)}% two years ago.`,
+              `Dana investasi besar memiliki ${num(last, 0)}% saham, ${Math.abs(last - first) < 1 ? 'hampir sama dengan' : last > first ? 'naik dari' : 'turun dari'} ${num(first, 0)}% dua tahun lalu.`)}
+          </p>
+          <ChartBox h={90}>
+            <LineChart data={trend} margin={{ top: 6, right: 4, left: -24, bottom: 0 }}>
+              <XAxis dataKey="q" tick={axisTick} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={40} />
+              <YAxis tick={axisTick} axisLine={false} tickLine={false} domain={['dataMin - 3', 'dataMax + 3']} width={40} tickFormatter={(v) => `${Math.round(v)}%`} />
+              <TapTip fmt={(v) => `${num(v, 1)}%`} />
+              <Line isAnimationActive={false} dataKey="v" name={L('Big funds', 'Dana besar')} stroke={C.purple} strokeWidth={2} dot={false} />
+            </LineChart>
+          </ChartBox>
+        </>
+      )}
+      <SeeMore>
+        <div className="flex flex-col gap-3">
+          <Row label={L('Number of big funds holding it (13F)', 'Jumlah dana besar yang memegang (13F)')} value={s.holders_13f?.value != null ? num(s.holders_13f.value) : '—'}
+            sub={ch != null ? L(`${ch > 0 ? '+' : ''}${num(ch)} vs the quarter before`, `${ch > 0 ? '+' : ''}${num(ch)} vs kuartal sebelumnya`) : undefined} />
+          <Row label={L('Share held by the 10 biggest funds', 'Porsi 10 dana terbesar')} value={d.concentration_top10_pct?.value != null ? `${num(d.concentration_top10_pct.value, 1)}%` : '—'} />
+        </div>
+      </SeeMore>
+      <Updated extra={`${L('Big funds', 'Dana besar')}: ${f.latest_13f_quarter ? dateShort(f.latest_13f_quarter) : 'N/A'}${f.latest_13f_quarter && f.latest_13f_quarter_complete === false ? L(' (incomplete)', ' (belum lengkap)') : ''} · ${L('reported up to 45 days late', 'dilaporkan hingga 45 hari kemudian')} · ${L('Insiders', 'Orang dalam')}: ${f.latest_form4_filing ? dateShort(f.latest_form4_filing) : 'N/A'}`} />
+    </Card>
+  )
+}
+
+/** Expert details: owners of 5% or more and short interest. */
+function MoreOwners({ d }: { d: any }) {
+  const L = useL()
+  const snt = useData<any>(ep.sentiment)
+  const owners = d.big_owners?.items ?? []
+  const sh = snt.data?.short_interest?.value
+  return (
+    <Card title={L('More about the owners', 'Lebih lanjut tentang pemilik')} defaultOpen={false}>
+      <div className="t-label text-navy">{L('Owners of 5% or more', 'Pemilik 5% atau lebih')}</div>
+      {owners.length ? (
+        <div className="flex flex-col gap-3 mt-2">
+          {owners.map((o: any) => (
+            <Row key={o.owner + o.filed} label={<span className="t-label-m">{o.owner}</span>} value={`${num(o.pct, 2)}%`}
+              sub={`${o.type === '13D' ? L('May try to influence the company (13D)', 'Mungkin ingin memengaruhi perusahaan (13D)') : L('Passive investor (13G)', 'Investor pasif (13G)')} · ${dateShort(o.filed)}${o.share_class && !/common/i.test(o.share_class) ? ` · ${o.share_class}` : ''}`} />
+          ))}
+        </div>
+      ) : <p className="t-label-m text-dgrey mt-1 mb-0">{L('None found in the SEC filings since 2025.', 'Tidak ditemukan di laporan SEC sejak 2025.')}</p>}
+      <div className="t-label text-navy mt-5">{L('Investors betting the price falls (short interest)', 'Investor yang bertaruh harga turun (short interest)')}</div>
+      {sh ? (
+        <div className="flex flex-col gap-3 mt-2">
+          <Row label={L('Share of tradable shares sold short', 'Porsi saham beredar yang di-short')} value={sh.pct_float != null ? pct(sh.pct_float, 1) : '—'} />
+          <Row label={L('Days of normal trading to buy them back', 'Hari perdagangan normal untuk menutupnya')} value={sh.days_to_cover != null ? num(sh.days_to_cover, 1) : '—'} />
+          <p className="t-action text-dgrey m-0">{L('Under 5% is normal. Above 20% means many investors expect a fall.', 'Di bawah 5% itu normal. Di atas 20% berarti banyak investor memperkirakan penurunan.')} <Badge tag={snt.data?.short_interest?.license_tag} /></p>
+        </div>
+      ) : <div className="mt-1"><NA reason={snt.data?.short_interest?.na_reason} /></div>}
     </Card>
   )
 }
@@ -145,7 +169,7 @@ function TopHolders({ d, onSeeAll }: { d: any; onSeeAll: () => void }) {
   const top = d.top_holders
   const fb = d.fallback_top_institutions
   return (
-    <Card title={L('Top institutional holders', 'Pemegang institusi terbesar')} info="holders_13f">
+    <Card title={L('Biggest fund owners', 'Dana pemilik terbesar')} info="holders_13f">
       {top?.available ? (
         <>
           <div className="flex flex-col divide-y divide-lgrey">{top.items.slice(0, 5).map((h: any) => <HolderRow key={h.cik} h={h} />)}</div>
@@ -172,10 +196,14 @@ function Insiders({ d, rate, onSeeAll }: { d: any; rate: number; onSeeAll: () =>
   const lb = d.insider_last_buy?.value
   const cl = d.insider_clusters?.items ?? []
   const n = d.insider_transactions_total ?? 0
+  const six = sm?.value?.['6m']
   return (
-    <Card title={L('Insider trades', 'Transaksi orang dalam')} info="insider_net">
+    <Card title={L('Are company insiders buying or selling?', 'Apakah orang dalam membeli atau menjual?')} info="insider_net">
       {!s ? <NA reason={sm?.na_reason} /> : (
         <>
+          {six && <p className="t-body text-navy mt-0 mb-1">{L(`In the last 6 months, insiders bought ${money(six.buy_value, rate)} and sold ${money(six.sale_value, rate)} of shares on the market.`,
+            `Dalam 6 bulan terakhir, orang dalam membeli ${money(six.buy_value, rate)} dan menjual ${money(six.sale_value, rate)} saham di pasar.`)}</p>}
+          <p className="t-action text-dgrey mt-0 mb-3">{L('Most insider sales are routine (taxes, pre-planned sales). Purchases are rarer.', 'Kebanyakan penjualan orang dalam rutin (pajak, penjualan terjadwal). Pembelian lebih jarang.')}</p>
           <Pills small label={L('Period', 'Periode')} value={w} onChange={setW}
             options={[{ key: '3m', label: L('3 months', '3 bulan') }, { key: '6m', label: L('6 months', '6 bulan') }, { key: '12m', label: L('12 months', '12 bulan') }]} />
           <div className="flex flex-col gap-3 mt-4">
@@ -199,20 +227,6 @@ function Insiders({ d, rate, onSeeAll }: { d: any; rate: number; onSeeAll: () =>
           )}
         </>
       )}
-    </Card>
-  )
-}
-
-function BigOwners({ d }: { d: any }) {
-  const L = useL()
-  return (
-    <Card title={L('Owners of 5% or more', 'Pemilik 5% atau lebih')} info="big_owners">
-      <div className="flex flex-col gap-3">
-        {d.big_owners.items.map((o: any) => (
-          <Row key={o.owner + o.filed} label={<span className="t-label-m">{o.owner}</span>} value={`${num(o.pct, 2)}%`}
-            sub={`${o.type === '13D' ? L('13D: may try to influence the company', '13D: mungkin ingin memengaruhi perusahaan') : L('13G: passive investor', '13G: investor pasif')} · ${dateShort(o.filed)}${o.share_class && !/common/i.test(o.share_class) ? ` · ${o.share_class}` : ''}`} />
-        ))}
-      </div>
     </Card>
   )
 }

@@ -6,6 +6,7 @@ import { errorText, useSettings, type AiTab, type ErrKind, type Q, type V } from
 import { AIInsight } from './AIInsight'
 import { glossary, glossaryUi, useL, useT } from '../lib/i18n'
 import type { Tone } from '../lib/plain'
+import { dateShort } from '../lib/format'
 
 /* ---------- Icons (nav icons are drawn to match the Figma style: solid navy, 24 px) ---------- */
 
@@ -258,11 +259,36 @@ export function ErrorLine({ onRetry, detail, kind }: { onRetry: () => void; deta
   )
 }
 
-/** Card whose content depends on one API section: skeleton while loading, error line on failure. */
-export function DataCard<T>({ q, title, info, children, defaultOpen, flush, h = 140, ai }: {
+/** "See more" for the expert details of a card: closed by default, so the first look stays short. */
+export function SeeMore({ children, label }: { children: ReactNode; label?: string }) {
+  const [open, setOpen] = useState(false)
+  const t = useT()
+  return (
+    <div className="mt-4">
+      {open && <div className="mb-3 pt-3 border-t border-lgrey">{children}</div>}
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open}
+        className="p-0 bg-transparent border-0 t-action-b text-purple cursor-pointer">
+        {open ? t('see_less') : label ?? t('see_more')} {open ? '▴' : '▾'}
+      </button>
+    </div>
+  )
+}
+
+/** Small grey "Updated 29 Nov 2026" line at the bottom of a card (data freshness, SPEC rule: be honest about delays). */
+export function Updated({ when, extra }: { when?: string | null; extra?: string }) {
+  const t = useT()
+  if (!when && !extra) return null
+  return <p className="t-action text-grey mt-3 mb-0">{when ? `${t('updated')} ${dateShort(when)}` : ''}{when && extra ? ' · ' : ''}{extra ?? ''}</p>
+}
+
+/** Card whose content depends on one API section: skeleton while loading, error line on failure.
+ *  Every card ends with an "Updated …" line from the API answer, unless `updated={false}`. */
+export function DataCard<T>({ q, title, info, children, defaultOpen, flush, h = 140, ai, updated }: {
   q: Q<T>; title: ReactNode; info?: string | SheetContent; children: (d: T) => ReactNode; defaultOpen?: boolean; flush?: boolean; h?: number
   /** show the AI Insight for this section at the top of the card (generated when the card is open and on screen) */
   ai?: AiTab
+  /** false = no "Updated" line; a string = a custom freshness note */
+  updated?: false | string
 }) {
   if (q.loading) return (
     <section className="bg-white rounded-2xl shadow-card p-4">
@@ -273,7 +299,7 @@ export function DataCard<T>({ q, title, info, children, defaultOpen, flush, h = 
   return (
     <Card title={title} info={info} defaultOpen={(defaultOpen ?? true) || !!q.error} flush={flush && !q.error}>
       {q.error || q.data == null ? <ErrorLine onRetry={q.retry} detail={q.error} kind={q.errKind} /> : (
-        <>{ai && <div className={flush ? 'px-4' : undefined}><AIInsight tab={ai} /></div>}{children(q.data)}</>
+        <>{ai && <div className={flush ? 'px-4' : undefined}><AIInsight tab={ai} /></div>}{children(q.data)}{updated !== false && <div className={flush ? 'px-4 pb-4' : undefined}><Updated when={typeof updated === 'string' ? null : q.env?.generated_at} extra={typeof updated === 'string' ? updated : undefined} /></div>}</>
       )}
     </Card>
   )

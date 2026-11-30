@@ -1,11 +1,12 @@
-// AI Insight block (SPEC 16.5): Bullish and Bearish points only, shown at the top of a section.
+// AI Insight block (SPEC 16.5): the bullish and bearish lists, shown to users as "Good signs" and "Watch-outs"
+// (plain words for beginners; the API fields stay bullish / bearish). One card at the top of each section.
 // Generated only when it scrolls into view. Fails quietly: if the API is off, AI is switched off, or the request
 // fails, the block simply isn't there.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { API } from '../config'
 import { ep, useData, useSettings, type AiTab } from '../lib/data'
 import { dateShort } from '../lib/format'
-import { useL } from '../lib/i18n'
+import { useL, useT } from '../lib/i18n'
 import { ChangeIcon, InfoIcon } from './ui'
 
 /** AI points have a title and a detail; automatic-summary points are plain sentences. */
@@ -94,9 +95,9 @@ function Loaded({ tab, standalone }: { tab: AiTab; standalone: boolean }) {
     }).catch(() => { /* saved-data mode / API down: the thanks message still shows */ })
   }
   const help = {
-    title: L('Bullish and bearish', 'Bullish dan bearish'),
-    what: L('Bullish = points that support a positive view.\nBearish = points that support a negative view or are risks.',
-      'Bullish = poin yang mendukung pandangan positif.\nBearish = poin yang mendukung pandangan negatif atau risiko.'),
+    title: L('Good signs and watch-outs', 'Kabar baik dan hal yang perlu diwaspadai'),
+    what: L('Good signs = facts in the data that look positive.\nWatch-outs = facts that look negative, or risks to keep in mind.',
+      'Kabar baik = fakta di data yang terlihat positif.\nPerlu diwaspadai = fakta yang terlihat negatif, atau risiko yang perlu diingat.'),
     how: L('Written by AI from the data on this page only, then checked by our code: every number must be in the data, and buy or sell advice is blocked.',
       'Ditulis oleh AI hanya dari data di halaman ini, lalu diperiksa oleh kode kami: setiap angka harus ada di data, dan saran beli atau jual diblokir.'),
     good_bad: L('These are facts from the data, not forecasts or advice. Weigh both sides and check the other sections too.',
@@ -111,9 +112,9 @@ function Loaded({ tab, standalone }: { tab: AiTab; standalone: boolean }) {
         <InfoIcon size={16} topic={help} />
       </div>
       <Side up items={sm.bullish} all={all}
-        empty={L("No clear bullish points in this tab's data.", 'Tidak ada poin bullish yang jelas di data tab ini.')} />
+        empty={L("No clear good signs in this section's data.", 'Tidak ada kabar baik yang jelas di data bagian ini.')} />
       <Side up={false} items={sm.bearish} all={all}
-        empty={L("No major bearish points in this tab's data. Check the other tabs too.", 'Tidak ada poin bearish utama di data tab ini. Periksa juga tab lainnya.')} />
+        empty={L("No major watch-outs in this section's data. Check the other sections too.", 'Tidak ada hal utama yang perlu diwaspadai di bagian ini. Periksa juga bagian lainnya.')} />
       {more && (
         <button type="button" onClick={() => setAll(!all)} aria-expanded={all}
           className="mt-3 p-0 bg-transparent border-0 t-action-b text-purple cursor-pointer">
@@ -144,14 +145,15 @@ function Loaded({ tab, standalone }: { tab: AiTab; standalone: boolean }) {
   )
 }
 
-/** One side: green up-arrow "Bullish" or red down-arrow "Bearish", then its points (title bold, then detail). */
+/** One side: green up-arrow "Good signs" or red down-arrow "Watch-outs", then its points (title bold, then detail). */
 function Side({ up, items, all, empty }: { up: boolean; items: (Point | string)[]; all: boolean; empty: string }) {
+  const t = useT()
   const shown = all ? items : items.slice(0, SHOWN)
   return (
     <div className="mt-3" data-ai-side={up ? 'bullish' : 'bearish'}>
       <div className="flex items-center gap-1.5">
         <ChangeIcon up={up} size={18} />
-        <span className="t-label text-navy">{up ? 'Bullish' : 'Bearish'}</span>
+        <span className="t-label text-navy">{up ? t('good_signs') : t('watch_outs')}</span>
       </div>
       {!items.length ? <p className="t-label-m text-dgrey mt-1 mb-0">{empty}</p> : (
         <ul className="list-none p-0 m-0 mt-1.5 flex flex-col gap-2">

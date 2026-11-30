@@ -9,7 +9,7 @@ const T = process.argv[2] ?? 'AAPL'
 const OUT = '../design/final'
 mkdirSync(OUT, { recursive: true })
 const BASE = 'http://127.0.0.1:4173/?statusbar=1'
-const TABS = ['analysis', 'fundamentals', 'news', 'financials', 'technicals', 'holders', 'about']
+const TABS = ['overview', 'money', 'price', 'safety', 'owners', 'news', 'charts']
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const shots = []
 
@@ -74,14 +74,14 @@ for (const lang of ['en', 'id']) {
   await page.goto(`${BASE}&t=${T}`)
   await page.locator('h1').waitFor({ timeout: 120000 })
   await settle(page)
-  await page.locator('section button[aria-label^="P/E"]').first().scrollIntoViewIfNeeded()
-  await page.locator('section button[aria-label^="P/E"]').first().click()
+  await page.locator('section button[aria-label^="Price vs profit"]').first().scrollIntoViewIfNeeded()
+  await page.locator('section button[aria-label^="Price vs profit"]').first().click()
   await screen(page, `20-${T}-tap-key-stat-sheet`)
   await page.getByRole('button', { name: 'OK' }).click()
   await page.waitForTimeout(300)
-  await page.locator('[role="tab"]').nth(3).click()
+  await page.locator('[role="tab"]').nth(1).click()
   await settle(page)
-  await page.getByText('See full statement').click()
+  await page.getByText('See full report').click()
   await settle(page)
   await screen(page, `21-${T}-full-statement`)
   await page.getByRole('dialog').getByLabel('Back').click()
@@ -94,7 +94,7 @@ for (const lang of ['en', 'id']) {
 // 2b. Holders: the two "See all" pages
 {
   const { ctx, page } = await newPage()
-  await page.goto(`${BASE}&t=${T}&tab=holders`)
+  await page.goto(`${BASE}&t=${T}&tab=owners`)
   await page.locator('h1').waitFor({ timeout: 120000 })
   await settle(page)
   await page.getByRole('button', { name: /^See all \d+/ }).click()
@@ -158,7 +158,7 @@ for (const lang of ['en', 'id']) {
 // 6. Empty states: TSLA pays no dividend; JPM (a bank) has no gross margin / debt-to-equity
 {
   const { ctx, page } = await newPage()
-  await page.goto(`${BASE}&t=TSLA&tab=fundamentals`)
+  await page.goto(`${BASE}&t=TSLA&tab=safety`)
   await page.locator('h1').waitFor({ timeout: 120000 })
   await settle(page)
   await expandAll(page)
