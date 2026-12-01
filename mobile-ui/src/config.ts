@@ -18,6 +18,7 @@ export const API = {
   news: (t: string) => `${API_BASE}/stocks/${t}/news`,
   profile: (t: string) => `${API_BASE}/stocks/${t}/profile`,
   fx: () => `${API_BASE}/fx/usdidr`,
+  fxHistory: () => `${API_BASE}/fx/usdidr/history`,
   ai: (t: string) => `${API_BASE}/stocks/${t}/ai-summary`,
   aiFeedback: () => `${API_BASE}/ai-feedback`,
   aiUsage: () => `${API_BASE}/ai/usage`,

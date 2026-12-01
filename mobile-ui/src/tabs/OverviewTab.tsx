@@ -3,9 +3,10 @@
 // what Wall Street analysts say (clearly not Nanovest), and the company details at the bottom.
 import { useState, type ReactNode } from 'react'
 import { ep, usePrefetchAI, useData, useSettings, type V } from '../lib/data'
-import { num, pct, rpS } from '../lib/format'
+import { dateShort, num, pct, rpS } from '../lib/format'
 import { glossary, useL, useT } from '../lib/i18n'
 import * as P from '../lib/plain'
+import { companyKind, peSentence, type CompanyKind } from '../lib/insights'
 import { AIInsight } from '../components/AIInsight'
 import { AnalystCard, CompanyCard } from '../components/Cards'
 import { Badge, Card, DataCard, Empty, ErrorLine, SeeMore, Skeleton, ToneChip, Updated, Val, useSheet } from '../components/ui'
@@ -14,7 +15,9 @@ type Pillar = { pillar: string; label: string; score: number | null; level: P.To
 const FEATURED = [['All Stocks', 'Top 100', 'Sports', 'Social Media'], ['Eco Friendly', 'Visionary', 'Tech Giants', 'Lifestyle']]
 const chip = 't-label-m text-navy bg-white border border-grey2 rounded-full px-4 py-1 whitespace-nowrap cursor-pointer'
 
-export function OverviewTab({ rate, onToast }: { rate: number; onToast: (m: string) => void }) {
+export type GoTab = 'money' | 'price' | 'safety' | 'owners' | 'news'
+
+export function OverviewTab({ rate, onToast, onGo }: { rate: number; onToast: (m: string) => void; onGo: (t: GoTab) => void }) {
   usePrefetchAI(['summary'])
   const t = useT()
   const L = useL()
@@ -23,12 +26,15 @@ export function OverviewTab({ rate, onToast }: { rate: number; onToast: (m: stri
   const val = useData<any>(ep.valuation)
   const snt = useData<any>(ep.sentiment)
   const prof = useData<any>(ep.profile)
+  const hold = useData<any>(ep.holders)
+  const ern = useData<any>(ep.earnings)
+  const kind = sum.data || prof.data ? companyKind(prof.data, sum.data) : null
 
   return (
     <>
       {/* One-line summary + the 7 checks */}
-      <DataCard q={sum} title={t('stock_analysis')} h={160}
-        info={{ title: t('stock_analysis'), what: L('One sentence and 7 quick checks, made by our rules from the data on this page.', 'Satu kalimat dan 7 cek cepat, dibuat oleh aturan kami dari data di halaman ini.'),
+      <DataCard q={sum} title={L('Check this stock in 6 steps', 'Cek saham ini dalam 6 langkah')} h={160}
+        info={{ title: t('stock_analysis'), what: L('The 6 questions to ask about any stock, answered by our rules from the data in this app. Tap a step to see the details.', '6 pertanyaan untuk saham apa pun, dijawab oleh aturan kami dari data di aplikasi ini. Ketuk langkah untuk melihat detailnya.'),
           how: (sum.data?.scorecard ?? []).map((p: Pillar) => `${P.pillarWords(p.pillar, p.level as any, s.lang).q}: ${p.explanation}`).join('\n\n'),
           good_bad: t('not_advice') }}>
         {(d) => d.scorecard?.length ? (
@@ -36,17 +42,8 @@ export function OverviewTab({ rate, onToast }: { rate: number; onToast: (m: stri
             <p className="t-body text-navy m-0 font-semibold">
               {P.oneLiner(Object.fromEntries(d.scorecard.map((p: Pillar) => [p.pillar, p.level])), d.header?.market_cap?.value ?? null, s.lang)}
             </p>
-            <div className="grid grid-cols-2 gap-2 mt-4">
-              {d.scorecard.map((p: Pillar) => {
-                const w = P.pillarWords(p.pillar, p.level as any, s.lang)
-                return (
-                  <div key={p.pillar} className="rounded-xl border border-grey2 px-3 py-2 min-w-0">
-                    <div className="t-action text-dgrey">{w.q}</div>
-                    <div className="mt-1"><ToneChip tone={w.tone}>{w.a}</ToneChip></div>
-                  </div>
-                )
-              })}
-            </div>
+            <Checklist levels={Object.fromEntries(d.scorecard.map((p: Pillar) => [p.pillar, p.level]))} kind={kind}
+              holders={hold.data} earnings={ern.data} onGo={onGo} />
             <p className="t-action text-dgrey mt-3 mb-0">{t('not_advice')}</p>
             <SeeMore label={L('How we checked', 'Cara kami memeriksa')}>
               <div className="flex flex-col gap-3">
@@ -75,7 +72,7 @@ export function OverviewTab({ rate, onToast }: { rate: number; onToast: (m: stri
           <div className="flex gap-3 mt-3 overflow-hidden">{[0, 1, 2].map((i) => <Skeleton key={i} h={132} className="w-[148px] shrink-0" />)}</div>
         ) : sum.data ? (
           <KeyCards d={sum.data} rate={rate} pePct={val.data?.history_stats?.pe?.value?.percentile ?? null}
-            peMedian={val.data?.history_stats?.pe?.value?.median ?? null} isFin={!!prof.data?.is_financial_company} />
+            peMedian={val.data?.history_stats?.pe?.value?.median ?? null} isFin={!!prof.data?.is_financial_company} kind={kind} ticker={s.ticker} />
         ) : <div className="mt-3 bg-white rounded-2xl shadow-card p-4"><ErrorLine onRetry={() => { sum.retry(); val.retry() }} detail={sum.error ?? val.error} kind={sum.errKind ?? val.errKind} /></div>}
       </section>
 
@@ -137,7 +134,7 @@ export function OverviewTab({ rate, onToast }: { rate: number; onToast: (m: stri
 /* ---------- 6 key cards (and 4 more under See more); tap one for the plain explanation ---------- */
 type KC = { key: string; label: string; value: ReactNode; e: P.Explained; g: string; v?: V }
 
-function KeyCards({ d, rate, pePct, peMedian, isFin }: { d: any; rate: number; pePct: number | null; peMedian: number | null; isFin: boolean }) {
+function KeyCards({ d, rate, pePct, peMedian, isFin, kind, ticker }: { d: any; rate: number; pePct: number | null; peMedian: number | null; isFin: boolean; kind: CompanyKind | null; ticker: string }) {
   const { lang } = useSettings()
   const L = useL()
   const t = useT()
@@ -153,9 +150,10 @@ function KeyCards({ d, rate, pePct, peMedian, isFin }: { d: any; rate: number; p
   const peE = P.peRatio(pe, pePct, lang)
   const main: KC[] = [
     { key: 'pe', g: 'pe', label: L('Price vs profit', 'Harga vs laba'), v: ks.pe,
-      value: pe == null ? null : `${num(pe, 1)}x`,
-      e: { ...peE, sentence: pe == null ? '' : L(`You pay $${num(pe, 0)} for every $1 of yearly profit.`, `Anda membayar $${num(pe, 0)} untuk setiap $1 laba per tahun.`)
-        + (peMedian ? L(` Its usual level in the last 5 years: ${num(peMedian, 0)}x.`, ` Level biasanya dalam 5 tahun terakhir: ${num(peMedian, 0)}x.`) : '') } },
+      value: pe == null ? (kind?.loss ? L('No profit yet', 'Belum laba') : null) : `${num(pe, 1)}x`,
+      e: pe == null && kind?.loss ? { label: L('Use price vs sales', 'Pakai harga vs penjualan'), tone: 'na', sentence: peSentence(null, ticker, lang) }
+        : { ...peE, sentence: pe == null ? '' : peSentence(pe, ticker, lang)
+          + (peMedian ? L(` Its usual level in the last 5 years: ${num(peMedian, 0)}x.`, ` Level biasanya dalam 5 tahun terakhir: ${num(peMedian, 0)}x.`) : '') } },
     { key: 'revenue_yoy', g: 'growth', label: L('Sales growth', 'Pertumbuhan penjualan'), v: ks.revenue_yoy,
       value: x('revenue_yoy') == null ? null : `${x('revenue_yoy')! >= 0 ? '+' : '−'}${pct(Math.abs(x('revenue_yoy')!), 0)}`, e: P.revenueGrowth(x('revenue_yoy'), lang) },
     { key: 'net_margin', g: 'margins', label: L('Profit per Rp 100 of sales', 'Laba dari tiap Rp 100 penjualan'), v: ks.net_margin,
@@ -202,5 +200,65 @@ function KeyCards({ d, rate, pePct, peMedian, isFin }: { d: any; rate: number; p
         {more ? t('see_less') : L('See 4 more measures', 'Lihat 4 ukuran lainnya')} {more ? '▴' : '▾'}
       </button>
     </>
+  )
+}
+
+/* ---------- "Check this stock in 6 steps": the same 6 questions for every stock, each opens its section ---------- */
+type Step = { q: string; a: string; tone: P.Tone; why?: string; go: GoTab }
+
+function Checklist({ levels, kind, holders, earnings, onGo }: {
+  levels: Record<string, any>; kind: CompanyKind | null; holders: any; earnings: any; onGo: (t: GoTab) => void
+}) {
+  const L = useL()
+  const { lang } = useSettings()
+  const w = (k: string) => P.pillarWords(k, levels[k], lang)
+  const profit = w('profitability'), growth = w('growth'), price = w('valuation'), risk = w('financial_health')
+
+  // Insiders, last 6 months of open-market trades
+  const six = holders?.insider_summary?.value?.['6m']
+  let ins: Step = { q: L('Are insiders buying or selling?', 'Orang dalam membeli atau menjual?'), a: L('Not enough data', 'Data kurang'), tone: 'na', go: 'owners' }
+  if (six) {
+    if (six.buy_value > 0 && six.buy_value >= six.sale_value) ins = { ...ins, a: L('Insiders bought', 'Orang dalam membeli'), tone: 'good', why: L('Buys are rarer than sales, so they stand out.', 'Pembelian lebih jarang dari penjualan, jadi menonjol.') }
+    else if (six.sale_value > 0) ins = { ...ins, a: L('Insiders sold', 'Orang dalam menjual'), tone: 'neutral',
+      why: six.planned_sale_pct != null && six.planned_sale_pct >= 50 ? L(`${Math.round(six.planned_sale_pct)}% of it was planned in advance (routine).`, `${Math.round(six.planned_sale_pct)}% sudah direncanakan sebelumnya (rutin).`)
+        : L('Insiders often sell for taxes or personal reasons.', 'Orang dalam sering menjual untuk pajak atau alasan pribadi.') }
+    else ins = { ...ins, a: L('No trades', 'Tidak ada transaksi'), tone: 'neutral', why: L('No open-market buys or sales in 6 months.', 'Tidak ada beli atau jual di pasar dalam 6 bulan.') }
+  }
+
+  // Latest results vs what analysts expected (last 4 months)
+  const last = ((earnings?.history?.items ?? []) as any[]).filter((h) => h.eps_reported != null).slice(-1)[0]
+  const recent = last && Date.now() - new Date(last.date).getTime() < 120 * 864e5
+  const res: Step = !recent ? { q: L('How were the latest results?', 'Bagaimana hasil terakhirnya?'), a: L('No recent report', 'Belum ada laporan baru'), tone: 'na', go: 'money' }
+    : { q: L('How were the latest results?', 'Bagaimana hasil terakhirnya?'), go: 'money',
+      a: last.result === 'beat' ? L('Beat expectations', 'Di atas perkiraan') : last.result === 'miss' ? L('Missed expectations', 'Di bawah perkiraan') : L('Met expectations', 'Sesuai perkiraan'),
+      tone: last.result === 'beat' ? 'good' : last.result === 'miss' ? 'watch' : 'neutral', why: L(`Reported ${dateShort(last.date)}.`, `Dilaporkan ${dateShort(last.date)}.`) }
+
+  const steps: Step[] = [
+    { q: L('Does it make money?', 'Apakah menghasilkan laba?'), go: 'money', ...(kind?.loss
+      ? { a: L('Not yet, losing money', 'Belum, masih rugi'), tone: 'watch' as const } : { a: profit.a, tone: profit.tone }) },
+    { q: L('Is it growing?', 'Apakah bertumbuh?'), a: growth.a, tone: growth.tone, go: 'money' },
+    { q: L('Is the price high?', 'Apakah harganya mahal?'), a: price.a, tone: price.tone, go: 'price',
+      why: kind?.loss ? L('Compared using price vs sales, since there is no profit.', 'Dibandingkan dengan harga vs penjualan, karena belum ada laba.') : undefined },
+    { q: L('Is it risky?', 'Apakah berisiko?'), a: risk.a, tone: risk.tone, go: 'safety',
+      why: kind?.financial ? L('Banks are checked differently: debt is part of their business.', 'Bank diperiksa berbeda: utang adalah bagian dari bisnisnya.') : undefined },
+    ins,
+    res,
+  ]
+  return (
+    <ol className="list-none m-0 p-0 mt-4 flex flex-col divide-y divide-lgrey">
+      {steps.map((x, i) => (
+        <li key={i}>
+          <button type="button" onClick={() => onGo(x.go)} className="w-full flex items-center gap-3 py-2.5 bg-transparent border-0 p-0 text-left cursor-pointer">
+            <span className="size-6 rounded-full bg-lavender text-purple t-action-b grid place-items-center shrink-0">{i + 1}</span>
+            <span className="flex-1 min-w-0">
+              <span className="t-label-m text-navy block">{x.q}</span>
+              <span className="mt-1 inline-block"><ToneChip tone={x.tone}>{x.a}</ToneChip></span>
+              {x.why && <span className="t-action text-dgrey block mt-0.5">{x.why}</span>}
+            </span>
+            <span className="text-purple font-bold" aria-hidden>›</span>
+          </button>
+        </li>
+      ))}
+    </ol>
   )
 }

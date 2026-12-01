@@ -8,9 +8,15 @@ import { dateShort, num, pct, rpS, shortNum } from '../lib/format'
 import { useL } from '../lib/i18n'
 import { AIInsight } from '../components/AIInsight'
 import { C, ChartBox, TapTip, axisTick } from '../components/charts'
-import { Badge, Card, Empty, ErrorLine, NA, Pills, Row, SeeMore, Skeleton, ToneChip, Updated, type SheetContent } from '../components/ui'
+import { Answer, Badge, Card, Empty, ErrorLine, NA, Pills, Row, SeeMore, Skeleton, ToneChip, Updated, type SheetContent } from '../components/ui'
 
 export type HoldersPageKind = 'holders' | 'insiders'
+
+/** "as of 30 Jun 2026" next to a card title: 13F fund data is up to 45 days late, so the date must be easy to see. */
+const AsOf = ({ date }: { date?: string | null }) => {
+  const L = useL()
+  return date ? <span className="t-action-b text-dgrey bg-lgrey rounded-full px-2 py-0.5 whitespace-nowrap">{L('as of', 'per')} {dateShort(date)}</span> : null
+}
 
 const STATUS_ID: Record<string, string> = {
   New: 'Baru', Added: 'Menambah', Reduced: 'Mengurangi', 'Sold out': 'Terjual habis', 'No change': 'Tetap',
@@ -69,7 +75,11 @@ function WhoOwns({ d }: { d: any }) {
   const s = d.snapshot ?? {}
   const ch = s.holders_13f_change?.value
   return (
-    <Card title={L('Who owns the stock', 'Siapa pemilik saham')} info={info}>
+    <Card title={L('Who owns the stock', 'Siapa pemilik saham')} info={info} extra={<AsOf date={f.latest_13f_quarter} />}>
+      {trend.length > 2 && first != null && last != null && <Answer>
+        {L(`Big investment funds own ${num(last, 0)}% of the shares, ${Math.abs(last - first) < 1 ? 'about the same as' : last > first ? 'up from' : 'down from'} ${num(first, 0)}% two years ago.`,
+          `Dana investasi besar memiliki ${num(last, 0)}% saham, ${Math.abs(last - first) < 1 ? 'hampir sama dengan' : last > first ? 'naik dari' : 'turun dari'} ${num(first, 0)}% dua tahun lalu.`)}
+      </Answer>}
       {pie.length ? (
         <div className="flex items-center gap-4">
           <div className="size-[120px] shrink-0">
@@ -91,10 +101,7 @@ function WhoOwns({ d }: { d: any }) {
       ) : <NA reason={b?.na_reason} />}
       {trend.length > 2 && first != null && last != null && (
         <>
-          <p className="t-label-m text-navy mt-4 mb-0">
-            {L(`Big investment funds own ${num(last, 0)}% of the shares, ${Math.abs(last - first) < 1 ? 'about the same as' : last > first ? 'up from' : 'down from'} ${num(first, 0)}% two years ago.`,
-              `Dana investasi besar memiliki ${num(last, 0)}% saham, ${Math.abs(last - first) < 1 ? 'hampir sama dengan' : last > first ? 'naik dari' : 'turun dari'} ${num(first, 0)}% dua tahun lalu.`)}
-          </p>
+          <div className="t-label text-navy mt-4">{L("Big funds' share over 2 years", 'Porsi dana besar selama 2 tahun')}</div>
           <ChartBox h={90}>
             <LineChart data={trend} margin={{ top: 6, right: 4, left: -24, bottom: 0 }}>
               <XAxis dataKey="q" tick={axisTick} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={40} />
@@ -169,7 +176,7 @@ function TopHolders({ d, onSeeAll }: { d: any; onSeeAll: () => void }) {
   const top = d.top_holders
   const fb = d.fallback_top_institutions
   return (
-    <Card title={L('Biggest fund owners', 'Dana pemilik terbesar')} info="holders_13f">
+    <Card title={L('Biggest fund owners', 'Dana pemilik terbesar')} info="holders_13f" extra={top?.available ? <AsOf date={top.as_of} /> : undefined}>
       {top?.available ? (
         <>
           <div className="flex flex-col divide-y divide-lgrey">{top.items.slice(0, 5).map((h: any) => <HolderRow key={h.cik} h={h} />)}</div>
@@ -201,8 +208,7 @@ function Insiders({ d, rate, onSeeAll }: { d: any; rate: number; onSeeAll: () =>
     <Card title={L('Are company insiders buying or selling?', 'Apakah orang dalam membeli atau menjual?')} info="insider_net">
       {!s ? <NA reason={sm?.na_reason} /> : (
         <>
-          {six && <p className="t-body text-navy mt-0 mb-1">{L(`In the last 6 months, insiders bought ${money(six.buy_value, rate)} and sold ${money(six.sale_value, rate)} of shares on the market.`,
-            `Dalam 6 bulan terakhir, orang dalam membeli ${money(six.buy_value, rate)} dan menjual ${money(six.sale_value, rate)} saham di pasar.`)}</p>}
+          {six && <Answer>{insiderAnswer(six, rate, L)}</Answer>}
           <p className="t-action text-dgrey mt-0 mb-3">{L('Most insider sales are routine (taxes, pre-planned sales). Purchases are rarer.', 'Kebanyakan penjualan orang dalam rutin (pajak, penjualan terjadwal). Pembelian lebih jarang.')}</p>
           <Pills small label={L('Period', 'Periode')} value={w} onChange={setW}
             options={[{ key: '3m', label: L('3 months', '3 bulan') }, { key: '6m', label: L('6 months', '6 bulan') }, { key: '12m', label: L('12 months', '12 bulan') }]} />
@@ -281,7 +287,7 @@ export function HoldersPage({ kind, rate, onClose }: { kind: HoldersPageKind; ra
                     </div>
                     <div className="t-action text-grey mt-0.5">
                       {dateShort(x.date)} · {x.shares != null ? `${num(x.shares)} ${L('shares', 'saham')}` : '—'}
-                      {x.kind === 'sale' && x.plan_10b5_1 ? ' · 10b5-1' : ''}
+                      {x.kind === 'sale' && x.plan_10b5_1 ? L(' · Planned in advance (10b5-1)', ' · Terjadwal sebelumnya (10b5-1)') : ''}
                       {x.url ? <> · <a href={x.url} target="_blank" rel="noreferrer noopener" className="text-purple no-underline">SEC</a></> : null}
                     </div>
                   </div>
@@ -295,4 +301,21 @@ export function HoldersPage({ kind, rate, onClose }: { kind: HoldersPageKind; ra
       </div>
     </div>
   )
+}
+
+/** One plain sentence for the last 6 months of open-market insider trades (works for any stock with Form 4 filings). */
+function insiderAnswer(six: any, rate: number, L: (en: string, id: string) => string): string {
+  const b = six.buy_value ?? 0, sl = six.sale_value ?? 0
+  if (!b && !sl) return L('No insider bought or sold shares on the market in the last 6 months.', 'Tidak ada orang dalam yang membeli atau menjual saham di pasar dalam 6 bulan terakhir.')
+  const pp = six.planned_sale_pct as number | null
+  const planned = pp == null || sl <= 0 ? ''
+    : pp >= 50 ? L(` ${Math.round(pp)}% of the sales were planned in advance (10b5-1), which is routine.`, ` ${Math.round(pp)}% penjualan sudah dijadwalkan sebelumnya (10b5-1), yang tergolong rutin.`)
+      : pp > 0 ? L(` Only ${Math.round(pp)}% of the sales were planned in advance (10b5-1).`, ` Hanya ${Math.round(pp)}% penjualan yang dijadwalkan sebelumnya (10b5-1).`)
+        : L(' None of the sales were planned in advance (10b5-1).', ' Tidak ada penjualan yang dijadwalkan sebelumnya (10b5-1).')
+  if (b > sl) return L(`Insiders bought more than they sold in the last 6 months: ${money(b, rate)} bought, ${money(sl, rate)} sold. Buys are rarer, so they stand out.`,
+    `Orang dalam lebih banyak membeli daripada menjual dalam 6 bulan terakhir: beli ${money(b, rate)}, jual ${money(sl, rate)}. Pembelian lebih jarang, jadi menonjol.`) + planned
+  return (b > 0 ? L(`Insiders sold ${money(sl, rate)} and bought ${money(b, rate)} on the market in the last 6 months.`,
+    `Orang dalam menjual ${money(sl, rate)} dan membeli ${money(b, rate)} di pasar dalam 6 bulan terakhir.`)
+    : L(`Insiders sold ${money(sl, rate)} on the market in the last 6 months and bought none.`,
+      `Orang dalam menjual ${money(sl, rate)} di pasar dalam 6 bulan terakhir dan tidak membeli.`)) + planned
 }

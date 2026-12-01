@@ -6,6 +6,7 @@ import { dateShort, num, pct, pctSigned, rp, rpShort } from '../lib/format'
 import { useL, useT } from '../lib/i18n'
 import { C, ChartBox, TapTip, axisTick } from '../components/charts'
 import { AIInsight } from '../components/AIInsight'
+import { rupiahReturn, useFxHistory } from '../lib/insights'
 import { Badge, Card, DataCard, NA, Pills } from '../components/ui'
 
 type BarRow = { date: string; Open: number; High: number; Low: number; Close: number; sma50?: number; sma200?: number; rsi14?: number; macd?: number; signal?: number; hist?: number }
@@ -20,6 +21,7 @@ export function TechnicalsTab({ rate }: { rate: number }) {
   const t = useT()
   const L = useL()
   const q = useData<any>(ep.technicals)
+  const fx = useFxHistory()
   const [adv, setAdv] = useState(false)
 
   return (
@@ -46,6 +48,12 @@ export function TechnicalsTab({ rate }: { rate: number }) {
                 {L(`In the last year ${stock} is ${word(y1)} ${pct(Math.abs(y1), 0)}`, `Dalam setahun terakhir ${stock} ${word(y1)} ${pct(Math.abs(y1), 0)}`)}
                 {sp != null ? L(`; the S&P 500 (the 500 biggest US companies) is ${word(sp)} ${pct(Math.abs(sp), 0)}.`, `; S&P 500 (500 perusahaan terbesar AS) ${word(sp)} ${pct(Math.abs(sp), 0)}.`) : '.'}
               </p>}
+              {(() => {
+                const rr = rupiahReturn(d.bars?.items ?? [], fx, 1)
+                return rr ? <p className="t-label-m text-navy mt-0 mb-3 bg-lavender rounded-xl px-3 py-2">
+                  {L(`In rupiah, for an Indonesian investor: ${rr.idr >= 0 ? '+' : '−'}${pct(Math.abs(rr.idr), 0)} (the rupiah/dollar move is included).`,
+                    `Dalam rupiah, bagi investor Indonesia: ${rr.idr >= 0 ? '+' : '−'}${pct(Math.abs(rr.idr), 0)} (sudah termasuk pergerakan kurs rupiah/dolar).`)}</p> : null
+              })()}
               <div className="grid gap-x-3 gap-y-2.5 items-center" style={{ gridTemplateColumns: `1fr repeat(${cols.length}, auto)` }}>
                 <span />{cols.map((c) => <span key={c} className="t-action-b text-dgrey text-right">{c === 'SPY' ? 'S&P 500' : c === stock ? c : `${L('Sector', 'Sektor')} (${c})`}</span>)}
                 {['1M', '3M', '6M', 'YTD', '1Y', '3Y', '5Y'].filter((p) => r[p]).map((p) => (

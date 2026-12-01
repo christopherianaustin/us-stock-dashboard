@@ -663,6 +663,31 @@ def fx_usdidr(safe_mode: Optional[bool] = SafeQuery):
     return {"pair": "USD/IDR", **raw(hit[1]["rate"], "yfinance", DEMO, safe, as_of=hit[1]["as_of"])}
 
 
+@app.get("/fx/usdidr/history", tags=["fx"], summary="US dollar to Indonesian rupiah, weekly closes for the last 5 years")
+def fx_usdidr_history(safe_mode: Optional[bool] = SafeQuery):
+    """Used by the mobile prototype to show a stock's return in rupiah next to its return in dollars
+    (the rupiah/dollar move changes an Indonesian investor's real return). Yahoo Finance data, so DEMO_ONLY."""
+    safe = is_safe(safe_mode)
+    hit = _fx.get("usdidr_hist")
+    if not hit or time.time() - hit[0] > 6 * 3600:
+        df = registry.yfinance().get_history_raw("IDR=X", period="5y")
+        if df is None or df.empty:
+            raise HTTPException(503, "USD/IDR history is not available right now.")
+        s = df["Close"].dropna()
+        if s.index.tz is not None:
+            s.index = s.index.tz_localize(None)
+        w = s.groupby(s.index.to_period("W-FRI")).tail(1)   # last real trading day of each week
+        # Yahoo sometimes has single bad prints (e.g. 1.0); drop points far from their neighbours
+        med = w.rolling(5, center=True, min_periods=1).median()
+        w = w[(w / med - 1).abs() < 0.1]
+        items = [{"date": d.strftime("%Y-%m-%d"), "rate": round(float(v), 2)} for d, v in w.items()]
+        hit = (time.time(), {"items": items, "as_of": items[-1]["date"]})
+        _fx["usdidr_hist"] = hit
+    items = [] if safe else hit[1]["items"]
+    return {"pair": "USD/IDR", "available": bool(items), "source": "yfinance", "license_tag": DEMO,
+            "as_of": hit[1]["as_of"], "na_reason": "Requires licensed data provider" if safe else None, "items": items}
+
+
 @app.get("/coverage/{ticker}", response_model=Envelope, tags=["coverage"],
          summary="Data coverage report: every field, its source, license tag and whether it loaded")
 def coverage(ticker: str = TickerPath, safe_mode: Optional[bool] = SafeQuery):

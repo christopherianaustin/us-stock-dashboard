@@ -259,6 +259,11 @@ export function ErrorLine({ onRetry, detail, kind }: { onRetry: () => void; deta
   )
 }
 
+/** The plain answer to the card's question, shown first (beginner audit rule: answer first, details after). */
+export function Answer({ children }: { children: ReactNode }) {
+  return <p className="t-body text-navy font-semibold mt-0 mb-3">{children}</p>
+}
+
 /** "See more" for the expert details of a card: closed by default, so the first look stays short. */
 export function SeeMore({ children, label }: { children: ReactNode; label?: string }) {
   const [open, setOpen] = useState(false)

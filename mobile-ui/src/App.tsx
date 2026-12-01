@@ -98,7 +98,7 @@ function Page({ statusBar }: { statusBar: boolean }) {
       for (const m of [import('./tabs/MoneyTab'), import('./tabs/PriceTab'), import('./tabs/SafetyTab'), import('./tabs/HoldersTab'),
         import('./tabs/NewsTab'), import('./tabs/TechnicalsTab')]) m.catch(() => {})
       prefetch(s.ticker, [
-      ep.ratios(s.ticker), ep.valuation(s.ticker), ep.sentiment(s.ticker), ep.holders(s.ticker), ep.profile(s.ticker), ep.news(s.ticker),
+      ep.ratios(s.ticker), ep.valuation(s.ticker), ep.sentiment(s.ticker), ep.holders(s.ticker), ep.profile(s.ticker), ep.news(s.ticker), ep.fxHistory(),
       ep.dividends(s.ticker), ep.earnings(s.ticker), ep.financials(s.ticker, 'quarterly', 'income'),
       ep.financials(s.ticker, 'quarterly', 'cashflow'), ep.financials(s.ticker, 'quarterly', 'balance'),
       ], s.mode, s.safe)
@@ -193,7 +193,7 @@ function Page({ statusBar }: { statusBar: boolean }) {
 
           <main key={`${tab}-${s.ticker}-${s.lang}`} className="tab-fade flex flex-col gap-6 px-6 pt-5 pb-6" role="tabpanel">
             <Suspense fallback={<><Skeleton h={220} /><Skeleton h={160} /></>}>
-              {tab === 'overview' && <OverviewTab rate={rate} onToast={setToast} />}
+              {tab === 'overview' && <OverviewTab rate={rate} onToast={setToast} onGo={(k) => { pickTab(k); sentinel.current?.scrollIntoView({ block: 'start' }) }} />}
               {tab === 'money' && <MoneyTab rate={rate} onFullStatement={setStatement} />}
               {tab === 'price' && <PriceTab rate={rate} priceUsd={priceUsd} />}
               {tab === 'safety' && <SafetyTab rate={rate} />}

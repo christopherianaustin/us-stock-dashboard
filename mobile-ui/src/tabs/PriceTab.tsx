@@ -6,8 +6,9 @@ import { ep, usePrefetchAI, useData, useSettings, type V } from '../lib/data'
 import { dateShort, num, pct, pctSigned, rp, rpS } from '../lib/format'
 import { useL, useT } from '../lib/i18n'
 import { AIInsight } from '../components/AIInsight'
+import { peSentence } from '../lib/insights'
 import { C, ChartBox, TapTip, axisTick } from '../components/charts'
-import { Badge, DataCard, Empty, NA, Row, SeeMore, Val } from '../components/ui'
+import { Answer, Badge, DataCard, Empty, NA, Row, SeeMore, Val } from '../components/ui'
 
 const x1 = (v: number) => `${num(v, 1)}x`
 
@@ -27,19 +28,30 @@ export function PriceTab({ rate, priceUsd }: { rate: number; priceUsd: number | 
       {/* Is the price expensive? */}
       <DataCard q={val} title={L('Is the price expensive?', 'Apakah harganya mahal?')} info="pe" h={240}>
         {(d) => {
-          const pe = d.history_stats?.pe?.value
-          const now = rat.data?.pe?.value as number | null | undefined
-          const peer = d.peer_medians?.value?.pe as number | null | undefined
-          const hist = (d.history_weekly?.items ?? []).filter((h: any) => h.pe != null)
-          if (!pe || now == null) return <NA reason={rat.data?.pe?.na_reason ?? L('Needs a positive yearly profit', 'Butuh laba tahunan yang positif')} />
+          // P/E when the company makes a profit; otherwise price vs sales (works for loss-making companies too)
+          const usePs = d.history_stats?.pe?.value == null || rat.data?.pe?.value == null
+          const key = usePs ? 'ps' : 'pe'
+          const pe = d.history_stats?.[key]?.value
+          const now = rat.data?.[key]?.value as number | null | undefined
+          const peer = d.peer_medians?.value?.[key] as number | null | undefined
+          const hist = (d.history_weekly?.items ?? []).filter((h: any) => h[key] != null)
+          if (!pe || now == null) return (
+            <>
+              <Answer>{peSentence(null, s.ticker, s.lang)}</Answer>
+              <NA reason={rat.data?.pe?.na_reason ?? L('Needs a positive yearly profit', 'Butuh laba tahunan yang positif')} />
+            </>
+          )
           const p = Math.max(0, Math.min(1, pe.percentile))
           const zone = p >= 0.8 ? 2 : p <= 0.2 ? 0 : 1
           const words = [L('Cheaper than usual', 'Lebih murah dari biasa'), L('About usual', 'Sekitar biasanya'), L('Pricier than usual', 'Lebih mahal dari biasa')]
+          const yrs = hist.length > 1 ? Math.round((Date.now() - new Date(hist[0].date).getTime()) / (365.25 * 864e5)) : 5
+          const span = yrs >= 5 ? L('the last 5 years', '5 tahun terakhir') : L(`its ${Math.max(1, yrs)} years since listing`, `${Math.max(1, yrs)} tahun sejak melantai`)
           return (
             <>
-              <p className="t-body text-navy m-0">
-                {L(`Today you pay ${x1(now)} its yearly profit ($${num(now, 0)} for each $1). Over the last 5 years it was usually ${x1(pe.median)}`,
-                  `Hari ini Anda membayar ${x1(now)} laba tahunannya ($${num(now, 0)} untuk setiap $1). Dalam 5 tahun terakhir biasanya ${x1(pe.median)}`)}
+              <Answer>{L(`${words[zone]} compared with ${span}.`, `${words[zone]} dibanding ${span}.`)}</Answer>
+              <p className="t-label-m text-navy m-0">
+                {usePs ? peSentence(null, s.ticker, s.lang) + ' ' + L(`Today the company is valued at ${x1(now)} its yearly sales; usually ${x1(pe.median)}`, `Hari ini perusahaan dinilai ${x1(now)} penjualan tahunannya; biasanya ${x1(pe.median)}`)
+                  : peSentence(now, s.ticker, s.lang) + ' ' + L(`Usually it was ${x1(pe.median)}`, `Biasanya ${x1(pe.median)}`)}
                 {peer ? L(`; similar companies are at ${x1(peer)}.`, `; perusahaan sejenis di ${x1(peer)}.`) : '.'}
               </p>
               {/* 3-zone slider */}
@@ -54,7 +66,7 @@ export function PriceTab({ rate, priceUsd }: { rate: number; priceUsd: number | 
               </div>
               {hist.length > 10 && (
                 <div className="mt-5">
-                  <div className="t-label text-navy">{L('Price vs profit over 5 years', 'Harga vs laba selama 5 tahun')}</div>
+                  <div className="t-label text-navy">{usePs ? L('Price vs sales over time', 'Harga vs penjualan dari waktu ke waktu') : L('Price vs profit over time', 'Harga vs laba dari waktu ke waktu')}</div>
                   <ChartBox h={150}>
                     <LineChart data={hist} margin={{ top: 8, right: 4, left: -18, bottom: 0 }}>
                       <ReferenceArea y1={Math.max(pe.low, pe.median - pe.std)} y2={Math.min(pe.high, pe.median + pe.std)} fill={C.purple} fillOpacity={0.07} />
@@ -62,7 +74,7 @@ export function PriceTab({ rate, priceUsd }: { rate: number; priceUsd: number | 
                       <XAxis dataKey="date" tick={axisTick} tickFormatter={(x) => String(x).slice(0, 4)} interval="preserveStartEnd" minTickGap={40} axisLine={false} tickLine={false} />
                       <YAxis tick={axisTick} axisLine={false} tickLine={false} width={44} />
                       <TapTip fmt={(v) => x1(v)} />
-                      <Line isAnimationActive={false} dataKey="pe" name="P/E" stroke={C.navy} strokeWidth={2} dot={false} />
+                      <Line isAnimationActive={false} dataKey={key} name={usePs ? 'P/S' : 'P/E'} stroke={C.navy} strokeWidth={2} dot={false} />
                     </LineChart>
                   </ChartBox>
                 </div>

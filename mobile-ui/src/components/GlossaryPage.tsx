@@ -6,11 +6,11 @@ import { glossary, useL, useT } from '../lib/i18n'
 /** Grouped by the section where the word appears, in the order a beginner meets them. */
 const GROUPS: { title: [string, string]; keys: string[] }[] = [
   { title: ['Overview', 'Ringkasan'], keys: ['market_cap', 'pe', 'growth', 'margins', 'debt_to_equity', 'dividend_yield', 'analyst_ratings'] },
-  { title: ['Money', 'Keuangan'], keys: ['revenue', 'net_income', 'eps_surprise', 'fcf', 'cagr', 'roe'] },
-  { title: ['Price', 'Harga'], keys: ['valuation_history', 'peers', 'target_upside', 'dcf', 'graham', 'ps', 'pb', 'ev_ebitda'] },
-  { title: ['Safety', 'Keamanan'], keys: ['net_debt', 'piotroski', 'altman', 'volatility', 'max_drawdown', 'beta'] },
-  { title: ['Owners', 'Pemilik'], keys: ['holders', 'holders_13f', 'institutional_ownership', 'insider_net', 'cluster_buying', 'big_owners', 'short_interest'] },
-  { title: ['Charts', 'Grafik'], keys: ['price_chart', 'relative_performance', 'support_resistance', 'sma', 'rsi', 'macd'] },
+  { title: ['Financials', 'Keuangan'], keys: ['revenue', 'net_income', 'eps_surprise', 'fcf', 'cagr', 'roe'] },
+  { title: ['Stock price', 'Harga saham'], keys: ['valuation_history', 'peers', 'target_upside', 'dcf', 'graham', 'ps', 'pb', 'ev_ebitda'] },
+  { title: ['Risks', 'Risiko'], keys: ['net_debt', 'piotroski', 'altman', 'volatility', 'max_drawdown', 'beta'] },
+  { title: ['Holders', 'Pemegang saham'], keys: ['holders', 'holders_13f', 'institutional_ownership', 'insider_net', 'cluster_buying', 'big_owners', 'short_interest'] },
+  { title: ['Comparison', 'Perbandingan'], keys: ['price_chart', 'relative_performance', 'support_resistance', 'sma', 'rsi', 'macd'] },
 ]
 
 export function GlossaryPage({ onClose }: { onClose: () => void }) {
